@@ -7120,23 +7120,24 @@
 
       if (q.type === 'speak_output') {
         stopSpeakRecognition();
-        quiz.soHintLevel = 0;
+        quiz.soHintLevel = 1;
         const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        const firstLetterMask = buildFirstLetterHint(q.answer);
         body.innerHTML = html + `
           <div class="so-prompt-card">
             <span class="lr-role">${q.scene || '💬 實戰情境'}</span>
             <div class="so-zh-main">「${q.zhPrompt}」</div>
             ${q.context ? `<div class="muted" style="margin-top:6px;font-size:13px;">${q.context}</div>` : ''}
           </div>
+          <div id="so-hint-box" class="so-hint-box">💡 首字提示：<span style="letter-spacing:0.5px;">${firstLetterMask}</span></div>
           <div class="so-controls">
             ${hasSR
               ? `<button type="button" id="btn-mic-output" class="mic-btn" onclick="toggleSpeakRecognition()">🎙️ 開口說印尼文</button>`
               : `<span class="muted" style="font-size:12px;">（此瀏覽器不支援麥克風辨識，可直接打字作答）</span>`}
-            <button type="button" id="btn-so-hint" class="btn btn-secondary btn-sm" onclick="revealSpeakOutputHint()">💡 提示首字</button>
+            <button type="button" id="btn-so-hint" class="btn btn-secondary btn-sm" onclick="revealSpeakOutputHint()">💡 提示關鍵詞</button>
             <span id="so-mic-status" class="muted" style="font-size:12px;"></span>
           </div>
-          <div id="so-hint-box" class="so-hint-box hidden"></div>
-          <input id="typing-answer-input" type="text" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="開口說話會自動填入，或直接輸入印尼文句子…" />
+          <input id="typing-answer-input" type="text" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="看著首字提示開口說或輸入印尼文…" />
           <div id="so-eval-box" class="hidden" style="padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;margin-bottom:10px;"></div>
         `;
         const inp = document.getElementById('typing-answer-input');
@@ -13211,25 +13212,31 @@ Return ONLY valid JSON with keys:
       if (btn) btn.classList.add('hidden');
     }
 
+    function buildFirstLetterHint(sentence) {
+      return (sentence || '').split(/\s+/).map(w => {
+        const clean = w.replace(/[^A-Za-z-]/g, '');
+        if (clean.length <= 2) return w;
+        const punct = w.slice(clean.length);
+        return clean[0] + '_'.repeat(Math.min(4, clean.length - 1)) + punct;
+      }).join(' ');
+    }
+
     function revealSpeakOutputHint() {
       const q = quiz && quiz.questions[quiz.idx];
       if (!q) return;
       const box = document.getElementById('so-hint-box');
       const btn = document.getElementById('btn-so-hint');
       if (!box) return;
-      quiz.soHintLevel = (quiz.soHintLevel || 0) + 1;
+      quiz.soHintLevel = (quiz.soHintLevel || 1) + 1;
       box.classList.remove('hidden');
-      if (quiz.soHintLevel === 1) {
-        const masked = q.answer.split(/\s+/).map(w => {
-          const clean = w.replace(/[^A-Za-z-]/g, '');
-          if (clean.length <= 2) return w;
-          return w[0] + '_'.repeat(Math.min(4, clean.length - 1));
-        }).join(' ');
-        box.textContent = `💡 首字提示：${masked}`;
-        if (btn) btn.textContent = '💡 再提示關鍵字';
-      } else {
+      const firstMask = buildFirstLetterHint(q.answer);
+      if (quiz.soHintLevel === 2) {
         const kws = Array.isArray(q.keywords) ? q.keywords.join(' / ') : q.answer.split(/\s+/).slice(0, 3).join(' / ');
-        box.textContent = `💡 核心關鍵詞：${kws}`;
+        box.innerHTML = `<div>💡 首字提示：<span style="letter-spacing:0.5px;">${firstMask}</span></div><div style="margin-top:4px;">🔑 核心關鍵詞：<b>${kws}</b></div>`;
+        if (btn) btn.textContent = '💡 顯示完整詞庫';
+      } else {
+        const words = shuffle(q.answer.replace(/[.,!?]/g, '').split(/\s+/).filter(Boolean)).join(' · ');
+        box.innerHTML = `<div>💡 首字提示：<span style="letter-spacing:0.5px;">${firstMask}</span></div><div style="margin-top:4px;">🧩 可用單字（已打亂）：<b>${words}</b></div>`;
         if (btn) btn.disabled = true;
       }
     }
