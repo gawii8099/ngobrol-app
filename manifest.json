@@ -1,0 +1,10 @@
+{
+  "name": "Ngobrol · 印尼文實戰互動學習",
+  "short_name": "Ngobrol",
+  "description": "專為成人自學者打造的印尼文情境精讀、語感實戰特訓、詞根詞綴與個人知識庫 App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8fa",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary"
+}
