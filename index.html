@@ -1482,6 +1482,61 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+    .theater-history {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .th-line-other {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .th-line-me {
+      font-size: 13px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+    [data-theme="dark"] .th-line-me { color: var(--green); }
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .course-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .course-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+    .course-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+    [data-theme="dark"] .course-badge { color: var(--blue); }
     .srs-badge {
       font-size: 11px;
       font-weight: 800;
@@ -1639,8 +1694,8 @@
         </div>
       </div>
 
-      <!-- 4 High-Impact Training Modes Grid -->
-      <div style="font-weight:800;font-size:14px;margin:0 0 8px;color:var(--muted);">🎯 4 大實戰特訓模式（無愛心、無壓力、即開即練）</div>
+      <!-- 5 High-Impact Training Modes Grid -->
+      <div style="font-weight:800;font-size:14px;margin:0 0 8px;color:var(--muted);">🎯 5 大實戰特訓模式（無愛心、無壓力、即開即練）</div>
       <div class="dash-grid" id="new-modes-grid">
         <button type="button" class="dash-card" onclick="startSpecialDrill('typing')">
           <div class="dash-ico">🧠</div>
@@ -1650,15 +1705,21 @@
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('listen_respond')">
           <div class="dash-ico">🎧</div>
-          <div class="dash-title">聽完秒接話・對話反應</div>
+          <div class="dash-title">聽完秒接話・單句反應</div>
           <div class="dash-desc">不看字幕先盲聽對方說什麼，直接選出當下最自然的回應，訓練真實聊天臨場聽力</div>
-          <span class="dash-tag">16 題・盲聽實戰</span>
+          <span class="dash-tag">24 題・盲聽實戰</span>
+        </button>
+        <button type="button" class="dash-card" onclick="toggleTheaterPicker()">
+          <div class="dash-ico">🔄</div>
+          <div class="dash-title">3 回合連續小劇場</div>
+          <div class="dash-desc">承接上下文的連續 3 回合盲聽對話！點餐、搭車、逛街、改約、外拍與聊天 8 大場景</div>
+          <span class="dash-tag">8 大場景・多輪接話</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('speak_output')">
           <div class="dash-ico">🎙️</div>
           <div class="dash-title">中文情境・脫口輸出</div>
-          <div class="dash-desc">只看台灣口語中文情境，直接開口講（語音辨識）或打字造句，練出從零產出能力</div>
-          <span class="dash-tag">16 題・口說／打字</span>
+          <div class="dash-desc">看生活中文與預設首字提示，直接開口講（語音辨識）或打字造句，附多種彈性換句</div>
+          <span class="dash-tag">24 題・口說／打字</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('affix')">
           <div class="dash-ico">🧱</div>
@@ -1666,6 +1727,31 @@
           <div class="dash-desc">看長單字拆出核心詞根與前後綴作用，練出遇到生字也能秒猜意思的能力</div>
           <span class="dash-tag">12 題・詞綴實戰</span>
         </button>
+      </div>
+
+      <!-- Mini Theater Scene Picker (hidden by default) -->
+      <div id="theater-picker-panel" class="sense-card hidden" style="border:2px solid var(--blue);margin-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <div style="font-weight:800;font-size:15px;">🔄 選擇一個 3 回合連續小劇場（盲聽多輪對話）</div>
+            <div class="muted" style="font-size:12px;">每一回合都會接續上一句的脈絡，先盲聽對方下一句再即時接話！</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startMiniTheater(null)">🎲 隨機開演一場</button>
+        </div>
+        <div class="dash-grid" id="theater-scene-grid"></div>
+      </div>
+
+      <!-- Quick Shortcut to 3 New Systematic Courses -->
+      <div class="sense-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <div style="flex:1;min-width:220px;">
+          <div style="font-weight:800;font-size:14px;">🎓 系統性學程中心（句型積木・口語解碼・萬用動詞・詞根詞綴）</div>
+          <div class="muted" style="font-size:12px;">想從底層系統化理解印尼文？直接切換到想攻克的學程模組！</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('blocks')">🧩 12 大句型積木</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('colloquial')">🗣️ 口語解碼</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('verbs')">🎯 25 萬用動詞</button>
+        </div>
       </div>
 
       <!-- Language Sense Endless Drill Bar -->
@@ -1840,6 +1926,7 @@
           <div class="fb-tip" id="fb-tip"></div>
           <div class="fb-example-box hidden" id="fb-example"></div>
           <div class="fb-register hidden" id="fb-register"></div>
+          <div class="hidden" id="fb-alt-replies" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px;"></div>
           <div id="fb-graduate-row" class="hidden" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-hard-quiz" onclick="toggleHardCurrentSavedWord()">🔥 標記超不熟</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-graduate-word" onclick="graduateCurrentSavedWord()">✅ 記熟了！移出不熟清單</button>
@@ -1934,17 +2021,23 @@
     <section id="tab-grammar" class="hidden">
       <div class="hero-banner">
         <div>
-          <div style="font-weight:800;font-size:16px;">📐 基礎文法 ＆ 🧩 詞根詞綴拆解實驗室</div>
-          <div class="muted">掌握 12 個底層語序規則＋15 大印尼文前後綴（Imbuhan），像拆解英文 `de-` / `-er` / `-tion` 一樣，背 1 個詞根就能秒懂 5 個字！</div>
+          <div style="font-weight:800;font-size:16px;">🎓 系統學程 ＆ 文法詞綴實驗室</div>
+          <div class="muted">從 5 大底層系統打通印尼文：句型積木、日常口語解碼、25 個萬用動詞家族、詞根詞綴與 12 大基礎文法！</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-blocks" onclick="setGrammarSubTab('blocks')">🧩 12 大句型積木</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-colloquial" onclick="setGrammarSubTab('colloquial')">🗣️ 口語解碼</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-verbs" onclick="setGrammarSubTab('verbs')">🎯 25 萬用動詞</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-affix" onclick="setGrammarSubTab('affix')">🧱 詞根詞綴 (15 組)</button>
           <button type="button" class="btn btn-primary btn-sm" id="btn-gram-mode-rules" onclick="setGrammarSubTab('rules')">📐 12 大基礎文法</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-affix" onclick="setGrammarSubTab('affix')">🧩 詞根詞綴實驗室 (15 組)</button>
         </div>
       </div>
 
       <!-- Sub-tab A: 12 Grammar Rules -->
       <div class="grammar-grid" id="grammar-grid"></div>
+
+      <!-- Sub-tab C/D/E: 3 Systematic Courses View -->
+      <div id="course-module-view" class="hidden"></div>
 
       <!-- Sub-tab B: Root & Affix Lab -->
       <div id="affix-lab-view" class="hidden">
@@ -2022,6 +2115,15 @@
             <button type="button" class="btn btn-secondary btn-sm" id="btn-start-imported-quiz" onclick="closeSettings();startImportedPackQuiz()">🎯 練匯入的題庫</button>
           </div>
           <div id="datapack-status" class="muted" style="margin-top:6px;font-size:12px;"></div>
+        </div>
+        <div style="padding:12px;border-radius:12px;background:var(--surface-2);font-size:13px;border:1px solid var(--blue);">
+          <div style="font-weight:700;margin-bottom:4px;">💻 電腦 → 📱 手機 自動單向同步（免登入・免設定）</div>
+          <div class="muted" style="margin-bottom:8px;">在電腦按「儲存同步檔」覆寫專案內的 <code>sync-data.json</code> 並部署後，手機打開網站就會在背景自動合併最新的 📌 不熟單字、🔥 超不熟與進度！</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCloudSyncFile()">💾 儲存同步檔 (sync-data.json)</button>
+            <button type="button" class="btn btn-blue btn-sm" onclick="autoPullCloudSync(true)">☁️ 手機立即拉取同步</button>
+          </div>
+          <div id="cloud-sync-status" class="muted" style="margin-top:6px;font-size:12px;"></div>
         </div>
         <div style="padding:12px;border-radius:12px;background:var(--surface-2);font-size:13px;">
           <div style="font-weight:700;margin-bottom:4px;">📱 手機 ↔ 電腦 一鍵同步碼（智慧合併）</div>
@@ -7155,7 +7257,18 @@
 
       if (q.type === 'listen_respond') {
         const safeIn = (q.incoming || '').replace(/'/g, "\\'");
+        const hist = Array.isArray(quiz.theaterHistory) ? quiz.theaterHistory : [];
+        const histHtml = hist.length > 0 ? `
+          <div class="theater-history">
+            <div style="font-size:11px;font-weight:800;color:var(--muted);">📜 剛才的對話脈絡：</div>
+            ${hist.map(h => `
+              <div class="th-line-other">👤 ${h.role}：${h.incoming} <span style="opacity:.75;">（${h.incomingZh}）</span></div>
+              <div class="th-line-me">💬 你回：${h.reply}</div>
+            `).join('')}
+          </div>
+        ` : '';
         html += `
+          ${histHtml}
           <div class="lr-stage">
             <div class="lr-role">${q.role || '🎧 對方說了一句話'}</div>
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
@@ -7413,6 +7526,15 @@
         if (revBox) revBox.classList.remove('hidden');
         if (revZh) revZh.classList.remove('hidden');
         if (peekBtn) peekBtn.classList.add('hidden');
+        if (q.theaterScene) {
+          if (!Array.isArray(quiz.theaterHistory)) quiz.theaterHistory = [];
+          quiz.theaterHistory.push({
+            role: q.role || '對方',
+            incoming: q.incoming,
+            incomingZh: q.incomingZh || '',
+            reply: q.answer
+          });
+        }
         if (q.replySpeak || q.answer) speak(q.replySpeak || q.answer, 0.92);
       } else if (q.speak) {
         speak(q.speak, 0.92);
@@ -7506,6 +7628,23 @@
         fbReg.classList.remove('hidden');
       } else {
         fbReg.classList.add('hidden');
+      }
+      const fbAlt = document.getElementById('fb-alt-replies');
+      if (fbAlt) {
+        if (Array.isArray(q.altReplies) && q.altReplies.length > 0) {
+          fbAlt.innerHTML = `<div style="font-weight:800;font-size:12px;color:var(--purple);margin-bottom:6px;">🔄 同個情境也可以這樣彈性回：</div>` +
+            q.altReplies.map(a => {
+              const safeA = (a.indo || '').replace(/'/g, "\\'");
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--border);">
+                <div><b>${a.indo}</b> <span class="muted">（${a.zh}）</span></div>
+                <button type="button" class="speak-mini" onclick="speak('${safeA}', 0.92)">🔊</button>
+              </div>`;
+            }).join('');
+          fbAlt.classList.remove('hidden');
+        } else {
+          fbAlt.classList.add('hidden');
+          fbAlt.innerHTML = '';
+        }
       }
       renderExampleBox(q);
       renderSaveWordsBar(q);
@@ -12000,19 +12139,30 @@ Return ONLY valid JSON with keys:
       }
     }
 
+    function openCourseModule(sub) {
+      grammarSubTab = sub;
+      openLibrarySub('grammar');
+    }
+
     function renderGrammar() {
-      const rulesBtn = document.getElementById('btn-gram-mode-rules');
-      const affixBtn = document.getElementById('btn-gram-mode-affix');
+      const tabs = ['rules', 'affix', 'blocks', 'colloquial', 'verbs'];
+      tabs.forEach(t => {
+        const b = document.getElementById(`btn-gram-mode-${t}`);
+        if (b) b.className = `btn btn-sm ${grammarSubTab === t ? 'btn-primary' : 'btn-secondary'}`;
+      });
       const grid = document.getElementById('grammar-grid');
       const lab = document.getElementById('affix-lab-view');
-      if (rulesBtn && affixBtn) {
-        rulesBtn.className = `btn btn-sm ${grammarSubTab === 'rules' ? 'btn-primary' : 'btn-secondary'}`;
-        affixBtn.className = `btn btn-sm ${grammarSubTab === 'affix' ? 'btn-primary' : 'btn-secondary'}`;
-      }
-      grid.classList.toggle('hidden', grammarSubTab !== 'rules');
+      const courseEl = document.getElementById('course-module-view');
+      if (grid) grid.classList.toggle('hidden', grammarSubTab !== 'rules');
       if (lab) lab.classList.toggle('hidden', grammarSubTab !== 'affix');
+      if (courseEl) courseEl.classList.toggle('hidden', !['blocks', 'colloquial', 'verbs'].includes(grammarSubTab));
+
       if (grammarSubTab === 'affix') {
         renderAffixLab();
+        return;
+      }
+      if (['blocks', 'colloquial', 'verbs'].includes(grammarSubTab)) {
+        renderCourseModule(grammarSubTab);
         return;
       }
 
@@ -12145,6 +12295,146 @@ Return ONLY valid JSON with keys:
       }
     }
 
+    function mergeIncomingState(inc) {
+      if (!inc || typeof inc !== 'object') return;
+      const uniq = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+      // Smart merge savedFlashcards by lowercase indo (preserve highest hard level!)
+      const mergedSaved = [...(state.savedFlashcards || [])];
+      const savedMap = new Map(mergedSaved.map(c => [c.indo.trim().toLowerCase(), c]));
+      (inc.savedFlashcards || []).forEach(c => {
+        const k = (c.indo || '').trim().toLowerCase();
+        if (!k) return;
+        if (savedMap.has(k)) {
+          const ex = savedMap.get(k);
+          if (c.level === 2) ex.level = 2;
+        } else {
+          const copy = { ...c };
+          savedMap.set(k, copy);
+          mergedSaved.push(copy);
+        }
+      });
+      // Smart merge savedSentences by lowercase indo
+      const mergedSents = [...(state.savedSentences || [])];
+      const seenSents = new Set(mergedSents.map(c => c.indo.trim().toLowerCase()));
+      (inc.savedSentences || []).forEach(c => {
+        const k = (c.indo || '').trim().toLowerCase();
+        if (k && !seenSents.has(k)) {
+          seenSents.add(k);
+          mergedSents.push({ ...c, unit: 'saved_sent' });
+        }
+      });
+      // Smart merge customCategories & customVocab
+      const mergedCats = [...(state.customCategories || [])];
+      const seenCatId = new Set(mergedCats.map(c => c.id));
+      (inc.customCategories || []).forEach(c => {
+        if (c && c.id && !seenCatId.has(c.id)) {
+          seenCatId.add(c.id);
+          mergedCats.push(c);
+        }
+      });
+      const mergedCustomV = [...(state.customVocab || [])];
+      const seenCV = new Set(mergedCustomV.map(v => (v.word || '').trim().toLowerCase()));
+      (inc.customVocab || []).forEach(v => {
+        const k = (v.word || '').trim().toLowerCase();
+        if (k && !seenCV.has(k)) {
+          seenCV.add(k);
+          mergedCustomV.push(v);
+        }
+      });
+      state.xp = Math.max(state.xp || 0, inc.xp || 0);
+      state.streak = Math.max(state.streak || 0, inc.streak || 0);
+      if (inc.lastStudyDate && (!state.lastStudyDate || inc.lastStudyDate > state.lastStudyDate)) {
+        state.lastStudyDate = inc.lastStudyDate;
+      }
+      state.completedLessons = uniq(state.completedLessons, inc.completedLessons);
+      state.mistakes = uniq(state.mistakes, inc.mistakes);
+      state.masteredCards = uniq(state.masteredCards, inc.masteredCards);
+      state.masteredVocab = uniq(state.masteredVocab, inc.masteredVocab);
+      state.savedFlashcards = mergedSaved;
+      state.savedSentences = mergedSents;
+      state.customCategories = mergedCats;
+      state.customVocab = mergedCustomV;
+      // Merge importedQuiz & srsStats
+      const curImp = Array.isArray(state.importedQuiz) ? state.importedQuiz : [];
+      const seenImp = new Set(curImp.map(q => q.prompt));
+      (inc.importedQuiz || []).forEach(q => {
+        if (q && q.prompt && !seenImp.has(q.prompt)) { seenImp.add(q.prompt); curImp.push(q); }
+      });
+      state.importedQuiz = curImp;
+      state.srsStats = { ...(state.srsStats || {}), ...(inc.srsStats || {}) };
+    }
+
+    async function saveCloudSyncFile() {
+      const status = document.getElementById('cloud-sync-status');
+      const payload = {
+        ...state,
+        updatedAt: new Date().toISOString()
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      // Desktop Chrome/Edge: allow direct overwrite of sync-data.json in project folder
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'sync-data.json',
+            types: [{ description: 'JSON 同步檔', accept: { 'application/json': ['.json'] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          state.lastCloudSyncAt = payload.updatedAt;
+          saveState();
+          if (status) status.textContent = `✅ 已儲存 sync-data.json（${payload.savedFlashcards.length} 個不熟單字、${payload.savedSentences.length} 句不熟句子），推送部署後手機打開即自動同步！`;
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      // Fallback download
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sync-data.json';
+      a.click();
+      state.lastCloudSyncAt = payload.updatedAt;
+      saveState();
+      if (status) status.textContent = `✅ 已下載 sync-data.json（${payload.savedFlashcards.length} 個不熟單字），放進 ngobrol-app 資料夾並部署後手機打開即自動同步！`;
+    }
+
+    async function autoPullCloudSync(manual = false) {
+      const status = document.getElementById('cloud-sync-status');
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+        if (manual && status) status.textContent = 'ℹ️ 本機檔案預覽模式不須拉取雲端同步檔；在線上網站或手機 PWA 開啟時會自動拉取。';
+        return;
+      }
+      try {
+        const res = await fetch(`./sync-data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) {
+          if (manual && status) status.textContent = 'ℹ️ 尚無雲端同步檔（請先在電腦儲存 sync-data.json 並部署）。';
+          return;
+        }
+        const data = await res.json();
+        if (!data || !data.updatedAt) {
+          if (manual && status) status.textContent = 'ℹ️ 雲端同步檔目前為空白（請先在電腦按「儲存同步檔」並部署）。';
+          return;
+        }
+        if (!manual && state.lastCloudSyncAt && data.updatedAt <= state.lastCloudSyncAt) {
+          return;
+        }
+        mergeIncomingState(data);
+        state.lastCloudSyncAt = data.updatedAt;
+        saveState();
+        updateTopbar();
+        renderHomeDashboard();
+        renderUnits();
+        if (manual && status) {
+          status.textContent = `🎉 已從雲端合併同步！（最新時間：${data.updatedAt.slice(0, 16).replace('T', ' ')}，共 ${state.savedFlashcards.length} 個不熟單字、${state.savedSentences.length} 句不熟句子）`;
+          playSfx('win');
+        }
+      } catch (e) {
+        if (manual && status) status.textContent = '⚠️ 目前離線或無法連線，待有網路時會自動同步。';
+      }
+    }
+
     function applySyncCode() {
       const box = document.getElementById('sync-code-box');
       const status = document.getElementById('sync-status');
@@ -12155,71 +12445,7 @@ Return ONLY valid JSON with keys:
       }
       try {
         const inc = decodeSyncPayload(raw);
-        const uniq = (a, b) => [...new Set([...(a || []), ...(b || [])])];
-        // Smart merge savedFlashcards by lowercase indo (preserve highest hard level!)
-        const mergedSaved = [...(state.savedFlashcards || [])];
-        const savedMap = new Map(mergedSaved.map(c => [c.indo.trim().toLowerCase(), c]));
-        (inc.savedFlashcards || []).forEach(c => {
-          const k = (c.indo || '').trim().toLowerCase();
-          if (!k) return;
-          if (savedMap.has(k)) {
-            const ex = savedMap.get(k);
-            if (c.level === 2) ex.level = 2;
-          } else {
-            const copy = { ...c };
-            savedMap.set(k, copy);
-            mergedSaved.push(copy);
-          }
-        });
-        // Smart merge savedSentences by lowercase indo
-        const mergedSents = [...(state.savedSentences || [])];
-        const seenSents = new Set(mergedSents.map(c => c.indo.trim().toLowerCase()));
-        (inc.savedSentences || []).forEach(c => {
-          const k = (c.indo || '').trim().toLowerCase();
-          if (k && !seenSents.has(k)) {
-            seenSents.add(k);
-            mergedSents.push({ ...c, unit: 'saved_sent' });
-          }
-        });
-        // Smart merge customCategories & customVocab
-        const mergedCats = [...(state.customCategories || [])];
-        const seenCatId = new Set(mergedCats.map(c => c.id));
-        (inc.customCategories || []).forEach(c => {
-          if (c && c.id && !seenCatId.has(c.id)) {
-            seenCatId.add(c.id);
-            mergedCats.push(c);
-          }
-        });
-        const mergedCustomV = [...(state.customVocab || [])];
-        const seenCV = new Set(mergedCustomV.map(v => (v.word || '').trim().toLowerCase()));
-        (inc.customVocab || []).forEach(v => {
-          const k = (v.word || '').trim().toLowerCase();
-          if (k && !seenCV.has(k)) {
-            seenCV.add(k);
-            mergedCustomV.push(v);
-          }
-        });
-        state.xp = Math.max(state.xp || 0, inc.xp || 0);
-        state.streak = Math.max(state.streak || 0, inc.streak || 0);
-        if (inc.lastStudyDate && (!state.lastStudyDate || inc.lastStudyDate > state.lastStudyDate)) {
-          state.lastStudyDate = inc.lastStudyDate;
-        }
-        state.completedLessons = uniq(state.completedLessons, inc.completedLessons);
-        state.mistakes = uniq(state.mistakes, inc.mistakes);
-        state.masteredCards = uniq(state.masteredCards, inc.masteredCards);
-        state.masteredVocab = uniq(state.masteredVocab, inc.masteredVocab);
-        state.savedFlashcards = mergedSaved;
-        state.savedSentences = mergedSents;
-        state.customCategories = mergedCats;
-        state.customVocab = mergedCustomV;
-        // Merge importedQuiz & srsStats
-        const curImp = Array.isArray(state.importedQuiz) ? state.importedQuiz : [];
-        const seenImp = new Set(curImp.map(q => q.prompt));
-        (inc.importedQuiz || []).forEach(q => {
-          if (q && q.prompt && !seenImp.has(q.prompt)) { seenImp.add(q.prompt); curImp.push(q); }
-        });
-        state.importedQuiz = curImp;
-        state.srsStats = { ...(state.srsStats || {}), ...(inc.srsStats || {}) };
+        mergeIncomingState(inc);
         saveState();
         renderHomeDashboard();
         renderUnits();
@@ -12696,7 +12922,11 @@ Return ONLY valid JSON with keys:
           ],
           answer: 'Kopi hitam saja, saya tidak bisa minum susu.',
           replySpeak: 'Kopi hitam saja, saya tidak bisa minum susu.',
-          tip: '聽到「kopi susu atau kopi hitam（牛奶咖啡還是黑咖啡）」，直接回 Kopi hitam saja（只要黑咖啡）＋ saya tidak bisa minum susu（我不能喝牛奶）最順！'
+          tip: '聽到「kopi susu atau kopi hitam（牛奶咖啡還是黑咖啡）」，直接回 Kopi hitam saja 最順；想換別的飲料也能靈活改點！',
+          altReplies: [
+            { indo: 'Saya mau teh hangat saja, ada tidak?', zh: '我想喝熱茶就好，請問有嗎？' },
+            { indo: 'Es Americano satu ya, esnya sedikit saja.', zh: '一杯冰美式，冰塊少一點喔。' }
+          ]
         },
         {
           id: 'lr_2', type: 'listen_respond',
@@ -12921,7 +13151,163 @@ Return ONLY valid JSON with keys:
           ],
           answer: 'Iya, hati-hati di jalan juga ya! Sampai ketemu lagi!',
           replySpeak: 'Iya, hati-hati di jalan juga ya! Sampai ketemu lagi!',
-          tip: '聽到「Hati-hati di jalan（路上小心）」，回 Hati-hati di jalan juga ya! Sampai ketemu lagi!（你路上也要小心！下次見！）'
+          tip: '聽到「Hati-hati di jalan（路上小心）」，回 Hati-hati di jalan juga ya! Sampai ketemu lagi!（你路上也要小心！下次見！）',
+          altReplies: [
+            { indo: 'Oke, kalau sudah sampai rumah kabari ya!', zh: '好喔，到家跟我說一聲喔！' },
+            { indo: 'Terima kasih untuk hari ini, seru banget!', zh: '謝謝今天，聊得超開心！' }
+          ]
+        },
+        {
+          id: 'lr_17', type: 'listen_respond',
+          role: '☕ 咖啡廳店員',
+          prompt: '先聽店員問你要在哪裡喝，立刻靈活回應：',
+          incoming: 'Kopinya mau minum di sini atau dibungkus, Kak?',
+          incomingZh: '這杯咖啡要內用還是外帶呢？',
+          options: [
+            { text: 'Dibungkus saja ya, saya mau langsung jalan.', sub: '外帶就好喔，我待會要直接走。' },
+            { text: 'Saya belum tahu nama tempatnya.', sub: '我還不知道那個地方的名字。' },
+            { text: 'Boleh kurang sedikit harganya?', sub: '價錢可以便宜一點嗎？' }
+          ],
+          answer: 'Dibungkus saja ya, saya mau langsung jalan.',
+          replySpeak: 'Dibungkus saja ya, saya mau langsung jalan.',
+          tip: 'minum di sini（內用）vs dibungkus（外帶，打包）是咖啡廳與餐廳必聽關鍵字！',
+          altReplies: [
+            { indo: 'Minum di sini saja, ada tempat duduk di dekat jendela?', zh: '內用就好，靠窗有座位嗎？' },
+            { indo: 'Bawa pulang ya, terima kasih!', zh: '帶走喔，謝謝！' }
+          ]
+        },
+        {
+          id: 'lr_18', type: 'listen_respond',
+          role: '☕ 咖啡廳櫃檯',
+          prompt: '結帳時聽清楚店員問付款方式，自然回應：',
+          incoming: 'Semuanya empat puluh lima ribu. Mau bayar pakai kartu atau tunai?',
+          incomingZh: '總共四萬五千盾。要刷卡還是付現金？',
+          options: [
+            { text: 'Pakai kartu bisa ya? Ini kartunya.', sub: '可以刷卡對嗎？這是卡片。' },
+            { text: 'Pedas sedikit saja ya, jangan terlalu asin.', sub: '小辣就好，不要太鹹。' },
+            { text: 'Rumahnya dekat stasiun MRT.', sub: '他家在捷運站附近。' }
+          ],
+          answer: 'Pakai kartu bisa ya? Ini kartunya.',
+          replySpeak: 'Pakai kartu bisa ya? Ini kartunya.',
+          tip: 'bayar（付款）、kartu（卡片）、tunai（現金）；在印尼也常聽到 QRIS（掃碼支付）！',
+          altReplies: [
+            { indo: 'Pakai tunai saja, ini uangnya lima puluh ribu.', zh: '付現金就好，這給你五萬。' },
+            { indo: 'Bisa bayar pakai QRIS tidak?', zh: '可以用 QRIS 掃碼付款嗎？' }
+          ]
+        },
+        {
+          id: 'lr_19', type: 'listen_respond',
+          role: '🍜 印尼餐廳老闆',
+          prompt: '第一次來這間店不知道吃什麼，聽完老闆問話後請他推薦：',
+          incoming: 'Selamat datang! Sudah tahu mau pesan makanan apa?',
+          incomingZh: '歡迎光臨！已經想好要點什麼菜了嗎？',
+          options: [
+            { text: 'Belum nih, menu apa yang paling enak di sini?', sub: '還沒耶，這裡哪一道菜最好吃？' },
+            { text: 'Sudah selesai, terima kasih banyak!', sub: '已經完成了，非常謝謝！' },
+            { text: 'Bisa berhenti di depan lampu merah?', sub: '可以在前面紅綠燈停嗎？' }
+          ],
+          answer: 'Belum nih, menu apa yang paling enak di sini?',
+          replySpeak: 'Belum nih, menu apa yang paling enak di sini?',
+          tip: '進餐廳不知道點什麼，直接問 menu apa yang paling enak di sini?（這裡哪道最好吃？）超自然！',
+          altReplies: [
+            { indo: 'Saya mau coba makanan khas sini, ada rekomendasi?', zh: '我想試試這裡的特色菜，有推薦嗎？' },
+            { indo: 'Sebentar ya, saya lihat menunya dulu.', zh: '稍等一下喔，我先看個菜單。' }
+          ]
+        },
+        {
+          id: 'lr_20', type: 'listen_respond',
+          role: '🚕 Grab 司機（電話中）',
+          prompt: '叫車後司機打來確認位置，聽完馬上回應：',
+          incoming: 'Halo Kak, saya sudah dekat lokasi. Kakak tunggu di sebelah mana ya?',
+          incomingZh: '哈囉，我已經快到定位點了。你在哪一邊等呢？',
+          options: [
+            { text: 'Saya tunggu di depan minimarket, pakai baju hitam ya.', sub: '我在便利商店前面等，穿黑色衣服喔。' },
+            { text: 'Kopi ini rasanya enak banget.', sub: '這杯咖啡味道超棒。' },
+            { text: 'Hari Minggu saya tidak kerja.', sub: '星期天我不上班。' }
+          ],
+          answer: 'Saya tunggu di depan minimarket, pakai baju hitam ya.',
+          replySpeak: 'Saya tunggu di depan minimarket, pakai baju hitam ya.',
+          tip: '報位置神公式：di depan [地標]（在……前面）＋ pakai baju [顏色]（穿……色衣服）！',
+          altReplies: [
+            { indo: 'Di seberang stasiun ya, Pak. Saya lambaikan tangan nanti.', zh: '在車站對面喔司機，待會我揮手。' },
+            { indo: 'Tunggu sebentar ya, saya baru keluar dari gedung.', zh: '稍等一下喔，我剛走出大樓。' }
+          ]
+        },
+        {
+          id: 'lr_21', type: 'listen_respond',
+          role: '🛍️ 服飾店店員',
+          prompt: '試穿完衣服店員來關心，聽完後表達需求：',
+          incoming: 'Gimana bajunya, Kak? Ukurannya pas atau kekecilan?',
+          incomingZh: '這件衣服怎麼樣？尺寸剛好還是太小了？',
+          options: [
+            { text: 'Agak kekecilan nih, ada ukuran yang lebih besar tidak?', sub: '有點太小了耶，請問有更大一號的尺寸嗎？' },
+            { text: 'Tidak pakai es ya, saya lagi flu.', sub: '不要加冰喔，我正在感冒。' },
+            { text: 'Besok kita ketemu jam tiga sore.', sub: '明天我們下午三點見面。' }
+          ],
+          answer: 'Agak kekecilan nih, ada ukuran yang lebih besar tidak?',
+          replySpeak: 'Agak kekecilan nih, ada ukuran yang lebih besar tidak?',
+          tip: 'ke-...-an 表「太……」：kekecilan（太小）、kebesaran（太大）；lebih besar＝更大！',
+          altReplies: [
+            { indo: 'Pas banget! Saya ambil warna biru ini ya.', zh: '超合身！我要買這件藍色的喔。' },
+            { indo: 'Bahannya enak, tapi ada warna lain tidak?', zh: '材質很舒服，但有其他顏色嗎？' }
+          ]
+        },
+        {
+          id: 'lr_22', type: 'listen_respond',
+          role: '🌧️ 印尼朋友（傳語音）',
+          prompt: '約好見面但朋友突然傳語音來，先聽發生什麼事再回應：',
+          incoming: 'Aduh maaf banget ya! Di sini hujan deras dan macet parah, aku telat lima belas menit.',
+          incomingZh: '哎呀超抱歉！這邊下大雨又大塞車，我會遲到十五分鐘。',
+          options: [
+            { text: 'Gak papa kok! Hati-hati ya, aku tunggu di dalam kafe saja.', sub: '沒關係啦！路上小心喔，我在咖啡廳裡面等你就好。' },
+            { text: 'Boleh saya minta bonnya?', sub: '可以跟您要帳單嗎？' },
+            { text: 'Nasi gorengnya kurang pedas.', sub: '炒飯不夠辣。' }
+          ],
+          answer: 'Gak papa kok! Hati-hati ya, aku tunggu di dalam kafe saja.',
+          replySpeak: 'Gak papa kok! Hati-hati ya, aku tunggu di dalam kafe saja.',
+          tip: '聽到「macet（塞車）／ telat（遲到）」，用 Gak papa kok!（沒關係啦！）＋ aku tunggu di...（我在……等你）超體貼！',
+          altReplies: [
+            { indo: 'Santai aja, aku juga baru sampai kok!', zh: '放輕鬆啦，我也才剛到而已！' },
+            { indo: 'Kalau hujan terus, kita pindah ke tempat yang lebih dekat yuk?', zh: '如果一直下雨，我們換去近一點的地方吧？' }
+          ]
+        },
+        {
+          id: 'lr_23', type: 'listen_respond',
+          role: '🤒 印尼朋友（身體不適）',
+          prompt: '朋友跟你說今天身體不舒服，聽完馬上關心回應：',
+          incoming: 'Hari ini badanku agak capek dan sedikit demam, kayaknya kemarin kena hujan.',
+          incomingZh: '今天我身體有點累還有點發燒，好像昨天淋到雨了。',
+          options: [
+            { text: 'Waduh, banyak istirahat dan minum air hangat ya! Semoga cepat sembuh!', sub: '天啊，多休息多喝溫水喔！祝你早日康復！' },
+            { text: 'Wah mantap banget, selamat ya!', sub: '哇超棒的，恭喜喔！（場合完全不對）' },
+            { text: 'Boleh saya foto kamu sekarang?', sub: '我現在可以拍你嗎？' }
+          ],
+          answer: 'Waduh, banyak istirahat dan minum air hangat ya! Semoga cepat sembuh!',
+          replySpeak: 'Waduh, banyak istirahat dan minum air hangat ya! Semoga cepat sembuh!',
+          tip: '聽到對方生病（demam 發燒 / flu 感冒 / pusing 頭暈），必備暖心句：Semoga cepat sembuh!（祝你早日康復！）',
+          altReplies: [
+            { indo: 'Istirahat dulu di rumah ya, jangan lupa minum obat.', zh: '先在家休息喔，別忘了吃藥。' },
+            { indo: 'Kalau belum enak badan, kita ketemu minggu depan aja gak papa.', zh: '如果還沒舒服，我們下週再見也沒關係。' }
+          ]
+        },
+        {
+          id: 'lr_24', type: 'listen_respond',
+          role: '📷 外拍朋友（討論現場）',
+          prompt: '外拍換點時聽聽朋友的意見，再靈活回應：',
+          incoming: 'Menurut kamu sudut ini cahayanya bagus tidak, atau kita pindah ke dekat jendela?',
+          incomingZh: '你覺得這個角度光線好嗎，還是我們移到窗戶旁邊？',
+          options: [
+            { text: 'Di dekat jendela cahayanya lebih lembut, yuk kita coba di sana!', sub: '窗戶旁邊的光線比較柔和，我們去那邊試試吧！' },
+            { text: 'Saya mau bayar pakai tunai saja.', sub: '我想付現金就好。' },
+            { text: 'Rumah makannya buka jam sebelas.', sub: '那間餐廳十一點開門。' }
+          ],
+          answer: 'Di dekat jendela cahayanya lebih lembut, yuk kita coba di sana!',
+          replySpeak: 'Di dekat jendela cahayanya lebih lembut, yuk kita coba di sana!',
+          tip: '討論拍攝或選擇地點時，用 lebih [形容詞]（比較……）＋ yuk kita coba di sana（我們去那邊試試吧）超自然！',
+          altReplies: [
+            { indo: 'Di sini juga bagus kok, kita ambil beberapa foto dulu baru pindah.', zh: '這裡也不錯喔，我們先拍幾張再換地方。' },
+            { indo: 'Agak gelap sedikit, mungkin di luar lebih terang.', zh: '稍微暗了一點，外面可能比較亮。' }
+          ]
         }
       ],
       speak_output: [
@@ -13137,7 +13523,139 @@ Return ONLY valid JSON with keys:
           accept: ['Satu dua tiga cekrek bagus banget', 'Satu dua tiga cekrek bagus'],
           keywords: ['satu', 'dua', 'tiga', 'bagus'],
           speak: 'Satu, dua, tiga, cekrek! Bagus banget!',
-          tip: 'tiga（三）和 bagus（好看）都是 g，不是 k！'
+          tip: 'tiga（三）和 bagus（好看）都是 g，不是 k！',
+          altReplies: [
+            { indo: 'Cakep banget hasilnya!', zh: '拍出來超帥／超美！' },
+            { indo: 'Keren, kita coba satu gaya lagi ya!', zh: '超酷，我們再試一個姿勢喔！' }
+          ]
+        },
+        {
+          id: 'so_17', type: 'speak_output',
+          scene: '☕ 外帶點單',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '外帶就好，謝謝。',
+          context: '在咖啡廳或小吃店點餐',
+          answer: 'Dibungkus saja, terima kasih.',
+          accept: ['Dibungkus saja terima kasih', 'Dibungkus aja makasih', 'Bawa pulang saja terima kasih'],
+          keywords: ['dibungkus', 'saja'],
+          speak: 'Dibungkus saja, terima kasih.',
+          tip: 'dibungkus＝外帶打包；如果內用就說 Makan di sini saja / Minum di sini saja！',
+          altReplies: [
+            { indo: 'Bawa pulang ya, Kak.', zh: '帶走喔。' },
+            { indo: 'Minum di sini saja ya.', zh: '內用就好喔。' }
+          ]
+        },
+        {
+          id: 'so_18', type: 'speak_output',
+          scene: '💳 結帳付款',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '請問這裡可以刷卡嗎？',
+          context: '餐廳或商店準備結帳時',
+          answer: 'Bisa bayar pakai kartu tidak?',
+          accept: ['Bisa bayar pakai kartu tidak', 'Di sini bisa bayar pakai kartu tidak', 'Bisa pakai kartu nggak'],
+          keywords: ['bisa', 'bayar', 'kartu'],
+          speak: 'Bisa bayar pakai kartu tidak?',
+          tip: 'bayar pakai [方式]＝用……付款（kartu 刷卡、tunai 現金、QRIS 掃碼）！',
+          altReplies: [
+            { indo: 'Terima kartu kredit tidak?', zh: '收信用卡嗎？' },
+            { indo: 'Boleh bayar pakai tunai saja?', zh: '可以只付現金嗎？' }
+          ]
+        },
+        {
+          id: 'so_19', type: 'speak_output',
+          scene: '🗺️ 問路找地點',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '不好意思，請問廁所在哪裡？',
+          context: '在餐廳、商場或車站',
+          answer: 'Permisi, toilet di mana ya?',
+          accept: ['Permisi toilet di mana ya', 'Permisi kamar mandi di mana ya', 'Maaf toilet di sebelah mana'],
+          keywords: ['permisi', 'toilet', 'mana'],
+          speak: 'Permisi, toilet di mana ya?',
+          tip: '公眾場所問廁所用 toilet 或 kamar mandi 都可以，開頭加 Permisi 最有禮貌！',
+          altReplies: [
+            { indo: 'Permisi, kamar mandinya di sebelah mana ya?', zh: '不好意思，洗手間在哪一邊呢？' },
+            { indo: 'Maaf, stasiun MRT di dekat sini tidak?', zh: '抱歉，捷運站在這附近嗎？' }
+          ]
+        },
+        {
+          id: 'so_20', type: 'speak_output',
+          scene: '🌧️ 塞車遲到報備',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '抱歉，這邊塞車，我可能會晚到十分鐘。',
+          context: '跟朋友約見面但路上塞車',
+          answer: 'Maaf, di sini macet, aku telat sepuluh menit ya.',
+          accept: ['Maaf di sini macet aku telat sepuluh menit ya', 'Maaf macet banget aku telat sepuluh menit', 'Maaf jalanan macet saya telat sepuluh menit'],
+          keywords: ['maaf', 'macet', 'telat', 'menit'],
+          speak: 'Maaf, di sini macet, aku telat sepuluh menit ya.',
+          tip: 'macet＝塞車、telat＝遲到、sepuluh menit＝十分鐘！',
+          altReplies: [
+            { indo: 'Tunggu sebentar ya, lima menit lagi aku sampai!', zh: '稍等一下喔，再五分鐘我就到了！' },
+            { indo: 'Lagi hujan deras nih, agak lama sedikit ya.', zh: '正在下大雨耶，會稍微久一點喔。' }
+          ]
+        },
+        {
+          id: 'so_21', type: 'speak_output',
+          scene: '🛍️ 逛街問尺寸',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '請問這件有大一點的尺寸嗎？',
+          context: '買衣服或鞋子時',
+          answer: 'Ada ukuran yang lebih besar tidak?',
+          accept: ['Ada ukuran yang lebih besar tidak', 'Ini ada ukuran lebih besar nggak', 'Boleh lihat ukuran yang lebih besar'],
+          keywords: ['ada', 'ukuran', 'lebih', 'besar'],
+          speak: 'Ada ukuran yang lebih besar tidak?',
+          tip: 'ukuran＝尺寸；lebih besar＝更大；lebih kecil＝更小！',
+          altReplies: [
+            { indo: 'Ada warna lain tidak, Kak?', zh: '請問有其他顏色嗎？' },
+            { indo: 'Boleh saya coba dulu?', zh: '我可以先試穿嗎？' }
+          ]
+        },
+        {
+          id: 'so_22', type: 'speak_output',
+          scene: '🍜 請老闆推薦',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '這裡哪一道菜最好吃？',
+          context: '走進一間新餐廳看菜單時',
+          answer: 'Menu apa yang paling enak di sini?',
+          accept: ['Menu apa yang paling enak di sini', 'Makanan apa yang paling enak di sini', 'Yang paling enak di sini apa'],
+          keywords: ['apa', 'paling', 'enak', 'sini'],
+          speak: 'Menu apa yang paling enak di sini?',
+          tip: 'paling enak＝最好吃！加上 di sini（在這裡）就能請店家推薦招牌菜。',
+          altReplies: [
+            { indo: 'Ada rekomendasi makanan yang tidak terlalu pedas?', zh: '有推薦不會太辣的菜嗎？' },
+            { indo: 'Saya ikut pesan yang sama saja ya.', zh: '我跟著點一樣的就好喔。' }
+          ]
+        },
+        {
+          id: 'so_23', type: 'speak_output',
+          scene: '🤒 關心朋友',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '多休息喔，祝你早日康復！',
+          context: '朋友感冒或身體不舒服時',
+          answer: 'Banyak istirahat ya, semoga cepat sembuh!',
+          accept: ['Banyak istirahat ya semoga cepat sembuh', 'Istirahat yang banyak ya semoga cepat sembuh'],
+          keywords: ['istirahat', 'semoga', 'cepat', 'sembuh'],
+          speak: 'Banyak istirahat ya, semoga cepat sembuh!',
+          tip: 'istirahat＝休息、semoga cepat sembuh＝祝早日康復，超實用的暖心句！',
+          altReplies: [
+            { indo: 'Jangan lupa minum air hangat dan obat ya.', zh: '別忘了喝溫水跟吃藥喔。' },
+            { indo: 'Kalau butuh bantuan, bilang aku ya!', zh: '如果需要幫忙，跟我說喔！' }
+          ]
+        },
+        {
+          id: 'so_24', type: 'speak_output',
+          scene: '☀️ 聊生活與天氣',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '今天天氣超熱，我想喝冰的。',
+          context: '跟朋友出門散步時閒聊',
+          answer: 'Hari ini panas banget, aku mau minum yang dingin.',
+          accept: ['Hari ini panas banget aku mau minum yang dingin', 'Hari ini cuacanya panas banget aku mau minum dingin'],
+          keywords: ['panas', 'banget', 'minum', 'dingin'],
+          speak: 'Hari ini panas banget, aku mau minum yang dingin.',
+          tip: 'yang dingin＝冰的那種（飲料），在印尼文裡用 yang + 形容詞代替名詞超常見！',
+          altReplies: [
+            { indo: 'Yuk mampir beli es teh dulu!', zh: '走吧先順道買杯冰茶！' },
+            { indo: 'Kita istirahat sebentar di tempat yang adem yuk.', zh: '我們去涼快一點的地方休息一下吧。' }
+          ]
         }
       ]
     };
@@ -13345,6 +13863,938 @@ Return ONLY valid JSON with keys:
 
     function startShadowingMode() {
       startSpecialDrill('listen_respond');
+    }
+
+    // ==================== 3-ROUND CONTINUOUS MINI THEATERS ====================
+    const MINI_THEATERS = [
+      {
+        id: 'th_coffee',
+        ico: '☕',
+        title: '咖啡廳點黑咖啡全流程',
+        desc: '點黑咖啡不喝牛奶 → 確認不加糖 → 結帳與道謝',
+        turns: [
+          {
+            role: '☕ 咖啡廳店員（第 1/3 回合）',
+            incoming: 'Halo Kak, mau pesan minum apa hari ini? Kopi susu kami lagi promo lho.',
+            incomingZh: '哈囉，今天想點什麼飲料？我們的牛奶咖啡正在特價喔。',
+            options: [
+              { text: 'Kopi hitam saja ya, saya tidak bisa minum susu.', sub: '只要黑咖啡喔，我不能喝牛奶。' },
+              { text: 'Saya sudah kenyang banget, terima kasih.', sub: '我已經超飽了，謝謝。' },
+              { text: 'Boleh saya foto kafe ini dulu?', sub: '我可以先拍這間咖啡廳嗎？' }
+            ],
+            answer: 'Kopi hitam saja ya, saya tidak bisa minum susu.',
+            tip: '先禮貌回絕特價拿鐵，直接點 Kopi hitam saja ＋ 說明 tidak bisa minum susu！'
+          },
+          {
+            role: '☕ 咖啡廳店員（第 2/3 回合）',
+            incoming: 'Oh begitu, siap! Kopi hitamnya mau panas atau es? Pakai gula tidak?',
+            incomingZh: '喔這樣啊，好的！黑咖啡要熱的還是冰的？要加糖嗎？',
+            options: [
+              { text: 'Yang panas saja, tidak pakai gula ya.', sub: '熱的就好，不要加糖喔。' },
+              { text: 'Saya kerja jadi fotografer di Taiwan.', sub: '我在台灣當攝影師。' },
+              { text: 'Kepala ke kiri sedikit ya.', sub: '頭往左邊一點點喔。' }
+            ],
+            answer: 'Yang panas saja, tidak pakai gula ya.',
+            tip: '聽到「panas atau es? Pakai gula tidak?」，一次回答溫度（Yang panas saja）與甜度（tidak pakai gula）最俐落！'
+          },
+          {
+            role: '☕ 咖啡廳店員（第 3/3 回合）',
+            incoming: 'Oke, satu kopi hitam panas tanpa gula. Semuanya tiga puluh ribu, silakan tunggu sebentar ya!',
+            incomingZh: '好，一杯熱黑咖啡無糖。總共三萬盾，請稍等一下喔！',
+            options: [
+              { text: 'Ini uangnya, terima kasih banyak ya!', sub: '這是錢，非常謝謝你喔！' },
+              { text: 'Maaf, saya belum pernah ke Bali.', sub: '抱歉，我還沒去過峇里島。' },
+              { text: 'Majikan saya baik banget.', sub: '我的雇主人超好。' }
+            ],
+            answer: 'Ini uangnya, terima kasih banyak ya!',
+            tip: '聽到金額＋tunggu sebentar（稍等），遞錢說 Ini uangnya, terima kasih banyak ya! 完美收尾！'
+          }
+        ]
+      },
+      {
+        id: 'th_photo',
+        ico: '📷',
+        title: '外拍現場引導長輩全流程',
+        desc: '禮貌詢問阿姨 → 溫柔引導不用笑與微調姿勢 → 拍完稱讚道謝',
+        turns: [
+          {
+            role: '👵 移工長輩（第 1/3 回合）',
+            incoming: 'Oh Mas fotografer ya? Mau foto saya di sini?',
+            incomingZh: '喔帥哥是攝影師對嗎？要在這裡拍我嗎？',
+            options: [
+              { text: 'Iya Bu, permisi, boleh saya foto Ibu di sini sebentar?', sub: '是的阿姨，不好意思，我可以在這裡拍您一下嗎？' },
+              { text: 'Tidak, saya mau beli nasi goreng.', sub: '不，我想買炒飯。' },
+              { text: 'Ini bukan alkohol, ini air tebu.', sub: '這不是酒精，這是甘蔗汁。' }
+            ],
+            answer: 'Iya Bu, permisi, boleh saya foto Ibu di sini sebentar?',
+            tip: '對長輩稱呼 Bu / Ibu，加上 permisi ＋ boleh saya... sebentar（一下下）超有禮貌！'
+          },
+          {
+            role: '👵 移工長輩（第 2/3 回合）',
+            incoming: 'Boleh Mas, tapi saya agak malu. Harus senyum lebar ya?',
+            incomingZh: '可以喔帥哥，但我有點害羞。要笑得很開嗎？',
+            options: [
+              { text: 'Tidak usah senyum Bu, kepala ke kiri sedikit, lihat sini dengan tenang saja.', sub: '不用笑喔阿姨，頭往左邊一點點，平靜地看這裡就好。' },
+              { text: 'Jangan duduk di situ, cepat berdiri!', sub: '不要坐那裡，快站起來！（語氣太命令）' },
+              { text: 'Kopinya terlalu pahit buat saya.', sub: '這杯咖啡對我來說太苦了。' }
+            ],
+            answer: 'Tidak usah senyum Bu, kepala ke kiri sedikit, lihat sini dengan tenang saja.',
+            tip: '安撫害羞的長輩，用 Tidak usah senyum ＋ dengan tenang（平靜地）比 jangan 溫柔十倍！'
+          },
+          {
+            role: '👵 移工長輩（第 3/3 回合）',
+            incoming: 'Sudah selesai Mas? Hasilnya kelihatan bagus tidak?',
+            incomingZh: '帥哥拍完了嗎？拍起來好看嗎？',
+            options: [
+              { text: 'Sudah selesai Bu! Ekspresi Ibu bagus banget, terima kasih banyak ya!', sub: '拍完了阿姨！您的表情超棒，非常謝謝您！' },
+              { text: 'Belum tahu, saya lupa bawa uang.', sub: '還不知道，我忘記帶錢了。' },
+              { text: 'Aamiin, hati-hati di jalan!', sub: '阿門，路上小心！' }
+            ],
+            answer: 'Sudah selesai Bu! Ekspresi Ibu bagus banget, terima kasih banyak ya!',
+            tip: '拍完立刻誇獎 Ekspresi Ibu bagus banget!（您的表情超棒！）會讓長輩超開心！'
+          }
+        ]
+      },
+      {
+        id: 'th_school',
+        ico: '🏫',
+        title: '移工學校與學生聊夢想',
+        desc: '聊攝影工作 → 關心雇主近況 → 祝福對方回印尼開咖啡小店',
+        turns: [
+          {
+            role: '🏫 移工學校學生 Siti（第 1/3 回合）',
+            incoming: 'Halo Mas! Tadi kamu yang foto kelas kami ya? Kamu kerja apa biasanya?',
+            incomingZh: '哈囉！剛才是你幫我們班拍照對嗎？你平常做什麼工作？',
+            options: [
+              { text: 'Iya! Aku fotografer, biasanya foto orang, dan sekarang lagi belajar bahasa Indonesia.', sub: '對！我是攝影師，通常拍人像，現在也正在學印尼文。' },
+              { text: 'Pedas sedikit saja, tidak pakai kecap.', sub: '微辣就好，不要加甜醬油。' },
+              { text: 'Rumah makannya di sebelah kanan.', sub: '餐廳在右邊。' }
+            ],
+            answer: 'Iya! Aku fotografer, biasanya foto orang, dan sekarang lagi belajar bahasa Indonesia.',
+            tip: '自然帶出職業＋正在學印尼文，瞬間拉近距離！'
+          },
+          {
+            role: '🏫 移工學校學生 Siti（第 2/3 回合）',
+            incoming: 'Wah keren banget! Di sini aku kerja jaga nenek, setiap hari Minggu baru bisa ke sekolah.',
+            incomingZh: '哇超酷的！我在這裡工作是照顧阿嬤，每個星期天才能來學校。',
+            options: [
+              { text: 'Semangat ya! Majikan kamu dan neneknya baik tidak?', sub: '加油喔！你的雇主跟阿嬤人好嗎？' },
+              { text: 'Saya mau pesan dua gelas kopi.', sub: '我想點兩杯咖啡。' },
+              { text: 'Maaf, saya tidak tahu jalan ke stasiun.', sub: '抱歉，我不知道去車站的路。' }
+            ],
+            answer: 'Semangat ya! Majikan kamu dan neneknya baik tidak?',
+            tip: '聽到對方辛苦工作又週末上學，先回 Semangat ya!（加油！）再自然關心雇主與阿嬤！'
+          },
+          {
+            role: '🏫 移工學校學生 Siti（第 3/3 回合）',
+            incoming: 'Alhamdulillah baik banget! Nanti kalau pulang ke Wonosobo, aku mau buka warung kopi sendiri.',
+            incomingZh: '感謝真主，人超好的！以後如果回 Wonosobo，我想開一間自己的咖啡小店。',
+            options: [
+              { text: 'Wah, Aamiin! Aku pernah ke Wonosobo juga, nanti pasti mampir minum kopi kamu!', sub: '哇，願成真！我也去過 Wonosobo，以後一定順道去喝你的咖啡！' },
+              { text: 'Tidak usah, aku sudah kenyang.', sub: '不用了，我已經吃飽了。' },
+              { text: 'Bisa pelan-pelan sedikit ya?', sub: '可以稍微慢一點嗎？' }
+            ],
+            answer: 'Wah, Aamiin! Aku pernah ke Wonosobo juga, nanti pasti mampir minum kopi kamu!',
+            tip: '用 Aamiin 祝福夢想＋分享共通連結（去過 Wonosobo）＋ mampir（順道拜訪），超道地暖心！'
+          }
+        ]
+      },
+      {
+        id: 'th_mocktail',
+        ico: '🍹',
+        title: '邀請穆斯林朋友喝甘蔗汁特調',
+        desc: '安撫無酒精清真 → 對方誇好喝問做法 → 約下次見面',
+        turns: [
+          {
+            role: '🍹 穆斯林朋友（第 1/3 回合）',
+            incoming: 'Eh, minuman ini kelihatan segar banget! Tapi ada alkoholnya tidak ya?',
+            incomingZh: '欸，這杯飲料看起來超清爽！但裡面有酒精嗎？',
+            options: [
+              { text: 'Tenang, ini bukan alkohol! Aku pakai air tebu untuk ganti rum, jadi halal.', sub: '放心，這不是酒精！我用甘蔗汁代替蘭姆酒，所以是清真的。' },
+              { text: 'Iya, saya selalu pesan kopi hitam.', sub: '對，我總是點黑咖啡。' },
+              { text: 'Permisi Bu, boleh saya lewat?', sub: '不好意思阿姨，我可以借過嗎？' }
+            ],
+            answer: 'Tenang, ini bukan alkohol! Aku pakai air tebu untuk ganti rum, jadi halal.',
+            tip: '關鍵句型：pakai [air tebu] untuk ganti [rum]（用甘蔗汁代替蘭姆酒）＋ jadi halal（所以是清真的）！'
+          },
+          {
+            role: '🍹 穆斯林朋友（第 2/3 回合）',
+            incoming: 'Wah serius?! Enak banget dan manisnya pas! Kamu bikin sendiri?',
+            incomingZh: '哇真的嗎？！超好喝而且甜度剛剛好！你自己做的嗎？',
+            options: [
+              { text: 'Iya, aku bikin sendiri! Akhir-akhir ini aku lagi latihan bikin moktail.', sub: '對，我自己做的！最近我正在練習做無酒精調酒。' },
+              { text: 'Belum, aku mau pulang sekarang.', sub: '還沒，我現在想回家。' },
+              { text: 'Harganya lima puluh ribu.', sub: '價錢是五萬盾。' }
+            ],
+            answer: 'Iya, aku bikin sendiri! Akhir-akhir ini aku lagi latihan bikin moktail.',
+            tip: 'bikin sendiri（自己做）＋ akhir-akhir ini（最近）＋ lagi latihan（正在練習）！'
+          },
+          {
+            role: '🍹 穆斯林朋友（第 3/3 回合）',
+            incoming: 'Keren banget! Hari Minggu depan kamu bisa ajarin aku cara bikinnya tidak?',
+            incomingZh: '超酷！下個星期天你可以教我怎麼做嗎？',
+            options: [
+              { text: 'Bisa banget! Nanti hari Minggu kita ketemu lagi ya!', sub: '當然可以！到時候星期天我們再見面喔！' },
+              { text: 'Tidak boleh, itu terlalu pedas.', sub: '不行，那太辣了。' },
+              { text: 'Maaf, saya tidak mengerti.', sub: '抱歉，我不懂。' }
+            ],
+            answer: 'Bisa banget! Nanti hari Minggu kita ketemu lagi ya!',
+            tip: '爽快答應說 Bisa banget!（完全可以／超可以！）＋ kita ketemu lagi ya!（我們再見面喔！）'
+          }
+        ]
+      },
+      {
+        id: 'th_grab',
+        ico: '🚕',
+        title: '搭 Grab 叫車與指路全流程',
+        desc: '報上車地點 → 溝通塞車改路 → 抵達付錢道謝',
+        turns: [
+          {
+            role: '🚕 Grab 司機（第 1/3 回合）',
+            incoming: 'Halo Kak, saya sudah sampai di depan pintu keluar stasiun. Kakak pakai baju warna apa?',
+            incomingZh: '哈囉，我已經到車站出口前面了。你穿什麼顏色的衣服？',
+            options: [
+              { text: 'Saya pakai baju biru di sebelah kanan pintu keluar, Pak.', sub: '司機您好，我穿藍色衣服在出口右邊。' },
+              { text: 'Saya mau pesan nasi goreng tidak pedas.', sub: '我想點不辣的炒飯。' },
+              { text: 'Ada ukuran yang lebih besar tidak?', sub: '請問有大一點的尺寸嗎？' }
+            ],
+            answer: 'Saya pakai baju biru di sebelah kanan pintu keluar, Pak.',
+            tip: '跟司機對接最快的方式：顏色（baju biru）＋方位（sebelah kanan 右邊）！',
+            altReplies: [
+              { indo: 'Saya di depan minimarket ya, Pak. Sebentar saya jalan ke sana.', zh: '我在超商前面喔司機，等一下我走過去。' }
+            ]
+          },
+          {
+            role: '🚕 Grab 司機（第 2/3 回合）',
+            incoming: 'Oke sudah ketemu! Di depan jalannya agak macet, boleh saya lewat jalan kecil biar lebih cepat?',
+            incomingZh: '好看到你了！前面路有點塞車，我可以走小路比較快嗎？',
+            options: [
+              { text: 'Boleh Pak, lewat yang lebih cepat saja, terima kasih!', sub: '可以喔司機，走比較快的那條就好，謝謝！' },
+              { text: 'Tidak pakai gula ya, terima kasih.', sub: '不要加糖喔，謝謝。' },
+              { text: 'Aamiin, semoga cepat sembuh!', sub: '阿門，祝早日康復！' }
+            ],
+            answer: 'Boleh Pak, lewat yang lebih cepat saja, terima kasih!',
+            tip: 'lewat＝經過／走（某條路）；biar lebih cepat＝為了更快！',
+            altReplies: [
+              { indo: 'Silakan Pak, saya tidak buru-buru kok, santai saja.', zh: '請便司機，我不趕時間啦，慢慢開就好。' }
+            ]
+          },
+          {
+            role: '🚕 Grab 司機（第 3/3 回合）',
+            incoming: 'Sudah sampai di depan kafenya ya, Kak. Mau turun di sini saja?',
+            incomingZh: '已經到咖啡廳前面囉，要在這裡下車嗎？',
+            options: [
+              { text: 'Iya, berhenti di sini saja Pak. Terima kasih banyak, hati-hati di jalan!', sub: '對，停在這裡就好司機。非常謝謝，路上小心！' },
+              { text: 'Belum, saya masih mau belajar.', sub: '還沒，我還想學習。' },
+              { text: 'Menu apa yang paling enak?', sub: '哪道菜最好吃？' }
+            ],
+            answer: 'Iya, berhenti di sini saja Pak. Terima kasih banyak, hati-hati di jalan!',
+            tip: '下車必備句：Berhenti di sini saja（停這就好）＋ Terima kasih banyak！',
+            altReplies: [
+              { indo: 'Maju sedikit lagi ya Pak, di depan pintu masuk.', zh: '再往前一點點喔司機，在入口前面。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'th_restaurant',
+        ico: '🍜',
+        title: '印尼餐廳點餐與買單全流程',
+        desc: '請老闆推薦招牌菜 → 調整口味加飲料 → 結帳稱讚',
+        turns: [
+          {
+            role: '🍜 餐廳店員（第 1/3 回合）',
+            incoming: 'Silakan duduk, Kak! Sudah tahu mau pesan apa atau mau saya rekomendasikan?',
+            incomingZh: '請坐！已經想好要點什麼，還是要我幫你推薦？',
+            options: [
+              { text: 'Boleh rekomendasikan yang paling enak tapi tidak terlalu pedas?', sub: '可以推薦最好吃但不要太辣的嗎？' },
+              { text: 'Saya tunggu di depan pintu keluar.', sub: '我在出口前面等。' },
+              { text: 'Boleh saya coba ukuran L?', sub: '我可以試穿 L 號嗎？' }
+            ],
+            answer: 'Boleh rekomendasikan yang paling enak tapi tidak terlalu pedas?',
+            tip: '用 yang paling enak（最好吃的）＋ tapi tidak terlalu pedas（但不要太辣）一次說清楚偏好！',
+            altReplies: [
+              { indo: 'Saya mau soto ayam satu dan sate ayam satu porsi ya.', zh: '我要一份雞肉湯和一份雞肉沙嗲喔。' }
+            ]
+          },
+          {
+            role: '🍜 餐廳店員（第 2/3 回合）',
+            incoming: 'Kalau begitu mie goreng spesial kami enak banget! Minumnya mau es teh manis atau air mineral?',
+            incomingZh: '那我們的招牌炒麵超好吃！飲料要冰甜茶還是礦泉水？',
+            options: [
+              { text: 'Oke mie gorengnya satu, minumnya es teh tawar saja ya.', sub: '好，一份炒麵，飲料要無糖冰茶就好喔。' },
+              { text: 'Saya tidak tahu jalannya ke mana.', sub: '我不知道路往哪裡。' },
+              { text: 'Kepala ke kanan sedikit ya.', sub: '頭往右邊一點點喔。' }
+            ],
+            answer: 'Oke mie gorengnya satu, minumnya es teh tawar saja ya.',
+            tip: '印尼超實用飲料字：es teh manis（甜冰茶）vs es teh tawar（無糖冰茶）！',
+            altReplies: [
+              { indo: 'Air mineral saja satu, tidak usah dingin ya.', zh: '一瓶礦泉水就好，不用冰喔。' }
+            ]
+          },
+          {
+            role: '🍜 餐廳店員（第 3/3 回合）',
+            incoming: 'Permisi Kak, ini bonnya total enam puluh ribu. Makanannya cocok di lidah?',
+            incomingZh: '不好意思，這是帳單總共六萬盾。餐點合胃口嗎？',
+            options: [
+              { text: 'Enak banget, cocok sekali! Bisa bayar pakai kartu?', sub: '超好吃，非常合胃口！請問可以刷卡嗎？' },
+              { text: 'Maaf saya telat sepuluh menit.', sub: '抱歉我遲到十分鐘。' },
+              { text: 'Besok saya mau pulang ke rumah.', sub: '明天我想回家。' }
+            ],
+            answer: 'Enak banget, cocok sekali! Bisa bayar pakai kartu?',
+            tip: 'cocok di lidah＝合胃口；誇完再順便問付款方式，自然又流暢！',
+            altReplies: [
+              { indo: 'Enak banget! Ini uang tunainya ya, kembaliannya ambil saja.', zh: '超好吃！這是現金，零錢不用找了。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'th_rainplan',
+        ico: '🌧️',
+        title: '下雨天塞車臨時改約行程',
+        desc: '朋友塞車晚到 → 討論改去室內 → 敲定新見面點',
+        turns: [
+          {
+            role: '💬 朋友 Budi（第 1/3 回合）',
+            incoming: 'Halo! Aduh di luar hujan deras banget nih, kayaknya kita tidak bisa jalan-jalan di taman.',
+            incomingZh: '哈囉！哎呀外面雨下超大，看來我們沒辦法去公園散步了。',
+            options: [
+              { text: 'Iya nih deras banget! Kita cari tempat di dalam ruangan saja yuk?', sub: '對啊超大的！我們找個室內的地方好不好？' },
+              { text: 'Saya mau beli baju warna putih.', sub: '我想買白色的衣服。' },
+              { text: 'Berhenti di depan lampu merah ya.', sub: '停在紅綠燈前面喔。' }
+            ],
+            answer: 'Iya nih deras banget! Kita cari tempat di dalam ruangan saja yuk?',
+            tip: 'di dalam ruangan＝在室內；yuk＝走吧／好不好（揪人神器）！',
+            altReplies: [
+              { indo: 'Gak papa, kita langsung makan siang dulu aja gimana?', zh: '沒關係，我們先直接去吃午餐怎麼樣？' }
+            ]
+          },
+          {
+            role: '💬 朋友 Budi（第 2/3 回合）',
+            incoming: 'Ide bagus! Dekat sini ada kafe yang nyaman dan ada restoran Padang, kamu lebih suka yang mana?',
+            incomingZh: '好主意！這附近有間很舒服的咖啡廳還有一間巴東餐廳，你比較想去哪一個？',
+            options: [
+              { text: 'Aku lagi lapar, kita makan dulu di restoran Padang, habis itu baru ngopi yuk!', sub: '我正好餓了，我們先去巴東餐廳吃飯，吃完再去喝咖啡吧！' },
+              { text: 'Bisa kurang jadi seratus ribu?', sub: '可以便宜一點變十萬嗎？' },
+              { text: 'Toiletnya di lantai dua.', sub: '廁所在二樓。' }
+            ],
+            answer: 'Aku lagi lapar, kita makan dulu di restoran Padang, habis itu baru ngopi yuk!',
+            tip: 'habis itu baru ...＝做完那件事之後才……，串起兩個行程超道地！',
+            altReplies: [
+              { indo: 'Ke kafe dulu saja, aku masih kenyang nih.', zh: '先去咖啡廳就好，我還蠻飽的耶。' }
+            ]
+          },
+          {
+            role: '💬 朋友 Budi（第 3/3 回合）',
+            incoming: 'Setuju banget! Aku jalan sekarang ya, kira-kira sepuluh menit lagi sampai.',
+            incomingZh: '完全同意！我現在出發喔，大概再十分鐘就到。',
+            options: [
+              { text: 'Siap! Aku pesan meja dulu ya, hati-hati di jalan dan jangan lupa bawa payung!', sub: '收到！我先佔位子喔，路上小心別忘了帶傘！' },
+              { text: 'Terima kasih, fotonya bagus banget.', sub: '謝謝，照片超好看。' },
+              { text: 'Ini bukan alkohol, ini halal.', sub: '這不是酒精，這是清真的。' }
+            ],
+            answer: 'Siap! Aku pesan meja dulu ya, hati-hati di jalan dan jangan lupa bawa payung!',
+            tip: 'Siap!＝收到／沒問題！jangan lupa bawa payung＝別忘了帶雨傘！',
+            altReplies: [
+              { indo: 'Oke, nanti kalau sudah sampai depan restoran telepon aku ya!', zh: '好喔，待會到了餐廳門口打給我喔！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'th_market',
+        ico: '🛍️',
+        title: '逛市集買衣服與溫柔殺價',
+        desc: '看材質問尺寸 → 問價錢溫柔殺價 → 成交道謝',
+        turns: [
+          {
+            role: '🛍️ 市集老闆娘（第 1/3 回合）',
+            incoming: 'Mari mampir, Kak! Lagi cari kemeja batik atau kaos santai?',
+            incomingZh: '歡迎進來逛逛！想找蠟染襯衫還是休閒 T 恤呢？',
+            options: [
+              { text: 'Lagi lihat-lihat kemeja batik, yang warna biru ini ada ukuran L tidak?', sub: '正在逛蠟染襯衫，請問這件藍色的有 L 號嗎？' },
+              { text: 'Saya sudah makan siang tadi.', sub: '我剛才吃過午餐了。' },
+              { text: 'Tolong pelan-pelan sedikit nyetirnya.', sub: '請稍微開慢一點。' }
+            ],
+            answer: 'Lagi lihat-lihat kemeja batik, yang warna biru ini ada ukuran L tidak?',
+            tip: 'lihat-lihat＝隨便逛逛看看，進店被招呼時說 Lagi lihat-lihat 超好用！',
+            altReplies: [
+              { indo: 'Saya cari oleh-oleh buat teman di Taiwan, ada yang bahannya adem?', zh: '我想找伴手禮給台灣的朋友，有材質涼爽的嗎？' }
+            ]
+          },
+          {
+            role: '🛍️ 市集老闆娘（第 2/3 回合）',
+            incoming: 'Ada dong! Ini bahannya katun halus, harganya dua ratus ribu saja.',
+            incomingZh: '當然有！這件是細棉材質，價錢只要二十萬盾喔。',
+            options: [
+              { text: 'Bahannya memang bagus sih, tapi boleh kurang jadi seratus lima puluh ribu tidak, Bu?', sub: '材質確實很不錯啦，但阿姨可以算便宜一點十五萬盾嗎？' },
+              { text: 'Saya tidak bisa minum kopi malam-malam.', sub: '我晚上不能喝咖啡。' },
+              { text: 'Semoga cepat sembuh ya, Bu!', sub: '祝您早日康復喔阿姨！' }
+            ],
+            answer: 'Bahannya memang bagus sih, tapi boleh kurang jadi seratus lima puluh ribu tidak, Bu?',
+            tip: '印尼殺價藝術：先稱讚（memang bagus sih）＋微笑問 boleh kurang jadi [價錢] tidak, Bu?！',
+            altReplies: [
+              { indo: 'Kalau beli dua potong, boleh dapat harga lebih murah tidak?', zh: '如果買兩件的話，可以算便宜一點嗎？' }
+            ]
+          },
+          {
+            role: '🛍️ 市集老闆娘（第 3/3 回合）',
+            incoming: 'Wah, buat Kakak saya kasih seratus tujuh puluh ribu deh, harga teman ya!',
+            incomingZh: '哇，算你十七萬盾好了，朋友價喔！',
+            options: [
+              { text: 'Oke deal, Bu! Saya ambil yang ini satu ya, terima kasih banyak!', sub: '好成交阿姨！我要這件一件，非常謝謝您！' },
+              { text: 'Maaf, jalanannya macet banget.', sub: '抱歉，路上超塞車。' },
+              { text: 'Kita ketemu di stasiun jam lima.', sub: '我們五點在車站見。' }
+            ],
+            answer: 'Oke deal, Bu! Saya ambil yang ini satu ya, terima kasih banyak!',
+            tip: '印尼人逛街成交超常直接講英文借詞 Oke deal!（好成交！）＋ Saya ambil yang ini（我要這件）！',
+            altReplies: [
+              { indo: 'Terima kasih Bu! Bisa dibungkus pakai tas kain?', zh: '謝謝阿姨！可以用布袋裝起來嗎？' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function toggleTheaterPicker() {
+      const panel = document.getElementById('theater-picker-panel');
+      const grid = document.getElementById('theater-scene-grid');
+      if (!panel || !grid) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (isHidden) {
+        grid.innerHTML = MINI_THEATERS.map(th => `
+          <button type="button" class="dash-card" onclick="startMiniTheater('${th.id}')">
+            <div class="dash-ico">${th.ico}</div>
+            <div class="dash-title">${th.title}</div>
+            <div class="dash-desc">${th.desc}</div>
+            <span class="dash-tag">3 回合連續盲聽</span>
+          </button>
+        `).join('');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function startMiniTheater(theaterId) {
+      const th = theaterId
+        ? MINI_THEATERS.find(t => t.id === theaterId)
+        : MINI_THEATERS[Math.floor(Math.random() * MINI_THEATERS.length)];
+      if (!th) return;
+      const questions = th.turns.map((t, i) => ({
+        id: `${th.id}_r${i + 1}`,
+        type: 'listen_respond',
+        theaterScene: th.title,
+        role: t.role,
+        prompt: `【${th.title}】先盲聽對方說什麼，再選出最自然的接話：`,
+        incoming: t.incoming,
+        incomingZh: t.incomingZh,
+        options: t.options,
+        answer: t.answer,
+        replySpeak: t.answer,
+        tip: t.tip
+      }));
+      quiz = {
+        mode: 'sense_drill',
+        endless: false,
+        lessonId: null,
+        title: `🔄 連續小劇場：${th.title}`,
+        questions,
+        theaterHistory: [],
+        idx: 0,
+        hearts: 5,
+        correct: 0,
+        xpEarned: 0,
+        checked: false,
+        selectedOption: null,
+        wbSelected: [],
+        matchState: null
+      };
+      switchTab('quiz');
+      renderQuizQuestion();
+    }
+
+    // ==================== 3 SYSTEMATIC LEARNING COURSES ====================
+    let activeCourseFilter = 'all';
+
+    const COURSE_BLOCKS = [
+      { stage: '時間軸定位', title: '1. sudah / belum（已經 / 還沒）', formula: '主詞 + sudah / belum + 動詞', note: '印尼文動詞不用變時態！放動詞前直接決定「完成了沒」。否定「還沒」只能用 belum，不能用 tidak。', ex: [
+        { indo: 'Aku sudah minum kopi hitam.', zh: '我已經喝過黑咖啡了。' },
+        { indo: 'Saya belum makan siang.', zh: '我還沒吃午餐。' }
+      ]},
+      { stage: '時間軸定位', title: '2. lagi / sedang（正在進行）', formula: '主詞 + lagi（口語）/ sedang（正式）+ 動詞', note: '表達「此時此刻正在做某事」，跟朋友聊天幾乎都用 lagi。', ex: [
+        { indo: 'Aku lagi belajar bahasa Indonesia.', zh: '我正在學印尼文。' },
+        { indo: 'Sekarang lagi latihan bikin moktail.', zh: '現在正在練習做無酒精調酒。' }
+      ]},
+      { stage: '時間軸定位', title: '3. mau / baru saja（打算 / 剛剛才）', formula: '主詞 + mau（想／將要）/ baru saja（剛剛）+ 動詞', note: 'mau 同時表示「想要」和「即將要做」；baru saja 表示幾分鐘前才剛做完。', ex: [
+        { indo: 'Nanti aku mau ke Wonosobo lagi.', zh: '以後我打算再去 Wonosobo。' },
+        { indo: 'Kami baru saja selesai foto.', zh: '我們剛拍完照。' }
+      ]},
+      { stage: '因果與轉折', title: '4. karena / soalnya（因為）', formula: '結果 + karena（標準）/ soalnya（口語）+ 原因', note: '聊天時講原因超常用 soalnya（因為啊……），語氣自然柔和。', ex: [
+        { indo: 'Aku pesan kopi hitam karena tidak bisa minum susu.', zh: '我點黑咖啡因為我不能喝牛奶。' },
+        { indo: 'Tidak usah senyum, soalnya ekspresi tenang lebih bagus.', zh: '不用笑，因為平靜的表情更好看。' }
+      ]},
+      { stage: '因果與轉折', title: '5. jadi（所以 / 因此）', formula: '原因，jadi + 結果', note: '把兩句話自然串起來的萬用連接詞！', ex: [
+        { indo: 'Ini pakai air tebu, jadi halal.', zh: '這用甘蔗汁，所以是清真的。' },
+        { indo: 'Hari ini hujan, jadi kita di dalam saja.', zh: '今天下雨，所以我們待在室內就好。' }
+      ]},
+      { stage: '因果與轉折', title: '6. walaupun ... tapi ...（雖然……但是）', formula: 'Walaupun + 讓步，tapi + 轉折', note: '印尼文可以像中文一樣「雖然……但是」一起用，對台灣人超友善！', ex: [
+        { indo: 'Walaupun sedikit capek, tapi aku senang banget.', zh: '雖然有點累，但我超開心。' },
+        { indo: 'Walaupun pedas, tapi nasi goreng ini enak banget.', zh: '雖然辣，但這個炒飯超好吃。' }
+      ]},
+      { stage: '條件與先後', title: '7. kalau ... nanti ...（如果 / 當……時）', formula: 'Kalau + 條件，nanti + 之後的行動', note: 'kalau 同時是「如果」與「當……的時候」，口語常唸成 kalo。', ex: [
+        { indo: 'Kalau pulang ke Indonesia, aku mau buka warung kopi.', zh: '以後回印尼的話，我想開咖啡小店。' },
+        { indo: 'Kalau terlalu cepat, bilang ya!', zh: '如果講太快，要說喔！' }
+      ]},
+      { stage: '條件與先後', title: '8. sebelum / sesudah（之前 / 之後）', formula: 'Sebelum / Sesudah + 動作，主句', note: '把時間順序講清楚，口語也常用 habis（做完……之後）取代 sesudah。', ex: [
+        { indo: 'Sebelum foto, minum air dulu ya.', zh: '拍照之前，先喝點水喔。' },
+        { indo: 'Sesudah selesai kelas, kita makan bersama.', zh: '下課之後，我們一起吃飯。' }
+      ]},
+      { stage: '條件與先後', title: '9. untuk（為了 / 用來）', formula: '動作 + untuk + 目的／對象', note: '表達「用來做……／為了給誰」，口語常簡化成 buat。', ex: [
+        { indo: 'Aku pakai air tebu untuk ganti rum.', zh: '我用甘蔗汁來代替蘭姆酒。' },
+        { indo: 'Kami bikin sekolah untuk pekerja migran.', zh: '我們為移工辦學校。' }
+      ]},
+      { stage: '修飾與比較', title: '10. yang（的 / 那個……的）', formula: '名詞 + yang + 形容詞／子句', note: '用來精準指明「哪一個」或加上較長的修飾語，就像英文的 which / who。', ex: [
+        { indo: 'Kamu tahu rumah makan yang enak?', zh: '你知道好吃的餐廳嗎？' },
+        { indo: 'Aku mau yang panas, tidak pakai gula.', zh: '我要熱的那杯，不要加糖。' }
+      ]},
+      { stage: '修飾與比較', title: '11. lebih ... daripada（比……更）', formula: 'A + lebih + 形容詞 + daripada + B', note: '做比較時直接套這組公式！口語常把 daripada 簡化成 dari。', ex: [
+        { indo: 'Kopi hitam lebih enak daripada kopi susu.', zh: '黑咖啡比牛奶咖啡更好喝。' },
+        { indo: 'Hari ini lebih dingin dari kemarin.', zh: '今天比昨天更冷。' }
+      ]},
+      { stage: '修飾與比較', title: '12. paling（最……）', formula: 'paling + 形容詞', note: '直接放形容詞前面表示「最……」，聊天誇人或推薦美食必備！', ex: [
+        { indo: 'Ini foto yang paling bagus!', zh: '這是最棒的一張照片！' },
+        { indo: 'Menurutku nasi goreng di sini paling enak.', zh: '我覺得這裡的炒飯最好吃。' }
+      ]}
+    ];
+
+    const COURSE_COLLOQUIAL = [
+      { stage: '1. 高頻縮音公式', title: '去掉開頭音節或母音簡化', note: '真人講話幾乎不唸完整的標準音，記住這 8 組就能立刻聽懂一半日常對話！', pairs: [
+        { formal: 'tidak（不）', casual: 'nggak / gak / ga', ex: 'Aku gak minum susu.' },
+        { formal: 'sudah（已經）', casual: 'udah', ex: 'Udah makan belum?' },
+        { formal: 'saja（就好）', casual: 'aja', ex: 'Kopi hitam aja ya.' },
+        { formal: 'memang（確實）', casual: 'emang', ex: 'Emang enak banget!' },
+        { formal: 'kalau（如果）', casual: 'kalo', ex: 'Kalo sempat, kabari ya.' },
+        { formal: 'tetapi（但是）', casual: 'tapi', ex: 'Capek, tapi senang.' },
+        { formal: 'bagaimana（怎麼樣）', casual: 'gimana', ex: 'Gimana kabarnya?' },
+        { formal: 'terima kasih（謝謝）', casual: 'makasih', ex: 'Makasih banyak ya!' }
+      ]},
+      { stage: '2. 動詞 -in 簡化法則', title: '標準 meng-...-kan → 口語直接加 -in', note: '印尼人聊天很少講落落長的 me-...-kan，直接把詞根加上 -in 俐落又道地！', pairs: [
+        { formal: 'mengajarkan（教）', casual: 'ajarin', ex: 'Bisa ajarin aku tidak?' },
+        { formal: 'membuatkan（幫做）', casual: 'bikinin', ex: 'Bikinin aku moktail dong!' },
+        { formal: 'memasukkan（放進）', casual: 'masukin', ex: 'Masukin telur dulu ya.' },
+        { formal: 'memotretkan（幫拍）', casual: 'fotoin', ex: 'Boleh fotoin kami?' },
+        { formal: 'mendengarkan（聽）', casual: 'dengerin', ex: 'Dengerin dulu ya!' }
+      ]},
+      { stage: '3. 靈魂語氣尾詞', title: '放在句尾傳達情緒與溫度', note: '這些小字沒有獨立中文翻譯，卻是讓印尼文「像真人講話」的靈魂！', pairs: [
+        { formal: 'kok（其實／怎麼會）', casual: '緩和語氣或驚訝', ex: 'Tidak sibuk kok!（其實不忙喔！）' },
+        { formal: 'dong（嘛／拜託啦）', casual: '撒嬌或理所當然', ex: 'Ajarin aku dong!（教我嘛！）' },
+        { formal: 'sih（到底／其實呢）', casual: '輕微疑問或轉折', ex: 'Enak sih, tapi agak pedas.（好吃啦，但有點辣。）' },
+        { formal: 'deh（就這樣吧）', casual: '下決定或勸說', ex: 'Oke, kopi hitam aja deh.（好，那就黑咖啡吧。）' },
+        { formal: 'lho（喔／提醒你）', casual: '帶點驚訝提醒', ex: 'Ini halal lho!（這是清真的喔！）' },
+        { formal: 'kan（對吧）', casual: '尋求對方認同', ex: 'Kamu fotografer, kan?（你是攝影師，對吧？）' }
+      ]},
+      { stage: '4. 社交距離稱謂地圖', title: '對誰叫什麼，禮貌瞬間拉滿', note: '印尼文盡量避免對長輩或不熟的人直呼 kamu，改用「稱謂」當「你」最自然！', pairs: [
+        { formal: '對阿姨／女性長輩', casual: 'Bu / Ibu（阿嬤用 Mbah）', ex: 'Permisi Bu, boleh saya foto Ibu?' },
+        { formal: '對叔叔／男性長輩', casual: 'Pak / Bapak', ex: 'Terima kasih banyak, Pak.' },
+        { formal: '對同齡或略長男女', casual: 'Mas（男）/ Mbak（女）/ Kak（通用）', ex: 'Halo Kak, mau pesan kopi.' },
+        { formal: '自我稱呼切換', casual: '長輩用 Saya ｜ 朋友用 Aku', ex: 'Saya fotografer. / Aku lagi belajar.' }
+      ]},
+      { stage: '5. 真人聊天自然省略', title: '上下文清楚時，主詞和 apakah 常省略', note: '聽懂「被省掉的字」，就不會因為句子變短而慌張！', pairs: [
+        { formal: 'Apakah kamu sudah makan?', casual: 'Sudah makan?', ex: 'Sudah makan?（吃飽了嗎？）' },
+        { formal: 'Saya tidak tahu.', casual: 'Gak tahu. / Kurang tahu.', ex: 'Kurang tahu ya.（不太清楚耶。）' },
+        { formal: 'Tidak apa-apa.', casual: 'Gak papa.', ex: 'Gak papa, santai aja!（沒關係，放輕鬆！）' },
+        { formal: 'Saya minta kopi hitam.', casual: 'Kopi hitam satu ya.', ex: 'Kopi hitam satu ya.（一杯黑咖啡喔。）' }
+      ]}
+    ];
+
+    const COURSE_VERBS = [
+      { stage: '萬能操作組', word: 'pakai', meaning: '用／穿／加（配料）／搭（交通）', note: '點餐說「加／不加糖、冰」全部用 pakai！', cols: [
+        { indo: 'tidak pakai gula', zh: '不要加糖' },
+        { indo: 'pakai air tebu', zh: '用甘蔗汁' },
+        { indo: 'pakai baju putih', zh: '穿白衣服' }
+      ]},
+      { stage: '萬能操作組', word: 'bikin', meaning: '做／製作／造成（口語最常用）', note: '標準語是 buat，日常聊天 90% 講 bikin。', cols: [
+        { indo: 'bikin kopi sendiri', zh: '自己泡咖啡' },
+        { indo: 'bikin sekolah', zh: '辦學校' },
+        { indo: 'bikin senang', zh: '讓人開心' }
+      ]},
+      { stage: '萬能操作組', word: 'kasih', meaning: '給／讓（口語取代 beri）', note: 'kasih tahu（給知道）就是「告訴」！', cols: [
+        { indo: 'kasih tahu aku', zh: '告訴我' },
+        { indo: 'kasih sedikit gula', zh: '加一點點糖' },
+        { indo: 'kasih lihat fotonya', zh: '給我看照片' }
+      ]},
+      { stage: '萬能操作組', word: 'ambil', meaning: '拿／取／拍（照片）', note: '外拍時也可以說 ambil foto（拍張照）。', cols: [
+        { indo: 'ambil foto dulu', zh: '先拍張照' },
+        { indo: 'ambil kopi', zh: '拿咖啡' },
+        { indo: 'ambil waktu istirahat', zh: '休息一下' }
+      ]},
+      { stage: '萬能操作組', word: 'coba', meaning: '試試看／嚐嚐／請（委婉語氣）', note: '放句首加動詞就是委婉的「試著……看看」。', cols: [
+        { indo: 'coba lihat sini', zh: '試著看這裡' },
+        { indo: 'coba minum ini', zh: '嚐嚐看這杯' },
+        { indo: 'mau coba bikin', zh: '想試著做做看' }
+      ]},
+      { stage: '需求與許可五兄弟', word: 'mau', meaning: '想要／打算（將要）', note: '表達意願或近期計畫，否定用 tidak mau（不要）。', cols: [
+        { indo: 'mau pesan kopi', zh: '想點咖啡' },
+        { indo: 'mau buka warung', zh: '打算開小店' },
+        { indo: 'mau pulang dulu', zh: '要先回家了' }
+      ]},
+      { stage: '需求與許可五兄弟', word: 'bisa', meaning: '能／會／體質或做法可行', note: '強調「能力、技能或客觀做得到」，別跟 boleh 搞混！', cols: [
+        { indo: 'tidak bisa minum susu', zh: '不能喝牛奶（體質）' },
+        { indo: 'bisa bahasa Indonesia', zh: '會說印尼文' },
+        { indo: 'bisa pakai air tebu', zh: '可以用甘蔗汁' }
+      ]},
+      { stage: '需求與許可五兄弟', word: 'boleh', meaning: '可以（獲得允許／規定許可）', note: '問人「我可以……嗎？」或講「宗教／規定不能」一律用 boleh！', cols: [
+        { indo: 'boleh saya foto Ibu?', zh: '我可以拍您嗎？' },
+        { indo: 'tidak boleh minum alkohol', zh: '不能喝酒（規定）' },
+        { indo: 'boleh kurang tidak?', zh: '可以算便宜一點嗎？' }
+      ]},
+      { stage: '需求與許可五兄弟', word: 'harus', meaning: '必須／一定要', note: '語氣較強；對長輩說「不必」要改用 tidak usah！', cols: [
+        { indo: 'harus banyak latihan', zh: '必須多多練習' },
+        { indo: 'harus hati-hati', zh: '一定要小心' },
+        { indo: 'tidak usah senyum', zh: '不用笑（溫柔否定）' }
+      ]},
+      { stage: '需求與許可五兄弟', word: 'perlu', meaning: '需要', note: '表達客觀需求，比 harus 柔和。', cols: [
+        { indo: 'perlu istirahat', zh: '需要休息' },
+        { indo: 'tidak perlu khawatir', zh: '不需要擔心' },
+        { indo: 'perlu bantuan?', zh: '需要幫忙嗎？' }
+      ]},
+      { stage: '移動與生活組', word: 'jalan', meaning: '走／逛街（jalan-jalan）／進行中', note: '疊字 jalan-jalan＝出去玩／逛街！', cols: [
+        { indo: 'jalan-jalan ke Bali', zh: '去峇里島玩' },
+        { indo: 'hati-hati di jalan', zh: '路上小心' },
+        { indo: 'jalan pelan-pelan', zh: '慢慢走' }
+      ]},
+      { stage: '移動與生活組', word: 'ikut', meaning: '跟著／參加／加入', note: '揪人或表示「我也要參加」超好用！', cols: [
+        { indo: 'aku mau ikut', zh: '我也想參加' },
+        { indo: 'ikut kelas bahasa', zh: '參加語言課' },
+        { indo: 'ikut foto bareng', zh: '一起合照' }
+      ]},
+      { stage: '移動與生活組', word: 'sampai', meaning: '到達／直到', note: '報平安「我到了」與道別「下次見」都用它！', cols: [
+        { indo: 'aku sudah sampai', zh: '我已經到了' },
+        { indo: 'sampai ketemu lagi', zh: '下次見' },
+        { indo: 'kerja sampai sore', zh: '工作到傍晚' }
+      ]},
+      { stage: '移動與生活組', word: 'mampir', meaning: '順道拜訪／進來坐一下', note: '超有印尼人情味的動詞，邀約朋友來喝咖啡必備！', cols: [
+        { indo: 'nanti pasti mampir', zh: '以後一定順道拜訪' },
+        { indo: 'mampir ke warung kopi', zh: '順道去咖啡小店' },
+        { indo: 'mampir sebentar ya', zh: '進來坐一下喔' }
+      ]},
+      { stage: '移動與生活組', word: 'pulang', meaning: '回家／回國', note: '移工朋友聊「回印尼」最常講 pulang ke Indonesia。', cols: [
+        { indo: 'pulang dulu ya', zh: '先回家囉' },
+        { indo: 'pulang ke Wonosobo', zh: '回 Wonosobo' },
+        { indo: 'pulang kerja jam enam', zh: '六點下班回家' }
+      ]},
+      { stage: '溝通與感受組', word: 'bilang', meaning: '說／講（口語）', note: '轉述別人說了什麼或請對方開口說都用 bilang。', cols: [
+        { indo: 'bilang saja ya', zh: '直接說就好喔' },
+        { indo: 'dia bilang enak', zh: '他說很好吃' },
+        { indo: 'bilang terima kasih', zh: '說謝謝' }
+      ]},
+      { stage: '溝通與感受組', word: 'ngobrol', meaning: '聊天／閒聊', note: '就是我們 App 的名字！輕鬆自在的聊天。', cols: [
+        { indo: 'ngobrol bareng teman', zh: '跟朋友一起聊天' },
+        { indo: 'seru banget ngobrolnya', zh: '聊得超開心' },
+        { indo: 'sambil minum kopi, sambil ngobrol', zh: '邊喝咖啡邊聊天' }
+      ]},
+      { stage: '溝通與感受組', word: 'tanya', meaning: '問／請問', note: '想請教事情時，開頭說 Boleh tanya?（可以請問嗎？）超自然！', cols: [
+        { indo: 'boleh tanya sesuatu?', zh: '可以請問一件事嗎？' },
+        { indo: 'tanya dulu ya', zh: '先問一下喔' },
+        { indo: 'jangan malu tanya', zh: '別害羞發問' }
+      ]},
+      { stage: '溝通與感受組', word: 'lihat', meaning: '看（看見／看一眼）', note: '拍照引導看鏡頭用 lihat sini（看這裡）；看電影才用 nonton。', cols: [
+        { indo: 'lihat sini dengan tenang', zh: '平靜地看這裡' },
+        { indo: 'boleh lihat hasilnya?', zh: '可以看成果嗎？' },
+        { indo: 'lihat ke kiri sedikit', zh: '往左邊看一點' }
+      ]},
+      { stage: '溝通與感受組', word: 'rasa', meaning: '味道／覺得（merasa）', note: '形容食物味道或表達感受都靠它！', cols: [
+        { indo: 'rasanya enak banget', zh: '味道超讚' },
+        { indo: 'rasa manisnya pas', zh: '甜度剛剛好' },
+        { indo: 'merasa tenang', zh: '覺得平靜' }
+      ]},
+      { stage: '狀態與轉折組', word: 'jadi', meaning: '變成／當（職業）／所以／成行', note: '超級神字！問「明天有約成嗎？」直接問 Besok jadi?。', cols: [
+        { indo: 'kerja jadi fotografer', zh: '工作當攝影師' },
+        { indo: 'besok jadi ketemu?', zh: '明天確定見面嗎？' },
+        { indo: 'pakai air tebu, jadi halal', zh: '用甘蔗汁，所以清真' }
+      ]},
+      { stage: '狀態與轉折組', word: 'cocok', meaning: '適合／合得來／剛好搭', note: '稱讚配色、光線、味道或個性很合超常用！', cols: [
+        { indo: 'cocok banget buat kamu', zh: '超適合你的' },
+        { indo: 'rasanya cocok di lidah', zh: '味道很合胃口' },
+        { indo: 'cahayanya cocok banget', zh: '光線超剛好' }
+      ]},
+      { stage: '狀態與轉折組', word: 'kena', meaning: '碰到／淋到／被……', note: '遇到下雨、塞車或被光線照到都能用 kena。', cols: [
+        { indo: 'kena hujan', zh: '淋到雨' },
+        { indo: 'kena macet', zh: '遇到塞車' },
+        { indo: 'kena cahaya matahari', zh: '照到陽光' }
+      ]},
+      { stage: '狀態與轉折組', word: 'biasa', meaning: '平常／習慣（terbiasa）／通常（biasanya）', note: '聊生活習慣必用 biasanya（通常）。', cols: [
+        { indo: 'biasanya foto orang', zh: '通常拍人像' },
+        { indo: 'sudah biasa di Taiwan', zh: '已經習慣在台灣了' },
+        { indo: 'kopi biasa saja', zh: '一般咖啡就好' }
+      ]},
+      { stage: '狀態與轉折組', word: 'selesai', meaning: '完成／結束', note: '拍完照、下班、做完事情結尾都說 sudah selesai！', cols: [
+        { indo: 'sudah selesai fotonya', zh: '照片已經拍完了' },
+        { indo: 'selesai kerja jam lima', zh: '五點下班' },
+        { indo: 'belum selesai', zh: '還沒完成' }
+      ]}
+    ];
+
+    const COURSE_QUIZZES = {
+      blocks: [
+        { id: 'cb_1', type: 'mc', prompt: '【句型積木】想表達「我還沒吃午餐」，要放哪塊時間積木？', options: [
+          { text: 'Saya belum makan siang.', sub: 'belum＝還沒（可能之後會做）' },
+          { text: 'Saya tidak makan siang.', sub: 'tidak＝不吃（單純否定）' },
+          { text: 'Saya sudah makan siang.', sub: 'sudah＝已經吃了' }
+        ], answer: 'Saya belum makan siang.', speak: 'Saya belum makan siang.', tip: '「還沒」一律用 belum！' },
+        { id: 'cb_2', type: 'mc', prompt: '【句型積木】把「我點黑咖啡」和「我不能喝牛奶」用「因為」自然串起來：', options: [
+          { text: 'Aku pesan kopi hitam karena tidak bisa minum susu.', sub: '結果 + karena + 原因' },
+          { text: 'Aku pesan kopi hitam jadi tidak bisa minum susu.', sub: 'jadi 是「所以」，因果反了' },
+          { text: 'Aku pesan kopi hitam walaupun tidak bisa minum susu.', sub: 'walaupun 是「雖然」' }
+        ], answer: 'Aku pesan kopi hitam karena tidak bisa minum susu.', speak: 'Aku pesan kopi hitam karena tidak bisa minum susu.', tip: 'karena（標準）或 soalnya（口語）＝因為！' },
+        { id: 'cb_3', type: 'mc', prompt: '【句型積木】想說「我用甘蔗汁，所以是清真的」，空格該填哪個字？「Ini pakai air tebu, ____ halal.」', options: [
+          { text: 'jadi', sub: '所以／因此' },
+          { text: 'tapi', sub: '但是' },
+          { text: 'sebelum', sub: '之前' }
+        ], answer: 'jadi', speak: 'Ini pakai air tebu, jadi halal.', tip: '前面是原因、後面是結果，用 jadi（所以）！' },
+        { id: 'cb_4', type: 'mc', prompt: '【句型積木】「如果講太快，要說喔！」哪句最正確？', options: [
+          { text: 'Kalau terlalu cepat, bilang ya!', sub: 'Kalau + 條件，主句' },
+          { text: 'Sudah terlalu cepat, bilang ya!', sub: 'sudah 是已經' },
+          { text: 'Paling terlalu cepat, bilang ya!', sub: 'paling 是最' }
+        ], answer: 'Kalau terlalu cepat, bilang ya!', speak: 'Kalau terlalu cepat, bilang ya!', tip: '表達「如果／當……時」用 kalau（口語 kalo）！' },
+        { id: 'cb_5', type: 'mc', prompt: '【句型積木】「黑咖啡比牛奶咖啡更好喝」要怎麼套比較公式？', options: [
+          { text: 'Kopi hitam lebih enak daripada kopi susu.', sub: 'lebih + 形容詞 + daripada' },
+          { text: 'Kopi hitam paling enak daripada kopi susu.', sub: 'paling 是「最」，不配 daripada' },
+          { text: 'Kopi hitam banyak enak daripada kopi susu.', sub: '比較級用 lebih，不是 banyak' }
+        ], answer: 'Kopi hitam lebih enak daripada kopi susu.', speak: 'Kopi hitam lebih enak daripada kopi susu.', tip: '比較級公式：A + lebih + 形容詞 + daripada + B！' },
+        { id: 'cb_6', type: 'mc', prompt: '【句型積木】「這是最棒的一張照片！」要用哪個字表示「最」？', options: [
+          { text: 'Ini foto yang paling bagus!', sub: 'paling + 形容詞＝最……' },
+          { text: 'Ini foto yang lebih bagus!', sub: 'lebih＝比較好' },
+          { text: 'Ini foto yang baru saja bagus!', sub: 'baru saja＝剛剛' }
+        ], answer: 'Ini foto yang paling bagus!', speak: 'Ini foto yang paling bagus!', tip: 'paling 放形容詞前＝最……！' }
+      ],
+      colloquial: [
+        { id: 'cc_1', type: 'mc', prompt: '【口語解碼】印尼朋友傳訊息問「Udah makan belum?」，這裡的 udah 是哪個字的口語縮音？', options: [
+          { text: 'sudah（已經）', sub: '去掉字首 s：sudah → udah' },
+          { text: 'juga（也）', sub: '不是 juga' },
+          { text: 'saja（就好）', sub: 'saja 縮成 aja' }
+        ], answer: 'sudah（已經）', speak: 'Udah makan belum?', tip: 'sudah → udah、saja → aja、memang → emang，口語常省掉第一個子音！' },
+        { id: 'cc_2', type: 'mc', prompt: '【口語解碼】朋友對你說「Bikinin aku moktail dong!」，句尾的 dong 帶有什麼語氣？', options: [
+          { text: '撒嬌拜託／「啦、嘛」的親切催促', sub: '讓請求聽起來像熟朋友撒嬌' },
+          { text: '生氣命令', sub: 'dong 不是生氣' },
+          { text: '表示過去式', sub: '不是時態' }
+        ], answer: '撒嬌拜託／「啦、嘛」的親切催促', speak: 'Bikinin aku moktail dong!', tip: '請求朋友幫忙加上 dong（拜託嘛）聽起來超親切！' },
+        { id: 'cc_3', type: 'mc', prompt: '【口語解碼】朋友回你「Tidak sibuk kok!」，句尾的 kok 是什麼意思？', options: [
+          { text: '緩和語氣（「其實不忙喔／沒事的啦」）', sub: '放否定句尾能讓語氣柔和不生硬' },
+          { text: '表示「為什麼」', sub: '放句首才常是「怎麼會／為什麼」' },
+          { text: '表示「很貴」', sub: '不是價錢' }
+        ], answer: '緩和語氣（「其實不忙喔／沒事的啦」）', speak: 'Tidak sibuk kok!', tip: 'kok 放句尾＝「其實……喔」，讓回答聽起來超溫柔！' },
+        { id: 'cc_4', type: 'mc', prompt: '【口語解碼】標準語「memotretkan（幫拍）」在日常口語中會簡化成哪個字？', options: [
+          { text: 'fotoin', sub: '去頭加 -in：foto + -in' },
+          { text: 'berfoto', sub: 'berfoto 是「自己拍照／合照」' },
+          { text: 'fotografer', sub: 'fotografer 是攝影師' }
+        ], answer: 'fotoin', speak: 'Boleh fotoin kami?', tip: '口語超愛「詞根 + -in」：fotoin（幫拍）、ajarin（教）、bikinin（幫做）！' },
+        { id: 'cc_5', type: 'mc', prompt: '【口語解碼】朋友說「Gak papa, santai aja!」，完整意思是什麼？', options: [
+          { text: '沒關係，放輕鬆就好！', sub: 'gak papa = tidak apa-apa，aja = saja' },
+          { text: '不行喔，快一點！', sub: '意思相反' },
+          { text: '我不知道在哪裡。', sub: '那是 gak tahu' }
+        ], answer: '沒關係，放輕鬆就好！', speak: 'Gak papa, santai aja!', tip: 'tidak apa-apa → gak papa、saja → aja，聊天超高頻！' },
+        { id: 'cc_6', type: 'mc', prompt: '【口語解碼】聊天聽到「Gimana kabarnya?」，gimana 是哪個標準字的縮音？', options: [
+          { text: 'bagaimana（怎麼樣／如何）', sub: 'bagaimana → gimana' },
+          { text: 'di mana（在哪裡）', sub: '不是 di mana' },
+          { text: 'kapan（什麼時候）', sub: '不是 kapan' }
+        ], answer: 'bagaimana（怎麼樣／如何）', speak: 'Gimana kabarnya?', tip: 'Gimana kabarnya?＝近況如何？是印尼人最常用的口語問候！' }
+      ],
+      verbs: [
+        { id: 'cv_1', type: 'mc', prompt: '【萬用動詞】「告訴我」在印尼文口語最道地的搭配是？', options: [
+          { text: 'kasih tahu aku', sub: 'kasih（給）+ tahu（知道）＝告訴' },
+          { text: 'ambil tahu aku', sub: '不用 ambil' },
+          { text: 'kena tahu aku', sub: '不用 kena' }
+        ], answer: 'kasih tahu aku', speak: 'Kasih tahu aku ya!', tip: 'kasih tahu＝告訴，是超級高頻固定搭配！' },
+        { id: 'cv_2', type: 'mc', prompt: '【萬用動詞】「明天確定見面嗎？」印尼人常直接用哪個萬用字問「有沒有成行」？', options: [
+          { text: 'Besok jadi ketemu?', sub: 'jadi＝成行／確定' },
+          { text: 'Besok kena ketemu?', sub: 'kena 是碰到／淋到' },
+          { text: 'Besok selesai ketemu?', sub: 'selesai 是完成' }
+        ], answer: 'Besok jadi ketemu?', speak: 'Besok jadi ketemu?', tip: '問約會或計畫「確定成行嗎？」用 jadi 就對了！' },
+        { id: 'cv_3', type: 'mc', prompt: '【萬用動詞】「以後我一定順道去你的咖啡店坐坐」，「順道拜訪」是哪個字？', options: [
+          { text: 'mampir', sub: 'mampir＝順道拜訪／進來坐一下' },
+          { text: 'pulang', sub: 'pulang＝回家' },
+          { text: 'ikut', sub: 'ikut＝參加／跟著' }
+        ], answer: 'mampir', speak: 'Nanti aku pasti mampir ke warung kopi kamu!', tip: 'mampir 超有印尼人情味，邀約或回應朋友開店必用！' },
+        { id: 'cv_4', type: 'mc', prompt: '【萬用動詞】「光線超剛好／這很適合你」要用哪個萬用字？', options: [
+          { text: 'cocok', sub: 'cocok＝適合／剛好搭' },
+          { text: 'kena', sub: 'kena＝碰到／被……' },
+          { text: 'bilang', sub: 'bilang＝說' }
+        ], answer: 'cocok', speak: 'Cahayanya cocok banget!', tip: '稱讚味道、衣服、光線或個性很合都用 cocok banget！' },
+        { id: 'cv_5', type: 'mc', prompt: '【萬用動詞】「我淋到雨了」用哪個萬用動詞搭配？', options: [
+          { text: 'kena hujan', sub: 'kena＝碰到／淋到（常接不想要的狀況）' },
+          { text: 'pakai hujan', sub: 'pakai 是使用／穿' },
+          { indo: '', text: 'bikin hujan', sub: 'bikin 是製造' }
+        ], answer: 'kena hujan', speak: 'Tadi aku kena hujan.', tip: 'kena hujan（淋雨）、kena macet（塞車）都是超自然搭配！' },
+        { id: 'cv_6', type: 'mc', prompt: '【萬用動詞】「我可以拍您嗎？」和「我不能喝牛奶」分別該用哪兩個詞？', options: [
+          { text: 'boleh（允許） ／ tidak bisa（體質能力）', sub: '求允許用 boleh，講體質能力用 bisa' },
+          { text: 'bisa ／ tidak boleh', sub: '兩個相反了' },
+          { text: 'harus ／ tidak mau', sub: '語氣不合' }
+        ], answer: 'boleh（允許） ／ tidak bisa（體質能力）', speak: 'Boleh saya foto Ibu? Saya tidak bisa minum susu.', tip: '需求五兄弟最關鍵區分：boleh＝規定允許，bisa＝能力體質！' }
+      ]
+    };
+
+    function setCourseFilter(val) {
+      activeCourseFilter = val;
+      renderCourseModule(grammarSubTab);
+    }
+
+    function startCourseQuiz(courseKey) {
+      const titles = {
+        blocks: '🧩 12 大句型積木・隨堂測驗',
+        colloquial: '🗣️ 標準↔口語解碼・隨堂測驗',
+        verbs: '🎯 25 個萬用動詞・隨堂測驗'
+      };
+      const bank = COURSE_QUIZZES[courseKey];
+      if (!bank || !bank.length) return;
+      quiz = {
+        mode: 'sense_drill',
+        endless: false,
+        lessonId: null,
+        title: titles[courseKey] || '系統學程測驗',
+        questions: shuffle(bank).map(q => ({ ...q })),
+        idx: 0,
+        hearts: 5,
+        correct: 0,
+        xpEarned: 0,
+        checked: false,
+        selectedOption: null,
+        wbSelected: [],
+        matchState: null
+      };
+      switchTab('quiz');
+      renderQuizQuestion();
+    }
+
+    function renderCourseModule(courseKey) {
+      const el = document.getElementById('course-module-view');
+      if (!el) return;
+
+      if (courseKey === 'blocks') {
+        const stages = ['全部', '時間軸定位', '因果與轉折', '條件與先後', '修飾與比較'];
+        if (!stages.includes(activeCourseFilter)) activeCourseFilter = '全部';
+        const list = activeCourseFilter === '全部' ? COURSE_BLOCKS : COURSE_BLOCKS.filter(x => x.stage === activeCourseFilter);
+        el.innerHTML = `
+          <div class="sense-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-weight:800;font-size:15px;">🧩 12 大句型積木學程（從短句升級成流利長句）</div>
+                <div class="muted" style="font-size:12px;">印尼文沒有動詞時態變化，掌握這 12 塊連接與時間積木，表達力直接翻倍！</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startCourseQuiz('blocks')">🎯 隨堂實戰測驗 (6 題)</button>
+            </div>
+            <div class="filter-pills">
+              ${stages.map(s => `<button type="button" class="pill ${activeCourseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${s}')">${s}</button>`).join('')}
+            </div>
+            <div class="grammar-grid">
+              ${list.map(b => `
+                <div class="course-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <span style="font-weight:800;font-size:15px;">${b.title}</span>
+                    <span class="course-badge">${b.stage}</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:800;color:var(--purple);">${b.formula}</div>
+                  <div class="muted" style="font-size:12px;">${b.note}</div>
+                  ${b.ex.map(e => {
+                    const safeI = e.indo.replace(/'/g, "\\'");
+                    const safeZ = e.zh.replace(/'/g, "\\'");
+                    return `<div class="course-pair">
+                      <div><b>${e.indo}</b><div class="muted" style="font-size:12px;">${e.zh}</div></div>
+                      <div style="display:flex;gap:4px;flex-shrink:0;">
+                        <button type="button" class="speak-mini" onclick="speak('${safeI}', 0.9)">🔊</button>
+                        <button type="button" class="speak-mini" title="收藏例句" onclick="toggleSaveSentence({indo:'${safeI}',zh:'${safeZ}',note:'${b.title}',unit:'saved_sent'})">💬</button>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (courseKey === 'colloquial') {
+        el.innerHTML = `
+          <div class="sense-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-weight:800;font-size:15px;">🗣️ 標準語 ↔ 雅加達日常口語解碼學程（5 大規律）</div>
+                <div class="muted" style="font-size:12px;">看懂這 5 條規律，現場聊天、聽語音訊息與看印尼 IG 貼文 80% 怪字瞬間解碼！</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startCourseQuiz('colloquial')">🎯 口語解碼小測驗 (6 題)</button>
+            </div>
+            <div class="grammar-grid">
+              ${COURSE_COLLOQUIAL.map(sec => `
+                <div class="course-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <span style="font-weight:800;font-size:15px;">${sec.stage}</span>
+                    <span class="course-badge">${sec.title}</span>
+                  </div>
+                  <div class="muted" style="font-size:12px;">${sec.note}</div>
+                  ${sec.pairs.map(p => {
+                    const safeEx = p.ex.replace(/'/g, "\\'");
+                    return `<div class="course-pair">
+                      <div>
+                        <span class="muted">${p.formal}</span> → <b style="color:var(--blue);">${p.casual}</b>
+                        <div style="font-size:12px;margin-top:2px;">${p.ex}</div>
+                      </div>
+                      <button type="button" class="speak-mini" onclick="speak('${safeEx}', 0.92)">🔊</button>
+                    </div>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (courseKey === 'verbs') {
+        const stages = ['全部', '萬能操作組', '需求與許可五兄弟', '移動與生活組', '溝通與感受組', '狀態與轉折組'];
+        if (!stages.includes(activeCourseFilter)) activeCourseFilter = '全部';
+        const list = activeCourseFilter === '全部' ? COURSE_VERBS : COURSE_VERBS.filter(v => v.stage === activeCourseFilter);
+        el.innerHTML = `
+          <div class="sense-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-weight:800;font-size:15px;">🎯 25 個超級萬用動詞家族學程（覆蓋 80% 生活對話）</div>
+                <div class="muted" style="font-size:12px;">用「核心意象 ＋ 道地固定搭配」取代死背孤立單字，點 🔊 直接跟讀！</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startCourseQuiz('verbs')">🎯 萬用動詞測驗 (6 題)</button>
+            </div>
+            <div class="filter-pills">
+              ${stages.map(s => `<button type="button" class="pill ${activeCourseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${s}')">${s}</button>`).join('')}
+            </div>
+            <div class="grammar-grid">
+              ${list.map(v => {
+                const safeW = v.word.replace(/'/g, "\\'");
+                return `
+                  <div class="course-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="font-weight:900;font-size:17px;color:var(--green-dark);">${v.word}</span>
+                        <button type="button" class="speak-mini" onclick="speak('${safeW}', 0.9)">🔊</button>
+                      </div>
+                      <span class="course-badge">${v.stage}</span>
+                    </div>
+                    <div style="font-size:13px;font-weight:700;">${v.meaning}</div>
+                    <div class="muted" style="font-size:12px;">${v.note}</div>
+                    ${v.cols.map(c => {
+                      const safeC = c.indo.replace(/'/g, "\\'");
+                      return `<div class="course-pair">
+                        <div><b>${c.indo}</b> <span class="muted">· ${c.zh}</span></div>
+                        <button type="button" class="speak-mini" onclick="speak('${safeC}', 0.9)">🔊</button>
+                      </div>`;
+                    }).join('')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
     }
 
     function revealShadowCard() {
@@ -13667,6 +15117,7 @@ Return ONLY valid JSON with keys:
     updateTopbar();
     renderHomeDashboard();
     renderUnits();
+    autoPullCloudSync(false);
   </script>
 </body>
 </html>
