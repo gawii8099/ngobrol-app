@@ -1400,6 +1400,88 @@
       opacity: 0.45;
       transition: filter 0.2s, opacity 0.2s;
     }
+    .lr-stage {
+      background: var(--surface-2);
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .lr-role {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .lr-role { color: var(--blue); }
+    .lr-reveal {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .so-prompt-card {
+      background: var(--surface-2);
+      border: 2px solid var(--purple);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .so-zh-main {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+    .so-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .mic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .mic-btn:active { transform: scale(0.97); }
+    .mic-btn.recording {
+      background: var(--red);
+      border-color: var(--red-dark);
+      color: #fff;
+      animation: micPulse 1.1s infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    .so-hint-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
     .srs-badge {
       font-size: 11px;
       font-weight: 800;
@@ -1548,17 +1630,17 @@
       <div id="tb-content"></div>
     </section>
 
-    <!-- TAB 1.3: PRACTICAL TRAINING ROOM (5 NEW MODES + LANGUAGE SENSE) -->
+    <!-- TAB 1.3: PRACTICAL TRAINING ROOM (4 HIGH-IMPACT MODES + LANGUAGE SENSE) -->
     <section id="tab-sense" class="hidden">
       <div class="hero-banner" style="margin-bottom:14px;">
         <div style="flex:1;min-width:220px;">
-          <div style="font-weight:800;font-size:16px;">⚡ 實戰特訓室（5 大高階訓練模式 ＋ 100 題語感快刷）</div>
-          <div class="muted">跳脫單純四選一！專攻主動拼字回憶、盲聽影子跟讀、中印混搭轉換、長輩敬語與詞根拆解。</div>
+          <div style="font-weight:800;font-size:16px;">⚡ 實戰特訓室（4 大高階訓練模式 ＋ 100 題語感快刷）</div>
+          <div class="muted">跳脫單純四選一！專攻主動拼字回憶、盲聽秒接話反應、中文情境脫口輸出與詞根拆解。</div>
         </div>
       </div>
 
-      <!-- 5 New Training Modes Grid -->
-      <div style="font-weight:800;font-size:14px;margin:0 0 8px;color:var(--muted);">🎯 5 大實戰新題型（無愛心、無壓力、即開即練）</div>
+      <!-- 4 High-Impact Training Modes Grid -->
+      <div style="font-weight:800;font-size:14px;margin:0 0 8px;color:var(--muted);">🎯 4 大實戰特訓模式（無愛心、無壓力、即開即練）</div>
       <div class="dash-grid" id="new-modes-grid">
         <button type="button" class="dash-card" onclick="startSpecialDrill('typing')">
           <div class="dash-ico">🧠</div>
@@ -1566,23 +1648,17 @@
           <div class="dash-desc">直接敲出印尼文關鍵字！即時標出拼錯字母，專治 tidak / kepala / tiga / permisi 地雷</div>
           <span class="dash-tag">20 題・拼字教練</span>
         </button>
-        <button type="button" class="dash-card" onclick="startShadowingMode()">
-          <div class="dash-ico">🗣️</div>
-          <div class="dash-title">聽力影子跟讀盲聽卡</div>
-          <div class="dash-desc">先盲聽語音跟著唸出聲，再翻開核對並自評「秒懂 / 模糊 / 重聽」，練出耳朵直覺</div>
-          <span class="dash-tag">Shadowing 實戰</span>
+        <button type="button" class="dash-card" onclick="startSpecialDrill('listen_respond')">
+          <div class="dash-ico">🎧</div>
+          <div class="dash-title">聽完秒接話・對話反應</div>
+          <div class="dash-desc">不看字幕先盲聽對方說什麼，直接選出當下最自然的回應，訓練真實聊天臨場聽力</div>
+          <span class="dash-tag">16 題・盲聽實戰</span>
         </button>
-        <button type="button" class="dash-card" onclick="startSpecialDrill('codeswitch')">
-          <div class="dash-ico">🔀</div>
-          <div class="dash-title">中印混搭潤飾轉換</div>
-          <div class="dash-desc">把聊天卡詞時的中印混搭草稿，瞬間轉換成最自然道地的印尼文句子</div>
-          <span class="dash-tag">10 題・對話轉換</span>
-        </button>
-        <button type="button" class="dash-card" onclick="startSpecialDrill('register')">
-          <div class="dash-ico">🎭</div>
-          <div class="dash-title">平輩口語 ↔ 長輩敬語</div>
-          <div class="dash-desc">同一句話看對象切換語氣：kamu → Ibu、jangan → tidak usah、aku → saya</div>
-          <span class="dash-tag">10 題・語境切換</span>
+        <button type="button" class="dash-card" onclick="startSpecialDrill('speak_output')">
+          <div class="dash-ico">🎙️</div>
+          <div class="dash-title">中文情境・脫口輸出</div>
+          <div class="dash-desc">只看台灣口語中文情境，直接開口講（語音辨識）或打字造句，練出從零產出能力</div>
+          <span class="dash-tag">16 題・口說／打字</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('affix')">
           <div class="dash-ico">🧱</div>
@@ -6894,6 +6970,7 @@
 
     function exitQuiz() {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (typeof stopSpeakRecognition === 'function') stopSpeakRecognition();
       const target = quiz && quiz.mode === 'mistakes'
         ? 'mistakes'
         : (quiz && quiz.mode === 'vocab'
@@ -6956,6 +7033,8 @@
         wb: '🧩 字卡組句子',
         match: '🔗 單字連連看',
         listen: '🎧 聽力辨識',
+        listen_respond: '🎧 聽完秒接話',
+        speak_output: '🎙️ 脫口輸出',
         typing: '🧠 主動回憶拼字填空',
         shadow: '🗣️ 聽力影子跟讀'
       };
@@ -7039,7 +7118,63 @@
         setTimeout(() => speak(q.speak, 0.92), 250);
       }
 
-      if (q.type === 'mc' || q.type === 'dialogue' || q.type === 'listen') {
+      if (q.type === 'speak_output') {
+        stopSpeakRecognition();
+        quiz.soHintLevel = 0;
+        const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        body.innerHTML = html + `
+          <div class="so-prompt-card">
+            <span class="lr-role">${q.scene || '💬 實戰情境'}</span>
+            <div class="so-zh-main">「${q.zhPrompt}」</div>
+            ${q.context ? `<div class="muted" style="margin-top:6px;font-size:13px;">${q.context}</div>` : ''}
+          </div>
+          <div class="so-controls">
+            ${hasSR
+              ? `<button type="button" id="btn-mic-output" class="mic-btn" onclick="toggleSpeakRecognition()">🎙️ 開口說印尼文</button>`
+              : `<span class="muted" style="font-size:12px;">（此瀏覽器不支援麥克風辨識，可直接打字作答）</span>`}
+            <button type="button" id="btn-so-hint" class="btn btn-secondary btn-sm" onclick="revealSpeakOutputHint()">💡 提示首字</button>
+            <span id="so-mic-status" class="muted" style="font-size:12px;"></span>
+          </div>
+          <div id="so-hint-box" class="so-hint-box hidden"></div>
+          <input id="typing-answer-input" type="text" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="開口說話會自動填入，或直接輸入印尼文句子…" />
+          <div id="so-eval-box" class="hidden" style="padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;margin-bottom:10px;"></div>
+        `;
+        const inp = document.getElementById('typing-answer-input');
+        inp.addEventListener('input', () => {
+          document.getElementById('btn-check').disabled = inp.value.trim().length === 0;
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !document.getElementById('btn-check').disabled) {
+            e.preventDefault();
+            handleQuizAction();
+          }
+        });
+        return;
+      }
+
+      if (q.type === 'listen_respond') {
+        const safeIn = (q.incoming || '').replace(/'/g, "\\'");
+        html += `
+          <div class="lr-stage">
+            <div class="lr-role">${q.role || '🎧 對方說了一句話'}</div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue" onclick="speak('${safeIn}', 0.94)">🔊 正常語速聽</button>
+              <button type="button" class="btn btn-secondary" onclick="speak('${safeIn}', 0.68)">🐢 慢速再聽</button>
+            </div>
+            <div style="margin-top:10px;">
+              <button type="button" id="btn-lr-peek" class="btn btn-secondary btn-sm" style="font-size:12px;padding:5px 10px;" onclick="peekListenRespondTranscript()">👁️ 聽不清楚？偷看對方原句</button>
+            </div>
+            <div id="lr-reveal-box" class="lr-reveal hidden">
+              <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:2px;">對方說：</div>
+              <div style="font-size:16px;font-weight:800;color:var(--text);">${q.incoming} <button type="button" class="speak-mini" onclick="speak('${safeIn}', 0.9)">🔊</button></div>
+              <div id="lr-reveal-zh" class="hidden" style="font-size:14px;font-weight:700;color:var(--blue);margin-top:4px;">${q.incomingZh || ''}</div>
+            </div>
+          </div>
+        `;
+        setTimeout(() => speak(q.incoming, 0.94), 260);
+      }
+
+      if (q.type === 'mc' || q.type === 'dialogue' || q.type === 'listen' || q.type === 'listen_respond') {
         const opts = shuffle(q.options);
         quiz.shuffledOptions = opts;
         const twoCol = q.type === 'mc' ? 'two-col' : '';
@@ -7051,7 +7186,7 @@
           btn.type = 'button';
           btn.className = 'opt-card';
           const hasZhSub = !!(opt.sub && /[\u4e00-\u9fff]/.test(opt.sub));
-          const hideSubBeforeCheck = q.type === 'listen' || hasZhSub;
+          const hideSubBeforeCheck = q.type === 'listen' || q.type === 'listen_respond' || hasZhSub;
           btn.innerHTML = `<div class="opt-main">${opt.text}</div>` +
             (opt.sub ? `<div class="opt-sub ${hideSubBeforeCheck ? 'hidden' : ''}">${opt.sub}</div>` : '');
           btn.onclick = () => {
@@ -7060,7 +7195,7 @@
             [...grid.children].forEach(c => c.classList.remove('selected'));
             btn.classList.add('selected');
             checkBtn.disabled = false;
-            if (q.type !== 'listen' && /^[A-Za-z]/.test(opt.text)) speak(opt.text, 0.95);
+            if (q.type !== 'listen' && q.type !== 'listen_respond' && /^[A-Za-z]/.test(opt.text)) speak(opt.text, 0.95);
           };
           grid.appendChild(btn);
         });
@@ -7205,7 +7340,7 @@
       if (!quiz.checked) {
         const q = quiz.questions[quiz.idx];
         let ok = false;
-        if (q.type === 'mc' || q.type === 'dialogue' || q.type === 'listen') {
+        if (q.type === 'mc' || q.type === 'dialogue' || q.type === 'listen' || q.type === 'listen_respond') {
           ok = quiz.selectedOption === q.answer;
         } else if (q.type === 'wb') {
           const built = quiz.wbSelected.map(i => quiz.shuffledWords[i]).join(' ');
@@ -7218,6 +7353,14 @@
           ok = accepted.some(a => norm(a) === norm(typed));
           if (inp) inp.disabled = true;
           renderTypingSpellCoach(typed, q.answer, ok);
+        } else if (q.type === 'speak_output') {
+          stopSpeakRecognition();
+          const inp = document.getElementById('typing-answer-input');
+          const typed = (inp ? inp.value : '').trim();
+          if (inp) inp.disabled = true;
+          const micBtn = document.getElementById('btn-mic-output');
+          if (micBtn) micBtn.disabled = true;
+          ok = evaluateSpeakOutput(typed, q);
         }
         finishQuestionCheck(ok, false);
       } else {
@@ -7262,7 +7405,17 @@
       const fbTip = document.getElementById('fb-tip');
       const fbReg = document.getElementById('fb-register');
 
-      if (q.speak) speak(q.speak, 0.92);
+      if (q.type === 'listen_respond') {
+        const revBox = document.getElementById('lr-reveal-box');
+        const revZh = document.getElementById('lr-reveal-zh');
+        const peekBtn = document.getElementById('btn-lr-peek');
+        if (revBox) revBox.classList.remove('hidden');
+        if (revZh) revZh.classList.remove('hidden');
+        if (peekBtn) peekBtn.classList.add('hidden');
+        if (q.replySpeak || q.answer) speak(q.replySpeak || q.answer, 0.92);
+      } else if (q.speak) {
+        speak(q.speak, 0.92);
+      }
 
       // Highlight MC options and reveal translations after checking
       const mcGrid = document.getElementById('mc-grid');
@@ -12527,8 +12680,611 @@ Return ONLY valid JSON with keys:
           speak: 'Saya sedih seharian ini.',
           tip: '看到 se- 開頭先想「一／整」：seharian（一整天）、sebentar（一下子）、setengah（一半）！'
         }
+      ],
+      listen_respond: [
+        {
+          id: 'lr_1', type: 'listen_respond',
+          role: '☕ 咖啡廳店員',
+          prompt: '先聽店員問什麼，再選出你當下最自然的回應：',
+          incoming: 'Mau pesan apa, Kak? Kopi susu atau kopi hitam?',
+          incomingZh: '請問要點什麼？拿鐵（牛奶咖啡）還是黑咖啡？',
+          options: [
+            { text: 'Kopi hitam saja, saya tidak bisa minum susu.', sub: '只要黑咖啡，我不能喝牛奶。' },
+            { text: 'Saya sudah kenyang, terima kasih.', sub: '我已經吃飽了，謝謝。' },
+            { text: 'Kepala ke kiri sedikit ya.', sub: '頭往左邊一點點喔。' }
+          ],
+          answer: 'Kopi hitam saja, saya tidak bisa minum susu.',
+          replySpeak: 'Kopi hitam saja, saya tidak bisa minum susu.',
+          tip: '聽到「kopi susu atau kopi hitam（牛奶咖啡還是黑咖啡）」，直接回 Kopi hitam saja（只要黑咖啡）＋ saya tidak bisa minum susu（我不能喝牛奶）最順！'
+        },
+        {
+          id: 'lr_2', type: 'listen_respond',
+          role: '☕ 咖啡廳店員',
+          prompt: '先聽店員確認什麼，再立刻接話：',
+          incoming: 'Kopinya mau pakai gula atau tidak?',
+          incomingZh: '這杯咖啡要加糖還是不加糖？',
+          options: [
+            { text: 'Tidak pakai gula ya, terima kasih.', sub: '不要加糖喔，謝謝。' },
+            { text: 'Boleh saya foto kamu?', sub: '我可以拍你嗎？' },
+            { text: 'Saya kerja jadi fotografer.', sub: '我的工作是攝影師。' }
+          ],
+          answer: 'Tidak pakai gula ya, terima kasih.',
+          replySpeak: 'Tidak pakai gula ya, terima kasih.',
+          tip: '聽到「pakai gula atau tidak（加糖還是不加）」，回 Tidak pakai gula ya（不要加糖）或 Gula sedikit saja（少糖就好）！'
+        },
+        {
+          id: 'lr_3', type: 'listen_respond',
+          role: '👵 移工長輩（外拍現場）',
+          prompt: '阿姨正在讓你拍照，先聽她問什麼再溫柔回應：',
+          incoming: 'Mas, saya harus senyum atau tidak?',
+          incomingZh: '帥哥，我要笑還是不要笑？',
+          options: [
+            { text: 'Tidak usah senyum Bu, lihat sini dengan tenang saja.', sub: '不用笑喔阿姨，平靜地看這裡就好。' },
+            { text: 'Jangan makan di sini ya.', sub: '不要在這裡吃飯喔。' },
+            { text: 'Saya mau minum air tebu.', sub: '我想喝甘蔗汁。' }
+          ],
+          answer: 'Tidak usah senyum Bu, lihat sini dengan tenang saja.',
+          replySpeak: 'Tidak usah senyum Bu, lihat sini dengan tenang saja.',
+          tip: '聽到「harus senyum atau tidak（要笑還是不要）」，對長輩用溫柔的 Tidak usah（不用）＋ dengan tenang（平靜地）最得體！'
+        },
+        {
+          id: 'lr_4', type: 'listen_respond',
+          role: '🏫 移工學校學生 Siti',
+          prompt: '先聽 Siti 問你什麼，再選出最自然的回答：',
+          incoming: 'Kamu kerja apa di Taiwan?',
+          incomingZh: '你在台灣做什麼工作？',
+          options: [
+            { text: 'Aku fotografer, biasanya foto orang.', sub: '我是攝影師，通常拍人像。' },
+            { text: 'Aku ke Wonosobo dua kali.', sub: '我去過 Wonosobo 兩次。' },
+            { text: 'Ini bukan alkohol, ini halal.', sub: '這不是酒精，這是清真的。' }
+          ],
+          answer: 'Aku fotografer, biasanya foto orang.',
+          replySpeak: 'Aku fotografer, biasanya foto orang.',
+          tip: '聽到「kerja apa（做什麼工作）」，直接回答職業 Aku fotografer, biasanya foto orang！'
+        },
+        {
+          id: 'lr_5', type: 'listen_respond',
+          role: '🏫 移工學校學生',
+          prompt: '先聽對方聊到印尼，選出最貼切的接話：',
+          incoming: 'Kamu sudah pernah ke Indonesia belum?',
+          incomingZh: '你曾經去過印尼了嗎？',
+          options: [
+            { text: 'Sudah! Aku sudah ke Indonesia dua kali, ke Wonosobo dan Bali.', sub: '去過了！我去過印尼兩次，去過 Wonosobo 和峇里島。' },
+            { text: 'Belum makan, masih lapar banget.', sub: '還沒吃，還超餓。' },
+            { text: 'Tidak apa-apa, pelan-pelan saja.', sub: '沒關係，慢慢來就好。' }
+          ],
+          answer: 'Sudah! Aku sudah ke Indonesia dua kali, ke Wonosobo dan Bali.',
+          replySpeak: 'Sudah! Aku sudah ke Indonesia dua kali, ke Wonosobo dan Bali.',
+          tip: '聽到「sudah pernah ... belum?（曾經……了沒？）」，肯定回答開頭直接用 Sudah!，再補上 dua kali（兩次）！'
+        },
+        {
+          id: 'lr_6', type: 'listen_respond',
+          role: '🏫 移工學校學生',
+          prompt: '先聽對方聊到近況，再選出最暖心的接話：',
+          incoming: 'Alhamdulillah, majikan saya baik banget dan neneknya juga ramah.',
+          incomingZh: '感謝真主，我的雇主人超好，阿嬤也很親切。',
+          options: [
+            { text: 'Wah, syukurlah! Senang banget dengar itu.', sub: '哇，太好了！聽到這個真開心。' },
+            { text: 'Pedas sedikit saja ya.', sub: '小辣就好喔。' },
+            { text: 'Satu, dua, tiga, cekrek!', sub: '一、二、三，喀擦！' }
+          ],
+          answer: 'Wah, syukurlah! Senang banget dengar itu.',
+          replySpeak: 'Wah, syukurlah! Senang banget dengar itu.',
+          tip: '聽到好消息（Alhamdulillah, majikan baik），用 Wah, syukurlah!（哇，太好了／謝天謝地）回應超道地！'
+        },
+        {
+          id: 'lr_7', type: 'listen_respond',
+          role: '🍹 穆斯林朋友（試喝你的特調）',
+          prompt: '先聽朋友有點擔心地問你什麼，立刻安撫回應：',
+          incoming: 'Ini ada alkoholnya tidak? Saya Muslim, tidak boleh minum alkohol.',
+          incomingZh: '這杯裡面有酒精嗎？我是穆斯林，不能喝酒精。',
+          options: [
+            { text: 'Tenang, ini tidak pakai alkohol! Aku pakai air tebu, jadi halal.', sub: '放心，這沒加酒精！我用甘蔗汁，所以是清真的。' },
+            { text: 'Boleh, tunggu sebentar ya.', sub: '可以，稍等一下喔。' },
+            { text: 'Saya lupa bawa kamera hari ini.', sub: '我今天忘記帶相機了。' }
+          ],
+          answer: 'Tenang, ini tidak pakai alkohol! Aku pakai air tebu, jadi halal.',
+          replySpeak: 'Tenang, ini tidak pakai alkohol! Aku pakai air tebu, jadi halal.',
+          tip: '聽到「ada alkoholnya tidak?（有沒有酒精？）」，馬上用 Tenang, ini tidak pakai alkohol!（放心，沒加酒精！）讓對方安心。'
+        },
+        {
+          id: 'lr_8', type: 'listen_respond',
+          role: '🍜 印尼餐廳老闆',
+          prompt: '先聽老闆問你辣度，馬上回應：',
+          incoming: 'Nasi gorengnya mau pedas banget atau pedas sedikit?',
+          incomingZh: '炒飯要超辣還是微辣？',
+          options: [
+            { text: 'Pedas sedikit saja ya, Pak.', sub: '微辣就好喔，老闆。' },
+            { text: 'Saya tidak tahu rumahnya di mana.', sub: '我不知道他家在哪裡。' },
+            { text: 'Aamiin, semoga sukses ya!', sub: '阿門，祝你順利喔！' }
+          ],
+          answer: 'Pedas sedikit saja ya, Pak.',
+          replySpeak: 'Pedas sedikit saja ya, Pak.',
+          tip: '聽到「pedas banget atau pedas sedikit（超辣還是微辣）」，直接選邊站加 saja（就好）！'
+        },
+        {
+          id: 'lr_9', type: 'listen_respond',
+          role: '🍜 印尼朋友（剛吃完飯）',
+          prompt: '先聽朋友問你吃飽了沒，選出最自然的回應：',
+          incoming: 'Enak tidak makanannya? Mau tambah nasi lagi?',
+          incomingZh: '東西好吃嗎？要不要再加飯？',
+          options: [
+            { text: 'Enak banget! Tapi aku sudah kenyang, terima kasih.', sub: '超好吃！但我已經吃飽了，謝謝。' },
+            { text: 'Belum, aku mau belajar bahasa Indonesia.', sub: '還沒，我想學印尼文。' },
+            { text: 'Permisi Bu, boleh saya lewat?', sub: '不好意思阿姨，我可以借過嗎？' }
+          ],
+          answer: 'Enak banget! Tapi aku sudah kenyang, terima kasih.',
+          replySpeak: 'Enak banget! Tapi aku sudah kenyang, terima kasih.',
+          tip: '聽到「Enak tidak? Mau tambah lagi?（好吃嗎？要再加嗎？）」，先誇 Enak banget! 再委婉說 sudah kenyang（已經吃飽了）！'
+        },
+        {
+          id: 'lr_10', type: 'listen_respond',
+          role: '🏫 印尼朋友（聊天中）',
+          prompt: '先聽朋友誇你的印尼文，再自然接話：',
+          incoming: 'Wah, bahasa Indonesia kamu bagus banget! Belajar di mana?',
+          incomingZh: '哇，你的印尼文超棒！在哪裡學的？',
+          options: [
+            { text: 'Makasih! Aku belajar sendiri, masih harus banyak latihan.', sub: '謝謝！我自學的，還需要多多練習。' },
+            { text: 'Aku tidak bisa minum susu.', sub: '我不能喝牛奶。' },
+            { text: 'Harganya terlalu mahal, boleh kurang?', sub: '價錢太貴了，可以便宜一點嗎？' }
+          ],
+          answer: 'Makasih! Aku belajar sendiri, masih harus banyak latihan.',
+          replySpeak: 'Makasih! Aku belajar sendiri, masih harus banyak latihan.',
+          tip: '被稱讚時回 Makasih! Aku belajar sendiri（謝謝！我自學的）最自然大方！'
+        },
+        {
+          id: 'lr_11', type: 'listen_respond',
+          role: '🏫 印尼學生（聊夢想）',
+          prompt: '先聽學生分享未來夢想，選出最溫暖的祝福回應：',
+          incoming: 'Nanti kalau pulang ke Indonesia, aku mau buka warung kopi sendiri.',
+          incomingZh: '以後回印尼的話，我想開一間自己的咖啡小店。',
+          options: [
+            { text: 'Keren banget! Aamiin, nanti aku pasti datang minum kopi kamu!', sub: '超酷！阿門，以後我一定去喝你泡的咖啡！' },
+            { text: 'Maaf, saya tidak mengerti jalan ini.', sub: '抱歉，我不懂這條路。' },
+            { text: 'Tidak pakai es ya.', sub: '不要加冰喔。' }
+          ],
+          answer: 'Keren banget! Aamiin, nanti aku pasti datang minum kopi kamu!',
+          replySpeak: 'Keren banget! Aamiin, nanti aku pasti datang minum kopi kamu!',
+          tip: '聽到印尼朋友說出夢想，接一句 Keren banget! Aamiin（超酷！願成真）會讓對方超感動！'
+        },
+        {
+          id: 'lr_12', type: 'listen_respond',
+          role: '📷 拍攝對象（拍完照後）',
+          prompt: '先聽對方跟你道謝，再自然回應：',
+          incoming: 'Terima kasih banyak ya, hasil fotonya bagus banget!',
+          incomingZh: '非常謝謝你喔，拍出來的照片超好看！',
+          options: [
+            { text: 'Sama-sama! Aku juga senang banget bisa foto kamu.', sub: '不客氣！我也很開心能幫你拍照。' },
+            { text: 'Saya belum tahu harganya.', sub: '我還不知道價錢。' },
+            { text: 'Kamu lagi di mana sekarang?', sub: '你現在在哪裡？' }
+          ],
+          answer: 'Sama-sama! Aku juga senang banget bisa foto kamu.',
+          replySpeak: 'Sama-sama! Aku juga senang banget bisa foto kamu.',
+          tip: '聽到「Terima kasih banyak（非常謝謝）」，反射回應 Sama-sama!（不客氣！）再補一句開心能拍你！'
+        },
+        {
+          id: 'lr_13', type: 'listen_respond',
+          role: '💬 印尼朋友傳語音',
+          prompt: '先聽朋友約見面問什麼，立刻回覆：',
+          incoming: 'Hari Minggu ini kamu sibuk tidak? Kita ketemu yuk!',
+          incomingZh: '這個星期天你忙不忙？我們見面吧！',
+          options: [
+            { text: 'Tidak sibuk kok! Kita mau ketemu jam berapa?', sub: '不忙喔！我們要約幾點見面？' },
+            { text: 'Kopinya pahit tapi enak.', sub: '咖啡苦苦的但很好喝。' },
+            { text: 'Rumah makannya tutup hari ini.', sub: '那間餐廳今天沒開。' }
+          ],
+          answer: 'Tidak sibuk kok! Kita mau ketemu jam berapa?',
+          replySpeak: 'Tidak sibuk kok! Kita mau ketemu jam berapa?',
+          tip: '聽到「sibuk tidak? Kita ketemu yuk!（忙不忙？見面吧！）」，回 Tidak sibuk kok! ＋ jam berapa?（幾點？）最俐落！'
+        },
+        {
+          id: 'lr_14', type: 'listen_respond',
+          role: '👵 移工長輩（準備收工）',
+          prompt: '先聽阿姨問你拍照結束了沒，再禮貌回應：',
+          incoming: 'Sudah selesai fotonya, Mas?',
+          incomingZh: '帥哥，照片已經拍完了嗎？',
+          options: [
+            { text: 'Sudah selesai, Bu. Terima kasih banyak ya!', sub: '已經拍完了，阿姨。非常謝謝您！' },
+            { text: 'Aku mau pesan nasi goreng.', sub: '我想點炒飯。' },
+            { text: 'Bisa ajarin aku bahasa Indonesia?', sub: '可以教我印尼文嗎？' }
+          ],
+          answer: 'Sudah selesai, Bu. Terima kasih banyak ya!',
+          replySpeak: 'Sudah selesai, Bu. Terima kasih banyak ya!',
+          tip: '聽到「Sudah selesai?（完成了嗎？）」，回 Sudah selesai, Bu（完成了阿姨）或 Sebentar lagi, Bu（再一下下阿姨）！'
+        },
+        {
+          id: 'lr_15', type: 'listen_respond',
+          role: '💬 印尼朋友（問你聽不聽得懂）',
+          prompt: '對方講太快了，先聽他問什麼，再誠實請他放慢：',
+          incoming: 'Eh, maaf, aku ngomongnya terlalu cepat ya? Kamu mengerti?',
+          incomingZh: '欸抱歉，我講得太快了對嗎？你聽得懂嗎？',
+          options: [
+            { text: 'Sedikit cepat, bisa pelan-pelan sedikit ya?', sub: '有一點快，可以稍微慢一點嗎？' },
+            { text: 'Iya, saya sudah minum kopi.', sub: '對，我已經喝過咖啡了。' },
+            { text: 'Warnanya bagus banget.', sub: '顏色超好看。' }
+          ],
+          answer: 'Sedikit cepat, bisa pelan-pelan sedikit ya?',
+          replySpeak: 'Sedikit cepat, bisa pelan-pelan sedikit ya?',
+          tip: '聽到「terlalu cepat（太快）」，馬上用超實用的救命句：Bisa pelan-pelan sedikit ya?（可以稍微慢一點嗎？）'
+        },
+        {
+          id: 'lr_16', type: 'listen_respond',
+          role: '💬 印尼朋友（道別）',
+          prompt: '聚會結束了，先聽朋友跟你說什麼，再暖心道別：',
+          incoming: 'Aku pulang dulu ya! Hati-hati di jalan!',
+          incomingZh: '我先回家囉！路上小心！',
+          options: [
+            { text: 'Iya, hati-hati di jalan juga ya! Sampai ketemu lagi!', sub: '好喔，你路上也要小心！下次見！' },
+            { text: 'Bukan, itu punya teman saya.', sub: '不是，那是我的朋友的。' },
+            { text: 'Saya lagi latihan bikin moktail.', sub: '我正在練習做無酒精調酒。' }
+          ],
+          answer: 'Iya, hati-hati di jalan juga ya! Sampai ketemu lagi!',
+          replySpeak: 'Iya, hati-hati di jalan juga ya! Sampai ketemu lagi!',
+          tip: '聽到「Hati-hati di jalan（路上小心）」，回 Hati-hati di jalan juga ya! Sampai ketemu lagi!（你路上也要小心！下次見！）'
+        }
+      ],
+      speak_output: [
+        {
+          id: 'so_1', type: 'speak_output',
+          scene: '☕ 點咖啡',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '只要黑咖啡，不要加糖，謝謝。',
+          context: '在咖啡廳點單時',
+          answer: 'Kopi hitam saja, tidak pakai gula, terima kasih.',
+          accept: [
+            'Kopi hitam saja, tidak pakai gula, terima kasih',
+            'Kopi hitam saja tidak pakai gula terima kasih',
+            'Kopi hitam tidak pakai gula terima kasih',
+            'Kopi hitam saja nggak pakai gula makasih'
+          ],
+          keywords: ['kopi', 'hitam', 'tidak', 'pakai', 'gula'],
+          speak: 'Kopi hitam saja, tidak pakai gula, terima kasih.',
+          tip: '點餐神組合：Kopi hitam saja（只要黑咖啡）＋ tidak pakai gula（不加糖）！'
+        },
+        {
+          id: 'so_2', type: 'speak_output',
+          scene: '☕ 飲食禁忌',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我不能喝牛奶。',
+          context: '跟店員或朋友說明體質',
+          answer: 'Saya tidak bisa minum susu.',
+          accept: ['Saya tidak bisa minum susu', 'Aku tidak bisa minum susu', 'Aku nggak bisa minum susu'],
+          keywords: ['tidak', 'bisa', 'minum', 'susu'],
+          speak: 'Saya tidak bisa minum susu.',
+          tip: '身體不能喝用 tidak bisa（能力／體質上不行）；minum susu＝喝牛奶。'
+        },
+        {
+          id: 'so_3', type: 'speak_output',
+          scene: '📷 人像攝影・對長輩',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '不好意思阿姨，我可以拍您嗎？',
+          context: '禮貌詢問長輩拍照意願',
+          answer: 'Permisi Bu, boleh saya foto Ibu?',
+          accept: ['Permisi Bu boleh saya foto Ibu', 'Permisi Ibu boleh saya foto Ibu', 'Permisi Bu boleh foto Ibu'],
+          keywords: ['permisi', 'bu', 'boleh', 'foto'],
+          speak: 'Permisi Bu, boleh saya foto Ibu?',
+          tip: '詢問允許用 boleh（不是 bisa），對長輩稱呼 Bu／Ibu！'
+        },
+        {
+          id: 'so_4', type: 'speak_output',
+          scene: '📷 人像攝影・姿勢引導',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '頭往左邊一點點喔。',
+          context: '拍攝時溫柔微調姿勢',
+          answer: 'Kepala ke kiri sedikit ya.',
+          accept: ['Kepala ke kiri sedikit ya', 'Kepala ke kiri sedikit'],
+          keywords: ['kepala', 'ke', 'kiri', 'sedikit'],
+          speak: 'Kepala ke kiri sedikit ya.',
+          tip: 'kepala（頭）＋ ke kiri（往左）＋ sedikit（一點點），注意 kepala 是 l、sedikit 尾音有 t！'
+        },
+        {
+          id: 'so_5', type: 'speak_output',
+          scene: '📷 人像攝影・溫柔引導',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '不用笑沒關係，平靜地看這裡就好。',
+          context: '引導長輩自然神情',
+          answer: 'Tidak usah senyum, lihat sini dengan tenang saja.',
+          accept: [
+            'Tidak usah senyum lihat sini dengan tenang saja',
+            'Tidak usah senyum Bu lihat sini dengan tenang saja',
+            'Tidak usah senyum lihat di sini dengan tenang'
+          ],
+          keywords: ['tidak', 'usah', 'senyum', 'lihat', 'tenang'],
+          speak: 'Tidak usah senyum, lihat sini dengan tenang saja.',
+          tip: '用 tidak usah（不用）取代生硬的 jangan，dengan tenang＝平靜地。'
+        },
+        {
+          id: 'so_6', type: 'speak_output',
+          scene: '🍹 清真無酒精調酒',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '這不是酒精，這是甘蔗汁。',
+          context: '介紹你的清真無酒精特調',
+          answer: 'Ini bukan alkohol, ini air tebu.',
+          accept: ['Ini bukan alkohol ini air tebu', 'Ini bukan alkohol ini air tebu halal'],
+          keywords: ['ini', 'bukan', 'alkohol', 'air', 'tebu'],
+          speak: 'Ini bukan alkohol, ini air tebu.',
+          tip: '否定名詞（酒精）務必用 bukan！甘蔗汁是 air tebu（水在前、甘蔗在後）。'
+        },
+        {
+          id: 'so_7', type: 'speak_output',
+          scene: '🏫 自我介紹',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我是攝影師，我正在學印尼文。',
+          context: '跟移工學校學生初次見面',
+          answer: 'Saya fotografer, saya lagi belajar bahasa Indonesia.',
+          accept: [
+            'Saya fotografer saya lagi belajar bahasa Indonesia',
+            'Aku fotografer aku lagi belajar bahasa Indonesia',
+            'Saya fotografer saya sedang belajar bahasa Indonesia'
+          ],
+          keywords: ['fotografer', 'belajar', 'bahasa', 'indonesia'],
+          speak: 'Saya fotografer, saya lagi belajar bahasa Indonesia.',
+          tip: 'lagi / sedang＋動詞＝正在做某事；belajar（學）結尾有 r！'
+        },
+        {
+          id: 'so_8', type: 'speak_output',
+          scene: '🏫 移工學校聊天',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '你的雇主人好嗎？',
+          context: '關心在台移工朋友的工作狀況',
+          answer: 'Majikan kamu baik tidak?',
+          accept: ['Majikan kamu baik tidak', 'Apakah majikan kamu baik', 'Majikan kamu baik nggak'],
+          keywords: ['majikan', 'kamu', 'baik'],
+          speak: 'Majikan kamu baik tidak?',
+          tip: '口語問「……嗎？」最自然就是在形容詞後面加 tidak（baik tidak?＝好不好？）。'
+        },
+        {
+          id: 'so_9', type: 'speak_output',
+          scene: '🍜 餐廳點餐',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '這個炒飯超好吃！',
+          context: '稱讚印尼料理',
+          answer: 'Nasi goreng ini enak banget!',
+          accept: ['Nasi goreng ini enak banget', 'Nasi goreng ini sangat enak'],
+          keywords: ['nasi', 'goreng', 'ini', 'enak', 'banget'],
+          speak: 'Nasi goreng ini enak banget!',
+          tip: '名詞＋ini（這個）放在前面；形容詞＋banget（超～），千萬別說成 banyak！'
+        },
+        {
+          id: 'so_10', type: 'speak_output',
+          scene: '🍜 吃完飯',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我已經吃飽了，謝謝。',
+          context: '婉拒再加飯',
+          answer: 'Saya sudah kenyang, terima kasih.',
+          accept: ['Saya sudah kenyang terima kasih', 'Aku sudah kenyang terima kasih', 'Aku udah kenyang makasih'],
+          keywords: ['sudah', 'kenyang', 'terima', 'kasih'],
+          speak: 'Saya sudah kenyang, terima kasih.',
+          tip: 'sudah kenyang＝已經吃飽了（kenyang 是 k 開頭）。'
+        },
+        {
+          id: 'so_11', type: 'speak_output',
+          scene: '💬 請對方放慢',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '不好意思，可以稍微慢一點嗎？',
+          context: '對方講太快聽不清楚時',
+          answer: 'Maaf, bisa pelan-pelan sedikit ya?',
+          accept: ['Maaf bisa pelan-pelan sedikit ya', 'Maaf bisa pelan pelan sedikit', 'Bisa pelan pelan sedikit ya'],
+          keywords: ['pelan', 'sedikit'],
+          speak: 'Maaf, bisa pelan-pelan sedikit ya?',
+          tip: 'pelan-pelan＝慢慢來，加上 sedikit ya 語氣更溫柔！'
+        },
+        {
+          id: 'so_12', type: 'speak_output',
+          scene: '💬 請人教學',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '你可以教我嗎？',
+          context: '請印尼朋友教你怎麼唸或怎麼做',
+          answer: 'Kamu bisa ajarin aku tidak?',
+          accept: ['Kamu bisa ajarin aku tidak', 'Bisa ajarin aku tidak', 'Kamu bisa ajarin aku nggak', 'Bisa ajarin saya tidak'],
+          keywords: ['bisa', 'ajarin'],
+          speak: 'Kamu bisa ajarin aku tidak?',
+          tip: '「教」用 ajarin，「學」才是 belajar／pelajari！'
+        },
+        {
+          id: 'so_13', type: 'speak_output',
+          scene: '✈️ 旅遊經驗',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我去過印尼兩次。',
+          context: '跟朋友分享旅遊經驗',
+          answer: 'Aku sudah ke Indonesia dua kali.',
+          accept: [
+            'Aku sudah ke Indonesia dua kali',
+            'Saya sudah ke Indonesia dua kali',
+            'Saya sudah pernah ke Indonesia dua kali',
+            'Aku sudah pernah ke Indonesia dua kali'
+          ],
+          keywords: ['sudah', 'ke', 'indonesia', 'dua', 'kali'],
+          speak: 'Aku sudah ke Indonesia dua kali.',
+          tip: '去某地用介系詞 ke；dua kali＝兩次。'
+        },
+        {
+          id: 'so_14', type: 'speak_output',
+          scene: '☕ 咖啡習慣',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我總是點黑咖啡。',
+          context: '聊平常喝咖啡的習慣',
+          answer: 'Aku selalu pesan kopi hitam.',
+          accept: ['Aku selalu pesan kopi hitam', 'Saya selalu pesan kopi hitam', 'Aku selalu pesen kopi hitam'],
+          keywords: ['selalu', 'pesan', 'kopi', 'hitam'],
+          speak: 'Aku selalu pesan kopi hitam.',
+          tip: 'selalu（總是）放動詞 pesan（點餐）前面！'
+        },
+        {
+          id: 'so_15', type: 'speak_output',
+          scene: '🍜 找好吃的',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '你知道好吃的餐廳在哪裡嗎？',
+          context: '請當地朋友推薦美食',
+          answer: 'Kamu tahu rumah makan yang enak di mana?',
+          accept: [
+            'Kamu tahu rumah makan yang enak di mana',
+            'Tahu rumah makan yang enak di mana',
+            'Kamu tahu rumah makan yang enak tidak'
+          ],
+          keywords: ['tahu', 'rumah', 'makan', 'enak'],
+          speak: 'Kamu tahu rumah makan yang enak di mana?',
+          tip: 'rumah makan yang enak＝好吃的餐廳（yang 連接修飾語）。'
+        },
+        {
+          id: 'so_16', type: 'speak_output',
+          scene: '📷 拍照收尾',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '一、二、三，喀擦！超好看！',
+          context: '按下快門並稱讚對方',
+          answer: 'Satu, dua, tiga, cekrek! Bagus banget!',
+          accept: ['Satu dua tiga cekrek bagus banget', 'Satu dua tiga cekrek bagus'],
+          keywords: ['satu', 'dua', 'tiga', 'bagus'],
+          speak: 'Satu, dua, tiga, cekrek! Bagus banget!',
+          tip: 'tiga（三）和 bagus（好看）都是 g，不是 k！'
+        }
       ]
     };
+
+    let activeSpeakRecognition = null;
+    function stopSpeakRecognition() {
+      if (activeSpeakRecognition) {
+        try { activeSpeakRecognition.stop(); } catch (e) {}
+        activeSpeakRecognition = null;
+      }
+      const btn = document.getElementById('btn-mic-output');
+      if (btn) {
+        btn.classList.remove('recording');
+        btn.textContent = '🎙️ 開口說印尼文';
+      }
+    }
+
+    function toggleSpeakRecognition() {
+      if (activeSpeakRecognition) {
+        stopSpeakRecognition();
+        const st = document.getElementById('so-mic-status');
+        if (st) st.textContent = '已停止聆聽';
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('目前瀏覽器不支援語音辨識，請直接輸入文字作答。');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'id-ID';
+      rec.interimResults = true;
+      rec.continuous = false;
+      activeSpeakRecognition = rec;
+      const btn = document.getElementById('btn-mic-output');
+      const st = document.getElementById('so-mic-status');
+      const inp = document.getElementById('typing-answer-input');
+      if (btn) {
+        btn.classList.add('recording');
+        btn.textContent = '⏹️ 聆聽中…講完點停止';
+      }
+      if (st) st.textContent = '請直接開口說印尼文…';
+      rec.onresult = (ev) => {
+        let text = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          text += ev.results[i][0].transcript;
+        }
+        if (inp) {
+          inp.value = text.trim();
+          document.getElementById('btn-check').disabled = inp.value.trim().length === 0;
+        }
+      };
+      rec.onerror = (ev) => {
+        if (st) st.textContent = ev.error === 'not-allowed' ? '未開啟麥克風權限，可改用打字作答' : '辨識中斷，可再試一次或直接打字';
+        stopSpeakRecognition();
+      };
+      rec.onend = () => {
+        stopSpeakRecognition();
+        if (st && inp && inp.value.trim()) st.textContent = '✅ 已辨識完成，可微調後按檢查答案';
+      };
+      try {
+        rec.start();
+      } catch (e) {
+        stopSpeakRecognition();
+      }
+    }
+
+    function peekListenRespondTranscript() {
+      const box = document.getElementById('lr-reveal-box');
+      const btn = document.getElementById('btn-lr-peek');
+      if (box) box.classList.remove('hidden');
+      if (btn) btn.classList.add('hidden');
+    }
+
+    function revealSpeakOutputHint() {
+      const q = quiz && quiz.questions[quiz.idx];
+      if (!q) return;
+      const box = document.getElementById('so-hint-box');
+      const btn = document.getElementById('btn-so-hint');
+      if (!box) return;
+      quiz.soHintLevel = (quiz.soHintLevel || 0) + 1;
+      box.classList.remove('hidden');
+      if (quiz.soHintLevel === 1) {
+        const masked = q.answer.split(/\s+/).map(w => {
+          const clean = w.replace(/[^A-Za-z-]/g, '');
+          if (clean.length <= 2) return w;
+          return w[0] + '_'.repeat(Math.min(4, clean.length - 1));
+        }).join(' ');
+        box.textContent = `💡 首字提示：${masked}`;
+        if (btn) btn.textContent = '💡 再提示關鍵字';
+      } else {
+        const kws = Array.isArray(q.keywords) ? q.keywords.join(' / ') : q.answer.split(/\s+/).slice(0, 3).join(' / ');
+        box.textContent = `💡 核心關鍵詞：${kws}`;
+        if (btn) btn.disabled = true;
+      }
+    }
+
+    function normalizeIndoOutput(str) {
+      const syn = {
+        aku: 'saya', gua: 'saya', gue: 'saya',
+        nggak: 'tidak', gak: 'tidak', ga: 'tidak', tak: 'tidak',
+        udah: 'sudah', udh: 'sudah',
+        lagi: 'sedang',
+        makasih: 'terima kasih',
+        pesen: 'pesan',
+        bikin: 'buat',
+        ibu: 'bu',
+        pelan: 'pelan'
+      };
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,!?'"()]/g, ' ')
+        .replace(/-/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(w => syn[w] || w);
+    }
+
+    function evaluateSpeakOutput(typed, q) {
+      const userTokens = normalizeIndoOutput(typed);
+      const userNorm = userTokens.join(' ');
+      const acceptList = Array.isArray(q.accept) ? q.accept : [q.answer];
+      const exactMatch = acceptList.some(a => normalizeIndoOutput(a).join(' ') === userNorm);
+      const kwList = (Array.isArray(q.keywords) && q.keywords.length)
+        ? q.keywords.map(k => normalizeIndoOutput(k)[0] || k.toLowerCase())
+        : normalizeIndoOutput(q.answer);
+      const userSet = new Set(userTokens);
+      const hitCount = kwList.filter(k => userSet.has(k)).length;
+      const ratio = kwList.length ? hitCount / kwList.length : 0;
+      const isOk = exactMatch || ratio >= 0.75;
+
+      const box = document.getElementById('so-eval-box');
+      if (box) {
+        box.classList.remove('hidden');
+        const safeAns = (q.answer || '').replace(/'/g, "\\'");
+        const kwBadges = (q.keywords || []).map(k => {
+          const kNorm = normalizeIndoOutput(k)[0] || k.toLowerCase();
+          const hit = userSet.has(kNorm);
+          return `<span class="${hit ? 'diff-char-ok' : 'diff-char-err'}" style="margin-right:6px;">${hit ? '✓' : '✕'} ${k}</span>`;
+        }).join('');
+        box.innerHTML = `
+          <div>你的輸出：<b>${typed || '（空白）'}</b></div>
+          <div style="margin-top:6px;">道地參考：<b>${q.answer}</b> <button type="button" class="speak-mini" onclick="speak('${safeAns}', 0.92)">🔊</button></div>
+          ${kwBadges ? `<div style="margin-top:6px;font-size:13px;">關鍵詞命中：${kwBadges}</div>` : ''}
+        `;
+      }
+      return isOk;
+    }
 
     function renderTypingSpellCoach(typed, correct, isOk) {
       const box = document.getElementById('typing-diff-box');
@@ -12551,13 +13307,16 @@ Return ONLY valid JSON with keys:
     function startSpecialDrill(kind) {
       const titles = {
         typing: '🧠 主動回憶拼字填空（拼字教練）',
+        listen_respond: '🎧 聽完秒接話・對話反應',
+        speak_output: '🎙️ 中文情境・脫口輸出',
         codeswitch: '🔀 中印混搭潤飾轉換',
         register: '🎭 平輩口語 ↔ 長輩敬語切換',
         affix: '🧱 詞根剝洋蔥拆解題'
       };
       const bank = SPECIAL_DRILLS[kind];
       if (!bank || !bank.length) return;
-      const chosen = shuffle(bank).slice(0, Math.min(10, bank.length));
+      const count = (kind === 'listen_respond' || kind === 'speak_output') ? 8 : Math.min(10, bank.length);
+      const chosen = shuffle(bank).slice(0, Math.min(count, bank.length));
       quiz = {
         mode: 'sense_drill',
         endless: false,
@@ -12578,38 +13337,7 @@ Return ONLY valid JSON with keys:
     }
 
     function startShadowingMode() {
-      const userSents = (Array.isArray(state.savedSentences) ? state.savedSentences : []).map(s => ({
-        speak: s.indo, zh: s.zh, note: s.note || '來自你的不熟句子本'
-      }));
-      const builtinSents = FLASHCARDS.filter(f => f.indo.split(/\s+/).length >= 3).map(f => ({
-        speak: f.indo, zh: f.zh, note: f.note
-      }));
-      const pool = userSents.length >= 4 ? [...userSents, ...shuffle(builtinSents).slice(0, 4)] : [...userSents, ...shuffle(builtinSents)];
-      // Prioritize items with lower SRS score
-      const srs = state.srsStats || {};
-      const sorted = shuffle(pool).sort((a, b) => (srs[a.speak]?.score || 0) - (srs[b.speak]?.score || 0));
-      const chosen = sorted.slice(0, Math.min(8, sorted.length)).map((item, i) => ({
-        id: `shadow_${i}_${Date.now()}`,
-        type: 'shadow',
-        prompt: '先聽語音並開口跟著唸出聲，再點「翻開核對」確認自己有沒有聽懂！',
-        speak: item.speak,
-        zh: item.zh,
-        note: item.note
-      }));
-      quiz = {
-        mode: 'sense_drill',
-        endless: false,
-        lessonId: null,
-        title: '🗣️ 聽力影子跟讀盲聽卡 (Shadowing)',
-        questions: chosen,
-        idx: 0,
-        hearts: 5,
-        correct: 0,
-        xpEarned: 0,
-        checked: false
-      };
-      switchTab('quiz');
-      renderQuizQuestion();
+      startSpecialDrill('listen_respond');
     }
 
     function revealShadowCard() {
@@ -12645,8 +13373,8 @@ Return ONLY valid JSON with keys:
     function startSmartDailyMix() {
       const mix = [
         ...shuffle(SPECIAL_DRILLS.typing).slice(0, 2),
-        ...shuffle(SPECIAL_DRILLS.codeswitch).slice(0, 2),
-        ...shuffle(SPECIAL_DRILLS.register).slice(0, 2),
+        ...shuffle(SPECIAL_DRILLS.listen_respond).slice(0, 2),
+        ...shuffle(SPECIAL_DRILLS.speak_output).slice(0, 2),
         ...shuffle(SPECIAL_DRILLS.affix).slice(0, 2)
       ];
       quiz = {
@@ -12672,7 +13400,7 @@ Return ONLY valid JSON with keys:
       { ico: '📷', title: '攝影外拍＆人像引導', desc: '指導姿勢、稱讚笑容、光線與快門互動', tbId: 'tb8', lessonId: 'u8l4' },
       { ico: '🏫', title: '移工學校＆文化交流', desc: '關心雇主、聊夢想、Alhamdulillah 與祝福語', tbId: 'tb9', lessonId: 'u8l5' },
       { ico: '☕', title: '咖啡、清真調酒與點餐', desc: '黑咖啡、無糖去冰、甜醬油炒飯、甘蔗汁特調', tbId: 'tb7', lessonId: 'u8l2' },
-      { ico: '👵', title: '對長輩敬語＆溫柔表達', desc: 'Bu / Ibu / Mbah、tidak usah、dengan tenang', tbId: 'tb8', special: 'register' },
+      { ico: '👵', title: '對長輩敬語＆溫柔表達', desc: 'Bu / Ibu / Mbah、tidak usah、dengan tenang', tbId: 'tb8', lessonId: 'u8l4' },
       { ico: '💼', title: '職場同事＆專案進度', desc: '問進度、請同事幫忙、下班道別與打氣', tbId: 'tb3', lessonId: 'u2l1' },
       { ico: '🛍️', title: '逛街殺價＆旅遊問路', desc: '問尺寸殺價、網購包裹、叫車報備與峇里島', tbId: 'tb5', lessonId: 'u7l1' }
     ];
@@ -12692,17 +13420,17 @@ Return ONLY valid JSON with keys:
             <div class="dash-desc">${savedWords.length > 0 ? `目前有 ${savedWords.length} 個不熟字（含 ${hardWords.length} 個 🔥 超不熟），無限快刷無壓力` : '尚未收藏不熟字，點這裡逛單字庫挑幾個字吧'}</div>
             <span class="dash-tag">${savedWords.length > 0 ? `立刻刷 ${savedWords.length} 字` : '逛單字庫'}</span>
           </button>
-          <button type="button" class="dash-card" onclick="startShadowingMode()">
-            <div class="dash-ico">🗣️</div>
-            <div class="dash-title">盲聽影子跟讀</div>
-            <div class="dash-desc">遮字聽母語語音跟著開口唸，練出聽力反應與真實口腔肌肉記憶</div>
-            <span class="dash-tag">8 句・Shadowing</span>
+          <button type="button" class="dash-card" onclick="startSpecialDrill('listen_respond')">
+            <div class="dash-ico">🎧</div>
+            <div class="dash-title">聽完秒接話</div>
+            <div class="dash-desc">盲聽對方說什麼並直接選出當下最自然的回應，訓練真實聊天聽力反應</div>
+            <span class="dash-tag">8 題・盲聽實戰</span>
           </button>
-          <button type="button" class="dash-card" onclick="startSpecialDrill('typing')">
-            <div class="dash-ico">🧠</div>
-            <div class="dash-title">拼字地雷急救</div>
-            <div class="dash-desc">直接敲出容易拼錯的字，拼字教練即時標出哪個字母打反了</div>
-            <span class="dash-tag">主動回憶打字</span>
+          <button type="button" class="dash-card" onclick="startSpecialDrill('speak_output')">
+            <div class="dash-ico">🎙️</div>
+            <div class="dash-title">中文情境脫口輸出</div>
+            <div class="dash-desc">看生活中文情境直接開口講（語音辨識）或打字造句，練出主動產出能力</div>
+            <span class="dash-tag">8 題・口說／打字</span>
           </button>
           <button type="button" class="dash-card" onclick="${mistakes.length > 0 ? 'startMistakePractice()' : "switchTab('sense')"}">
             <div class="dash-ico">${mistakes.length > 0 ? '🎯' : '⚡'}</div>
