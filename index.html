@@ -1701,25 +1701,25 @@
           <div class="dash-ico">🧠</div>
           <div class="dash-title">主動回憶拼字填空</div>
           <div class="dash-desc">直接敲出印尼文關鍵字！即時標出拼錯字母，專治 tidak / kepala / tiga / permisi 地雷</div>
-          <span class="dash-tag">20 題・拼字教練</span>
+          <span class="dash-tag">28 題・拼字教練</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('listen_respond')">
           <div class="dash-ico">🎧</div>
           <div class="dash-title">聽完秒接話・單句反應</div>
           <div class="dash-desc">不看字幕先盲聽對方說什麼，直接選出當下最自然的回應，訓練真實聊天臨場聽力</div>
-          <span class="dash-tag">24 題・盲聽實戰</span>
+          <span class="dash-tag">30 題・盲聽實戰</span>
         </button>
         <button type="button" class="dash-card" onclick="toggleTheaterPicker()">
           <div class="dash-ico">🔄</div>
           <div class="dash-title">3 回合連續小劇場</div>
-          <div class="dash-desc">承接上下文的連續 3 回合盲聽對話！點餐、搭車、逛街、改約、外拍與聊天 8 大場景</div>
-          <span class="dash-tag">8 大場景・多輪接話</span>
+          <div class="dash-desc">承接上下文的連續 3 回合盲聽對話！點餐、搭車、逛街、改約、麻油雞、Susan 聊天 10 大場景</div>
+          <span class="dash-tag">10 大場景・多輪接話</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('speak_output')">
           <div class="dash-ico">🎙️</div>
           <div class="dash-title">中文情境・脫口輸出</div>
           <div class="dash-desc">看生活中文與預設首字提示，直接開口講（語音辨識）或打字造句，附多種彈性換句</div>
-          <span class="dash-tag">24 題・口說／打字</span>
+          <span class="dash-tag">30 題・口說／打字</span>
         </button>
         <button type="button" class="dash-card" onclick="startSpecialDrill('affix')">
           <div class="dash-ico">🧱</div>
@@ -1748,6 +1748,7 @@
           <div class="muted" style="font-size:12px;">想從底層系統化理解印尼文？直接切換到想攻克的學程模組！</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openCourseModule('highfreq')">🔥 高頻核心詞</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('blocks')">🧩 12 大句型積木</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('colloquial')">🗣️ 口語解碼</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openCourseModule('verbs')">🎯 25 萬用動詞</button>
@@ -2025,6 +2026,7 @@
           <div class="muted">從 5 大底層系統打通印尼文：句型積木、日常口語解碼、25 個萬用動詞家族、詞根詞綴與 12 大基礎文法！</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-highfreq" onclick="setGrammarSubTab('highfreq')">🔥 高頻核心詞</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-blocks" onclick="setGrammarSubTab('blocks')">🧩 12 大句型積木</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-colloquial" onclick="setGrammarSubTab('colloquial')">🗣️ 口語解碼</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-gram-mode-verbs" onclick="setGrammarSubTab('verbs')">🎯 25 萬用動詞</button>
@@ -5282,7 +5284,7 @@
       {
         id: 'u8',
         title: 'Unit 8｜Gawii 專屬實戰與易錯特訓',
-        desc: '整合攝影引導、長輩敬語、移工學校與 Siti 聊天、Wonosobo、調酒與 32 題個人化複習題庫（Set 1–4）',
+        desc: '整合攝影引導、長輩敬語、移工學校與 Siti／Susan 聊天、Wonosobo、調酒、麻油雞聚會跨年與 48 題個人化複習題庫（Set 1–6）',
         color: 'linear-gradient(135deg, #be123c, #e11d48)',
         lessons: [
           {
@@ -5755,6 +5757,212 @@
                 answer: 'Aamiin ／ gratis',
                 speak: 'Aamiin, nanti kopinya gratis ya!',
                 tip: 'Aamiin ＝ 阿門／承你吉言；gratis ＝ 免費（pertama ＝ 第一）。'
+              }
+            ]
+          },
+          {
+            id: 'u8l6',
+            title: 'Set 5：台式麻油雞、印尼聚會與跨年目標',
+            sub: 'v3.0 新增！main ke、ala Taiwan、pergi belanja、masakin、seramai 與新年目標（8 題）',
+            questions: [
+              {
+                id: 'u8l6_1', type: 'mc',
+                prompt: '「我今天想去我朋友家玩」，哪一句語序最道地？',
+                options: [
+                  { text: 'Aku mau ke rumah temanku main hari ini.', sub: 'main 不能放地點後面' },
+                  { text: 'Aku mau main ke rumah temanku hari ini.', sub: 'main 放 ke 前面：main ke [地點]' },
+                  { text: 'Aku main mau ke rumah temanku hari ini.', sub: 'mau 要放動詞前' }
+                ],
+                answer: 'Aku mau main ke rumah temanku hari ini.',
+                speak: 'Aku mau main ke rumah temanku hari ini.',
+                tip: '「去某地玩」要把 main 放在 ke 前面：main ke rumah temanku！'
+              },
+              {
+                id: 'u8l6_2', type: 'mc',
+                prompt: '「我們想一起做菜、聊天或玩遊戲」，哪一句最自然且沒有重複字？',
+                options: [
+                  { text: 'Kami mau masak bareng bersama dan ngobrol.', sub: 'bareng 和 bersama 重複了' },
+                  { text: 'Kita mau masak bareng bersama atau main game.', sub: 'bareng bersama 重複' },
+                  { text: 'Kami mau masak bareng dan ngobrol atau main game.', sub: 'bareng 與 bersama 二選一即可' }
+                ],
+                answer: 'Kami mau masak bareng dan ngobrol atau main game.',
+                speak: 'Kami mau masak bareng dan ngobrol atau main game.',
+                tip: 'bareng（口語）和 bersama（標準）都是「一起」，二選一就好！'
+              },
+              {
+                id: 'u8l6_3', type: 'mc',
+                prompt: '「我們想煮台式雞湯，待會要去採買！」，哪一句完全正確？',
+                options: [
+                  { text: 'Kami mau masak soto ayam ala Taiwan. Kami mau pergi belanja nanti!', sub: 'ala Taiwan＝台式；pergi belanja 不加 ke' },
+                  { text: 'Kami mau masak soto ayam ala Taiwan. Kami mau ke belanja nanti!', sub: 'ke 不能接動詞 belanja' },
+                  { text: 'Kami mau masak soto ayam yang Taiwan. Kami mau ke belanja nanti!', sub: '風格用 ala，且不說 ke belanja' }
+                ],
+                answer: 'Kami mau masak soto ayam ala Taiwan. Kami mau pergi belanja nanti!',
+                speak: 'Kami mau masak soto ayam ala Taiwan. Kami mau pergi belanja nanti!',
+                tip: 'ala Taiwan ＝ 台式；ke 後面接地點，belanja 是動詞所以直接說 pergi belanja！'
+              },
+              {
+                id: 'u8l6_4', type: 'mc',
+                prompt: '「下次我幫你煮無酒精版本！」（麻油是 minyak wijen），哪一句最自然？',
+                options: [
+                  { text: 'Lain lagi aku masak kamu versi tanpa alkohol!', sub: '下次是 lain kali，不是 lain lagi' },
+                  { text: 'Lain kali aku masakin kamu versi tanpa alkohol!', sub: 'lain kali＝下次；masakin＝幫某人煮' },
+                  { text: 'Terakhir kali aku masakin kamu versi alkohol!', sub: 'terakhir kali 是上次' }
+                ],
+                answer: 'Lain kali aku masakin kamu versi tanpa alkohol!',
+                speak: 'Lain kali aku masakin kamu versi tanpa alkohol!',
+                tip: '下次是 lain kali；masak ＋ -in ＝ masakin（幫某人煮）；versi tanpa alkohol ＝ 無酒精版本。'
+              },
+              {
+                id: 'u8l6_5', type: 'mc',
+                prompt: '想問「印尼人聚會的時候平常都做什麼？」，哪一句最道地？',
+                options: [
+                  { text: 'Apa orang Indonesia main waktu kumpul?', sub: '語序較生硬' },
+                  { text: 'Orang Indonesia selalu kenapa kalau lagi bakar-bakar?', sub: 'kenapa 是為什麼' },
+                  { text: 'Orang Indonesia biasanya ngapain kalau lagi kumpul bareng?', sub: 'biasanya ngapain＝平常做什麼' }
+                ],
+                answer: 'Orang Indonesia biasanya ngapain kalau lagi kumpul bareng?',
+                speak: 'Orang Indonesia biasanya ngapain kalau lagi kumpul bareng?',
+                tip: 'kumpul bareng ＝ 聚會；問某人平常做什麼把 biasanya ngapain 放主詞後面！'
+              },
+              {
+                id: 'u8l6_6', type: 'mc',
+                prompt: '「聽起來好好玩！台灣人比較內向，可能不像你們那麼熱鬧」：',
+                options: [
+                  { text: 'Kedengarannya seru! Orang Taiwan lebih pemalu, tidak seramai kalian.', sub: 'kedengarannya＝聽起來；tidak seramai＝不像…熱鬧' },
+                  { text: 'Kelihatannya kenyang! Orang Taiwan kurang pemalu, tidak ramai kalian.', sub: 'kenyang 是吃飽了' },
+                  { text: 'Kedengarannya senang! Orang Taiwan paling pemalu, tidak banyak kalian.', sub: 'tidak banyak 語意不合' }
+                ],
+                answer: 'Kedengarannya seru! Orang Taiwan lebih pemalu, tidak seramai kalian.',
+                speak: 'Kedengarannya seru! Orang Taiwan lebih pemalu, tidak seramai kalian.',
+                tip: 'kedengarannya ＝ 聽起來、seru ＝ 好玩、lebih ＝ 比較、tidak seramai ＝ 不像…那麼熱鬧。'
+              },
+              {
+                id: 'u8l6_7', type: 'mc',
+                prompt: '「我可能去台中跟朋友吃晚餐，或去酒吧工作」，哪一句拼寫和介系詞全對？',
+                options: [
+                  { text: 'Aku mungkin pergi Taichung makan malam, atau ke bar berkerja.', sub: '漏掉 ke，且 bekerja 無第一個 r' },
+                  { text: 'Aku mungkin ke Taichung buat makan malam bareng teman, atau ke bar kerja.', sub: 'ke Taichung、ke bar 介系詞全對！' },
+                  { text: 'Aku mungkin ke Taichung buat sarapan bareng teman, atau ke bar berkerja.', sub: 'sarapan 是早餐，且拼錯 bekerja' }
+                ],
+                answer: 'Aku mungkin ke Taichung buat makan malam bareng teman, atau ke bar kerja.',
+                speak: 'Aku mungkin ke Taichung buat makan malam bareng teman, atau ke bar kerja.',
+                tip: '去台中要加 ke（ke Taichung）；標準動詞拼成 bekerja（沒有第一個 r），口語直接說 kerja！'
+              },
+              {
+                id: 'u8l6_8', type: 'mc',
+                prompt: '「我明年的目標是印尼文更流利！」，哪一句最自然正確？',
+                options: [
+                  { text: 'Resolusi tahun depanku aja bahasa Indonesia lebih lancar!', sub: 'aja 是就好而已，不是「是」' },
+                  { text: 'Resolusi tahun depanku adalah bahasa Indonesia kurang lancar!', sub: 'kurang lancar 是不夠流利' },
+                  { text: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', sub: 'adalah＝是；lebih lancar＝更流利' }
+                ],
+                answer: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+                speak: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+                tip: '「是」用 adalah（aja 是就好而已）；「更流利」是 lebih lancar（或 makin lancar 越來越流利）！'
+              }
+            ]
+          },
+          {
+            id: 'u8l7',
+            title: 'Set 6：與 Susan 聊印尼菜、救命句與約做菜',
+            sub: 'v4.0 新增！temenin、pelan-pelan、artinya、suka banget、katanya ribet、yuk! 與 tanpa babi（8 題）',
+            questions: [
+              {
+                id: 'u8l7_1', type: 'mc',
+                prompt: '「你好嗎？你可以陪我練習嗎？」，哪一句拼寫與用詞都最自然？',
+                options: [
+                  { text: 'Apa kapar? Kamu bisa temenin aku latihan nga?', sub: 'kabar 用 b；口語不拼成 nggak' },
+                  { text: 'Apa kabar? Kamu bisa temenin aku latihan nggak?', sub: 'kabar、temenin、nggak 全對！' },
+                  { text: 'Apa kabar? Kamu harus temenin aku lupa nggak?', sub: 'harus 是必須、lupa 是忘記' }
+                ],
+                answer: 'Apa kabar? Kamu bisa temenin aku latihan nggak?',
+                speak: 'Apa kabar? Kamu bisa temenin aku latihan nggak?',
+                tip: 'kabar 用 b；temenin ＝ 陪伴（詞根 teman 朋友）；口語「嗎／不」拼成 nggak 或 gak。'
+              },
+              {
+                id: 'u8l7_2', type: 'mc',
+                prompt: '對方說得太快，想禮貌說「不好意思，你說得有點快，可以慢一點嗎？」：',
+                options: [
+                  { text: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?', sub: 'cepat/sedikit 字尾都是 t；pelan-pelan＝慢慢地' },
+                  { text: 'Permisi, kamu ngomongnya cepak sediki. Bisa cepat sediki nga?', sub: '拼字錯誤：cepat、sedikit、nggak' },
+                  { text: 'Maaf ya, kamu makannya agak pedas. Bisa mahal sedikit nggak?', sub: '語意完全不對' }
+                ],
+                answer: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?',
+                speak: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?',
+                tip: 'cepat（快）與 sedikit（一點點）字尾都是 t；pelan-pelan ＝ 慢慢地！'
+              },
+              {
+                id: 'u8l7_3', type: 'mc',
+                prompt: '聽不懂某個字，想問「不好意思，sekarang 是什麼意思？」：',
+                options: [
+                  { text: 'Maaf, "sekarang" adalah siapa?', sub: 'siapa 是「誰」' },
+                  { text: 'Maaf, "sekarang" harganya apa?', sub: 'harganya 是「價錢」' },
+                  { text: 'Maaf, "sekarang" artinya apa?', sub: 'artinya＝它的意思（arti + -nya）' }
+                ],
+                answer: 'Maaf, "sekarang" artinya apa?',
+                speak: 'Maaf, sekarang artinya apa?',
+                tip: 'artinya ＝ 它的意思（arti 意思＋-nya）；sekarang ＝ 現在！'
+              },
+              {
+                id: 'u8l7_4', type: 'mc',
+                prompt: '「我超喜歡巴東牛肉，可是那對我來說有點太辣了」，哪一句全對？',
+                options: [
+                  { text: 'Aku banget suka redang! Jadi itu terlalu pedas buat saya.', sub: 'banget 要放後面、rendang 有 n、轉折用 Tapi' },
+                  { text: 'Aku suka banget rendang! Tapi itu agak terlalu pedas buat saya.', sub: 'suka banget、Tapi、buat saya 全對！' },
+                  { text: 'Aku suka banget rendang! Karena itu tidak pedas buat saya.', sub: 'karena 是因為、語意相反' }
+                ],
+                answer: 'Aku suka banget rendang! Tapi itu agak terlalu pedas buat saya.',
+                speak: 'Aku suka banget rendang! Tapi itu agak terlalu pedas buat saya.',
+                tip: 'banget 放動詞／形容詞後面（suka banget）；轉折「可是」用 Tapi；buat saya ＝ 對我來說。'
+              },
+              {
+                id: 'u8l7_5', type: 'mc',
+                prompt: '想問 Susan「你的拿手印尼菜是什麼？」，哪一句語序正確？',
+                options: [
+                  { text: 'Masakan Indonesia andalan kamu apa?', sub: '名詞在前：masakan Indonesia；andalan＝拿手' },
+                  { text: 'Indonesia makanan andalan kamu apa?', sub: '名詞必須放修飾語前面' },
+                  { text: 'Andalan kamu Indonesia makanan apa?', sub: '語序相反' }
+                ],
+                answer: 'Masakan Indonesia andalan kamu apa?',
+                speak: 'Masakan Indonesia andalan kamu apa?',
+                tip: '名詞在前：masakan Indonesia（印尼菜）；andalan ＝ 拿手／招牌！'
+              },
+              {
+                id: 'u8l7_6', type: 'mc',
+                prompt: '「可是聽說煮巴東牛肉很麻煩，對吧？」，哪一句最道地？',
+                options: [
+                  { text: 'Tapi rasanya masak rendang gampang banget, ya?', sub: 'rasanya 是味道、gampang 是簡單' },
+                  { text: 'Tapi namanya masak rendang gratis banget, ya?', sub: 'namanya 是名字、gratis 是免費' },
+                  { text: 'Tapi katanya masak rendang ribet banget, ya?', sub: 'katanya＝聽說；ribet＝麻煩費工' }
+                ],
+                answer: 'Tapi katanya masak rendang ribet banget, ya?',
+                speak: 'Tapi katanya masak rendang ribet banget, ya?',
+                tip: 'katanya ＝ 聽說（kata 話＋-nya）；ribet ＝ 麻煩、費工！'
+              },
+              {
+                id: 'u8l7_7', type: 'mc',
+                prompt: '想熱情約朋友「改天我們一起做菜吧！」，最道地的說法是？',
+                options: [
+                  { text: 'Kapan-kapan kami masak bareng, yuk!', sub: '包含對方應該用 kita' },
+                  { text: 'Kapan-kapan kita masak bareng, yuk!', sub: 'kita（含對方）＋ 句尾 yuk! 最親切' },
+                  { text: 'Waktu itu kita masak bareng, yuk!', sub: 'waktu itu 是「那時候（過去）」' }
+                ],
+                answer: 'Kapan-kapan kita masak bareng, yuk!',
+                speak: 'Kapan-kapan kita masak bareng, yuk!',
+                tip: '包含對方用 kita；句尾加 yuk!（……吧！）是最親切自然的邀約！'
+              },
+              {
+                id: 'u8l7_8', type: 'mc',
+                prompt: '「我來準備一份沒有豬肉的菜單喔！」，哪一句最自然正確？',
+                options: [
+                  { text: 'Aku lupa satu menu yang tidak ada babi ya!', sub: 'lupa 是忘記' },
+                  { text: 'Aku siapin satu menu yang banyak babi ya!', sub: 'banyak babi 是很多豬肉' },
+                  { text: 'Aku siapin satu menu yang tidak ada babi ya!', sub: 'siapin＝準備；tidak ada babi＝無豬肉' }
+                ],
+                answer: 'Aku siapin satu menu yang tidak ada babi ya!',
+                speak: 'Aku siapin satu menu yang tidak ada babi ya!',
+                tip: 'siapin ＝ 準備（siap＋-in）；tidak ada babi / tanpa babi ＝ 沒有豬肉。'
               }
             ]
           }
@@ -6368,7 +6576,66 @@
       { cat: 'hobby_culture', word: 'mimpi', syl: 'mim-pi', zh: '夢想／作夢', ex: 'punya mimpi buka warung 有開店夢想' },
       { cat: 'hobby_culture', word: 'buatanmu', syl: 'bu-a-tan-mu', zh: '你親手做的', ex: 'kopi buatanmu 你泡的咖啡' },
       { cat: 'hobby_culture', word: 'kata-kata', syl: 'ka-ta ka-ta', zh: '單字／詞語（複數）', ex: 'kata-kata lain 其他單字' },
-      { cat: 'hobby_culture', word: 'kalimat', syl: 'ka-li-mat', zh: '句子', ex: 'bikin kalimat 造句' }
+      { cat: 'hobby_culture', word: 'kalimat', syl: 'ka-li-mat', zh: '句子', ex: 'bikin kalimat 造句' },
+      // v3.0 additions: Taiwanese sesame oil chicken, gatherings, New Year resolutions
+      { cat: 'food', word: 'soto ayam', syl: 'so-to a-yam', zh: '香料雞湯（soto ayam ala Taiwan 台式麻油雞）', ex: 'masak soto ayam ala Taiwan 煮台式麻油雞' },
+      { cat: 'food', word: 'jahe', syl: 'ja-he', zh: '薑', ex: 'pakai banyak jahe 用很多薑' },
+      { cat: 'food', word: 'minyak wijen', syl: 'mi-nyak wi-jen', zh: '麻油／芝麻油', ex: 'jahe dan minyak wijen 薑和麻油' },
+      { cat: 'food', word: 'arak beras', syl: 'a-rak be-ras', zh: '米酒', ex: 'ini ada arak beras 這裡面有米酒' },
+      { cat: 'food', word: 'bumbu', syl: 'bum-bu', zh: '香料／調味料', ex: 'bumbu Indonesia 印尼香料' },
+      { cat: 'food', word: 'bahan', syl: 'ba-han', zh: '食材／材料', ex: 'beli bahan masak 買煮飯食材' },
+      { cat: 'food', word: 'kuah', syl: 'ku-ah', zh: '湯頭', ex: 'kuahnya hangat banget 湯頭超溫暖' },
+      { cat: 'food', word: 'jagung', syl: 'ja-gung', zh: '玉米', ex: 'bakar jagung 烤玉米' },
+      { cat: 'food', word: 'sosis', syl: 'so-sis', zh: '香腸', ex: 'bakar-bakar jagung dan sosis 烤玉米和香腸' },
+      { cat: 'food', word: 'camilan', syl: 'ca-mi-lan', zh: '零食／點心', ex: 'bawa camilan 帶零食' },
+      { cat: 'verbs', word: 'main ke', syl: 'ma-in ke', zh: '去（某地）玩', ex: 'main ke rumah temanku 去朋友家玩' },
+      { cat: 'verbs', word: 'masakin', syl: 'ma-sak-in', zh: '幫某人煮（口語 -in）', ex: 'lain kali aku masakin kamu 下次我幫你煮' },
+      { cat: 'verbs', word: 'belanja', syl: 'be-lan-ja', zh: '採買／購物（動詞不加 ke）', ex: 'pergi belanja 去採買' },
+      { cat: 'verbs', word: 'kumpul bareng', syl: 'kum-pul ba-reng', zh: '聚在一起／聚會', ex: 'kalau lagi kumpul bareng 聚會的時候' },
+      { cat: 'verbs', word: 'nongkrong', syl: 'nong-krong', zh: '泡在一起聊天耍廢（口語）', ex: 'nongkrong di kafe 在咖啡廳泡著聊' },
+      { cat: 'verbs', word: 'bakar-bakar', syl: 'ba-kar ba-kar', zh: '聚會烤肉（疊字）', ex: 'malam tahun baru bakar-bakar 跨年夜烤肉' },
+      { cat: 'verbs', word: 'karaokean', syl: 'ka-ra-o-ke-an', zh: '唱 KTV', ex: 'seru banget karaokean 唱 KTV 超好玩' },
+      { cat: 'verbs', word: 'kedengarannya', syl: 'ke-de-ngar-an-nya', zh: '聽起來……', ex: 'kedengarannya seru sekali 聽起來好好玩' },
+      { cat: 'verbs', word: 'kelihatannya', syl: 'ke-li-hat-an-nya', zh: '看起來……', ex: 'kelihatannya segar banget 看起來超清爽' },
+      { cat: 'adj', word: 'pemalu', syl: 'pe-ma-lu', zh: '害羞／內向', ex: 'orang Taiwan lebih pemalu 台灣人比較內向' },
+      { cat: 'adj', word: 'ramai', syl: 'ra-mai', zh: '熱鬧（seramai 一樣熱鬧）', ex: 'tidak seramai kalian 不像你們那麼熱鬧' },
+      { cat: 'adj', word: 'perhatian', syl: 'per-ha-ti-an', zh: '貼心／體貼', ex: 'makasih perhatian banget 謝謝你好貼心' },
+      { cat: 'time', word: 'musim dingin', syl: 'mu-sim di-ngin', zh: '冬天', ex: 'makan ini di musim dingin 冬天吃這個' },
+      { cat: 'time', word: 'malam tahun baru', syl: 'ma-lam ta-hun ba-ru', zh: '跨年夜', ex: 'rencana malam tahun baru 跨年夜計畫' },
+      { cat: 'time', word: 'tahun depan', syl: 'ta-hun de-pan', zh: '明年', ex: 'resolusi tahun depanku 我明年的目標' },
+      { cat: 'places', word: 'bar', syl: 'bar', zh: '酒吧', ex: 'ke bar untuk latihan bikin koktail 去酒吧練調酒' },
+      { cat: 'places', word: 'kembang api', syl: 'kem-bang a-pi', zh: '煙火', ex: 'nonton kembang api 看煙火' },
+      { cat: 'social', word: 'Selamat Tahun Baru', syl: 'se-la-mat ta-hun ba-ru', zh: '新年快樂', ex: 'Selamat Tahun Baru! 新年快樂！' },
+      { cat: 'connectors', word: 'adalah', syl: 'a-da-lah', zh: '是（標準連接動詞，別寫成 aja）', ex: 'Resolusi tahun depanku adalah... 我的目標是…' },
+      { cat: 'connectors', word: 'ala', syl: 'a-la', zh: '……式的（放名詞後）', ex: 'soto ayam ala Taiwan 台式雞湯' },
+      { cat: 'connectors', word: 'makin', syl: 'ma-kin', zh: '越來越……', ex: 'bahasa Indonesia makin lancar 印尼文越來越流利' },
+      { cat: 'hobby_culture', word: 'resolusi', syl: 're-so-lu-si', zh: '新年目標／決心', ex: 'Resolusi tahun depanku 我明年的目標' },
+      { cat: 'hobby_culture', word: 'rencana', syl: 'ren-ca-na', zh: '計畫', ex: 'Sudah ada rencana belum? 有計畫了嗎？' },
+      // v4.0 additions: Susan chat, Indonesian dishes, survival phrases
+      { cat: 'food', word: 'masakan', syl: 'ma-sak-an', zh: '料理／菜餚（名詞在前：masakan Indonesia）', ex: 'masakan Indonesia 印尼菜' },
+      { cat: 'food', word: 'rendang', syl: 'ren-dang', zh: '巴東牛肉（注意中間有 n！）', ex: 'Aku suka banget rendang! 我超愛巴東牛肉' },
+      { cat: 'food', word: 'bakso', syl: 'bak-so', zh: '印尼牛肉丸湯', ex: 'bakso enak banget 牛肉丸超好吃' },
+      { cat: 'food', word: 'gado-gado', syl: 'ga-do ga-do', zh: '印尼花生醬蔬菜沙拉', ex: 'gado-gado pakai bumbu kacang 花生醬沙拉' },
+      { cat: 'food', word: 'sate ayam', syl: 'sa-te a-yam', zh: '雞肉沙嗲烤串', ex: 'Sate ayam dan soto enak banget!' },
+      { cat: 'food', word: 'babi / tanpa babi', syl: 'ba-bi / tan-pa ba-bi', zh: '豬肉／無豬肉（穆斯林飲食）', ex: 'menu yang tidak ada babi 無豬肉菜單' },
+      { cat: 'food', word: 'santan', syl: 'san-tan', zh: '椰奶', ex: 'rendang butuh santan 巴東牛肉需要椰奶' },
+      { cat: 'food', word: 'sambal', syl: 'sam-bal', zh: '印尼辣醬', ex: 'sambal pisah 辣醬分開放' },
+      { cat: 'food', word: 'andalan', syl: 'an-da-lan', zh: '拿手招牌／王牌', ex: 'Masakan andalan kamu apa? 你的拿手菜是？' },
+      { cat: 'food', word: 'resep', syl: 're-sep', zh: '食譜', ex: 'resep rahasia 秘方食譜' },
+      { cat: 'adj', word: 'ribet', syl: 'ri-bet', zh: '麻煩／費工（口語）', ex: 'masak rendang ribet banget 煮巴東牛肉很費工' },
+      { cat: 'adj', word: 'gosong', syl: 'go-song', zh: '燒焦', ex: 'diaduk biar tidak gosong 攪拌才不會燒焦' },
+      { cat: 'adj', word: 'tahan lama', syl: 'ta-han la-ma', zh: '耐放／保存久', ex: 'rendang tahan lama lho 巴東牛肉很耐放喔' },
+      { cat: 'adj', word: 'luar biasa', syl: 'lu-ar bi-a-sa', zh: '太了不起了／非凡', ex: 'Wah, luar biasa! 哇，太了不起了！' },
+      { cat: 'verbs', word: 'temenin', syl: 'te-me-nin', zh: '陪伴（口語 -in）', ex: 'bisa temenin aku latihan nggak? 可以陪我練嗎？' },
+      { cat: 'verbs', word: 'siapin', syl: 'si-a-pin', zh: '準備（口語 -in）', ex: 'Aku siapin satu menu ya! 我來準備一份菜單喔' },
+      { cat: 'verbs', word: 'ngomong', syl: 'ngo-mong', zh: '說話／講話（口語）', ex: 'kamu ngomongnya agak cepat 你講得有點快' },
+      { cat: 'verbs', word: 'butuh', syl: 'bu-tuh', zh: '需要', ex: 'butuh waktu lama 需要很長時間' },
+      { cat: 'social', word: 'ayo banget', syl: 'a-yo ba-nget', zh: '超想的！／非常願意！', ex: 'Ayo banget! 超想的！' },
+      { cat: 'social', word: 'ditunggu ya', syl: 'di-tung-gu ya', zh: '很期待喔／等你喔', ex: 'Ditunggu ya! 很期待喔！' },
+      { cat: 'connectors', word: 'terlalu', syl: 'ter-la-lu', zh: '太……（放形容詞前）', ex: 'agak terlalu pedas 有點太辣' },
+      { cat: 'connectors', word: 'agak', syl: 'a-gak', zh: '有點／稍微（放形容詞前）', ex: 'agak cepat 有點快' },
+      { cat: 'hobby_culture', word: 'artinya', syl: 'ar-ti-nya', zh: '它的意思（救命問字句）', ex: 'Maaf, "sekarang" artinya apa? 請問這啥意思？' },
+      { cat: 'hobby_culture', word: 'katanya', syl: 'ka-ta-nya', zh: '聽說……（kata + -nya）', ex: 'Katanya masak rendang ribet banget 聽說很麻煩' }
     ];
 
     // Flashcards Deck
@@ -6431,7 +6698,21 @@
       { unit: 'u8', indo: 'Kamu sudah berapa lama di Taiwan?', zh: '你來台灣多久了？', note: 'berapa lama = 多久；搭配 sudah ... di Taiwan 最自然。' },
       { unit: 'u8', indo: 'Kamu kerja apa di Taiwan? Majikan kamu baik tidak?', zh: '你在台灣做什麼工作？你的雇主對你好嗎？', note: '動詞用 Kamu kerja apa?；majikan = 雇主。' },
       { unit: 'u8', indo: 'Syukurlah ya! Kamu paling suka kelas apa di sini?', zh: '那就太好了！你在這裡最喜歡哪堂課？', note: 'Syukurlah = 那就太好了；paling suka = 最喜歡。' },
-      { unit: 'u8', indo: 'Aku tidak sabar nanti ke warung kopimu dan minum kopi buatanmu!', zh: '我好期待以後去你的咖啡小店喝你泡的咖啡！', note: 'tidak sabar = 超期待；字尾 -mu = 你的。' }
+      { unit: 'u8', indo: 'Aku tidak sabar nanti ke warung kopimu dan minum kopi buatanmu!', zh: '我好期待以後去你的咖啡小店喝你泡的咖啡！', note: 'tidak sabar = 超期待；字尾 -mu = 你的。' },
+      { unit: 'u8', indo: 'Aku mau main ke rumah temanku hari ini.', zh: '我今天想去我朋友家玩。', note: '去某地玩把 main 放 ke 前面：main ke [地點]。' },
+      { unit: 'u8', indo: 'Kami mau masak soto ayam ala Taiwan. Kami mau pergi belanja nanti!', zh: '我們想煮台式雞湯，待會要去採買！', note: 'ala Taiwan = 台式；belanja 是動詞直接說 pergi belanja（不加 ke）。' },
+      { unit: 'u8', indo: 'Soto ayam ala Taiwan pakai banyak jahe dan minyak wijen.', zh: '台式麻油雞用很多薑和麻油。', note: 'jahe = 薑；minyak wijen = 麻油（芝麻油）。' },
+      { unit: 'u8', indo: 'Lain kali aku masakin kamu versi tanpa alkohol!', zh: '下次我幫你煮無酒精版本！', note: '下次是 lain kali；masak + -in = masakin（幫煮）。' },
+      { unit: 'u8', indo: 'Orang Indonesia biasanya ngapain kalau lagi kumpul bareng?', zh: '印尼人聚會的時候通常都做什麼？', note: 'kumpul bareng = 聚會；biasanya ngapain 放主詞後。' },
+      { unit: 'u8', indo: 'Kedengarannya seru sekali! Orang Taiwan lebih pemalu, tidak seramai kalian.', zh: '聽起來好好玩！台灣人比較內向，不像你們那麼熱鬧。', note: 'kedengarannya = 聽起來；se- + 形容詞表同等比較。' },
+      { unit: 'u8', indo: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', zh: '我明年的目標是印尼文更流利！', note: '「是」用 adalah（不是 aja）；lebih lancar = 更流利。' },
+      { unit: 'u8', indo: 'Apa kabar? Kamu bisa temenin saya latihan nggak?', zh: '你好嗎？你可以陪我練習嗎？', note: 'kabar 用 b；temenin = 陪伴；口語嗎/不拼成 nggak。' },
+      { unit: 'u8', indo: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?', zh: '不好意思喔，你說得有點快，可以慢一點嗎？', note: '真人聊天第一號救命句！cepat 與 sedikit 字尾都是 t。' },
+      { unit: 'u8', indo: 'Maaf, "sekarang" artinya apa?', zh: '不好意思，sekarang 是什麼意思？', note: '聽不懂單字時的超實用救命問句（artinya = 它的意思）。' },
+      { unit: 'u8', indo: 'Aku suka banget rendang! Tapi itu agak terlalu pedas buat saya.', zh: '我超喜歡巴東牛肉！可是那對我來說有點太辣了。', note: 'banget 放動詞後面（suka banget）；轉折用 Tapi（不是 Jadi）。' },
+      { unit: 'u8', indo: 'Masakan Indonesia andalan kamu apa?', zh: '你的拿手印尼菜是什麼？', note: '名詞在前：masakan Indonesia；andalan = 拿手招牌。' },
+      { unit: 'u8', indo: 'Tapi katanya masak rendang ribet banget, ya?', zh: '可是聽說煮巴東牛肉很麻煩，對吧？', note: 'katanya = 聽說；ribet = 麻煩費工。' },
+      { unit: 'u8', indo: 'Kapan-kapan kita masak bareng, yuk! Aku siapin satu menu yang tidak ada babi ya!', zh: '改天我們一起做菜吧！我來準備一份沒有豬肉的菜單喔！', note: '含對方用 kita ＋ 句尾 yuk!；siapin = 準備。' }
     ];
 
     const GRAMMAR_GUIDES = [
@@ -6655,7 +6936,16 @@
           ['luma makan / sekola', 'rumah makan / sekolah', 'rumah 用 r；sekolah 字尾有不發音的 h'],
           ['ge / atou / lago', 'ke / atau / lagi', '去＝ke、或者＝atau、正在＝lagi'],
           ['ganyang / delimakasih', 'kenyang / terima kasih', '吃飽＝kenyang、謝謝＝terima kasih'],
-          ['alcohol / belaja', 'alkohol / belajar', '酒精印尼文用 k；belajar 字尾有 r']
+          ['alcohol / belaja', 'alkohol / belajar', '酒精印尼文用 k；belajar 字尾有 r'],
+          ['ke belanja / pergi Taichung', 'pergi belanja / ke Taichung', 'ke 只接地點，不接動詞 belanja！'],
+          ['bareng bersama / ke rumah main', 'bareng 或 bersama / main ke rumah', 'bareng 與 bersama 二選一；main 放 ke 前面'],
+          ['Resolusi ... aja ...', 'Resolusi ... adalah ...', '「是」用 adalah（口語可省）；aja 是「就好」'],
+          ['lain lagi (下次)', 'lain kali', '「下次」固定是 lain kali（kali＝次）'],
+          ['berkerja', 'bekerja (口語 kerja)', '標準動詞拼成 bekerja（沒有第一個 r！）'],
+          ['Aku banget suka ...', 'Aku suka banget ...', 'banget 永遠放動詞或形容詞正後面！（只有 sangat 放前面）'],
+          ['Jadi (轉折「可是」)', 'Tapi', 'Tapi＝可是／但是（轉折）；Jadi＝所以（結果）'],
+          ['Indonesia makanan', 'masakan / makanan Indonesia', '中心名詞永遠在前、修飾語在後！'],
+          ['kapar / cepak / Redang / nga', 'kabar / cepat / Rendang / nggak', 'kabar 用 b；cepat 字尾 t；Rendang 中間有 n；口語拼 nggak']
         ]
       }
     ];
@@ -6676,6 +6966,7 @@
       savedSentences: [], // array of { indo, zh, note, unit: 'saved_sent' } (full sentences)
       customVocab: [], // array of { cat, word, syl, zh, ex, custom: true }
       customCategories: [], // array of { id, label }
+      questionStats: {}, // { [key]: { ok: number, err: number, last: YYYY-MM-DD } }
       sound: true,
       theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
     };
@@ -6687,6 +6978,7 @@
         if (!raw) return { ...DEFAULT_STATE };
         const merged = { ...DEFAULT_STATE, ...JSON.parse(raw) };
         if (!Array.isArray(merged.savedFlashcards)) merged.savedFlashcards = [];
+        if (!merged.questionStats || typeof merged.questionStats !== 'object') merged.questionStats = {};
         if (!Array.isArray(merged.savedSentences)) merged.savedSentences = [];
         if (!Array.isArray(merged.customVocab)) merged.customVocab = [];
         if (!Array.isArray(merged.customCategories)) merged.customCategories = [];
@@ -7628,6 +7920,11 @@
         fbReg.classList.remove('hidden');
       } else {
         fbReg.classList.add('hidden');
+      }
+      // Track per-question mastery count (>=3 correct lowers future frequency)
+      const qStat = recordQuestionResult(q, isCorrect);
+      if (isCorrect && qStat && qStat.ok >= 3) {
+        fbHead.textContent += ` ⭐ 已熟練 (答對 ${qStat.ok} 次・後續自動降頻)`;
       }
       const fbAlt = document.getElementById('fb-alt-replies');
       if (fbAlt) {
@@ -9464,6 +9761,156 @@
             tip: 'Kamu sudah berapa lama di [地點]? 是跟外國朋友破冰的超實用句型！'
           }
         ]
+      },
+      {
+        id: 'tb10',
+        num: '第 10 課',
+        title: '去朋友家煮台式麻油雞、印尼聚會與跨年目標',
+        subtitle: 'Masak Soto Ayam ala Taiwan & Tahun Baru · v3.0 最新情境！',
+        dialogue: [
+          { spk: 'Gawii', indo: 'Aku mau main ke rumah temanku hari ini. Kami mau masak bareng, dan ngobrol atau main game.', zh: '我今天想去我朋友家玩。我們想一起煮飯，然後聊天或玩遊戲。' },
+          { spk: 'Dewi', indo: 'Wah seru banget! Kalian mau masak apa nih?', zh: '哇超好玩的！你們要煮什麼呀？' },
+          { spk: 'Gawii', indo: 'Kami mau masak soto ayam ala Taiwan. Soto ayam ala Taiwan pakai banyak jahe dan minyak wijen. Kami sering makan ini di musim dingin.', zh: '我們想煮台式麻油雞（台式雞湯）。它用很多薑和麻油。我們冬天常吃這個。' },
+          { spk: 'Gawii', indo: 'Tapi ini ada arak beras. Lain kali aku masakin kamu versi tanpa alkohol!', zh: '可是這裡面有米酒。下次我幫你煮無酒精版本！' },
+          { spk: 'Dewi', indo: 'Wah makasih perhatian banget! Kalau di Indonesia, biasanya kalau kumpul bareng kami suka nongkrong, karaokean, atau bakar-bakar jagung dan sosis.', zh: '哇謝謝你好貼心！在印尼的話，我們聚會通常喜歡泡著聊天、唱 KTV，或一起烤玉米和香腸。' },
+          { spk: 'Gawii', indo: 'Wah, kedengarannya seru sekali! Aku mau ikut kapan-kapan! Orang Taiwan lebih pemalu, mungkin tidak seramai kalian.', zh: '哇，聽起來好好玩！我改天想參加！台灣人比較內向，可能不像你們那麼熱鬧。' },
+          { spk: 'Dewi', indo: 'Boleh dong! Sebentar lagi malam tahun baru, kamu sudah ada rencana belum?', zh: '當然可以啦！馬上就要跨年夜了，你已經有計畫了嗎？' },
+          { spk: 'Gawii', indo: 'Aku mungkin ke Taichung buat makan malam bareng teman-teman, atau ke bar untuk kerja dan latihan bikin koktail. Selamat Tahun Baru! Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', zh: '我可能去台中跟朋友吃晚餐，或去酒吧工作兼練習調酒。新年快樂！我明年的目標是印尼文更流利！' }
+        ],
+        vocab: [
+          { word: 'main ke', syl: 'ma-in ke', zh: '去（某地）玩', ex: 'main ke rumah temanku 去朋友家玩' },
+          { word: 'soto ayam ala Taiwan', syl: 'so-to a-yam a-la Tai-wan', zh: '台式雞湯（麻油雞）', ex: 'masak soto ayam ala Taiwan' },
+          { word: 'jahe / minyak wijen', syl: 'ja-he / mi-nyak wi-jen', zh: '薑／麻油（芝麻油）', ex: 'pakai banyak jahe dan minyak wijen' },
+          { word: 'masakin', syl: 'ma-sak-in', zh: '幫某人煮（口語 -in）', ex: 'Lain kali aku masakin kamu!' },
+          { word: 'kumpul bareng', syl: 'kum-pul ba-reng', zh: '聚在一起／聚會', ex: 'kalau lagi kumpul bareng' },
+          { word: 'bakar-bakar', syl: 'ba-kar ba-kar', zh: '烤肉聚會（疊字）', ex: 'bakar-bakar jagung dan sosis' },
+          { word: 'kedengarannya', syl: 'ke-de-ngar-an-nya', zh: '聽起來……', ex: 'Kedengarannya seru sekali!' },
+          { word: 'resolusi', syl: 're-so-lu-si', zh: '新年目標／決心', ex: 'Resolusi tahun depanku adalah...' }
+        ],
+        notes: [
+          '📌 <b>ke 只接地點、不接動詞</b>：去台中說 <b>ke Taichung</b>、去朋友家玩說 <b>main ke rumah temanku</b>（main 放 ke 前面）；去採買是動詞，直接說 <b>pergi belanja</b>（不能說 ke belanja）！',
+          '📌 <b>se- ＋ 形容詞（像……一樣）</b>：<b>tidak seramai kalian</b>＝「不像你們那麼熱鬧」。另外 <b>bareng</b>（口語）與 <b>bersama</b>（標準）都是「一起」，二選一即可！'
+        ],
+        exercises: [
+          {
+            id: 'tb10_q1', type: 'mc',
+            prompt: '【課文文法】「我今天想去朋友家玩」，哪一句語序最自然？',
+            options: [
+              { text: 'Aku mau main ke rumah temanku hari ini.', sub: 'main 放 ke 前面' },
+              { text: 'Aku mau ke rumah temanku main hari ini.', sub: 'main 不可放地點後面' },
+              { text: 'Aku mau ke belanja hari ini.', sub: 'ke 不可接動詞 belanja' }
+            ],
+            answer: 'Aku mau main ke rumah temanku hari ini.',
+            speak: 'Aku mau main ke rumah temanku hari ini.',
+            tip: '去某地玩固定用 main ke [地點]！'
+          },
+          {
+            id: 'tb10_q2', type: 'mc',
+            prompt: '【課文文法】「下次我幫你煮無酒精版本！」，哪一句最正確？',
+            options: [
+              { text: 'Lain kali aku masakin kamu versi tanpa alkohol!', sub: 'lain kali＝下次；masakin＝幫煮' },
+              { text: 'Lain lagi aku masak kamu versi tanpa alkohol!', sub: '下次是 lain kali，不是 lain lagi' },
+              { text: 'Terakhir kali aku masakin kamu versi tanpa alkohol!', sub: 'terakhir kali 是上次' }
+            ],
+            answer: 'Lain kali aku masakin kamu versi tanpa alkohol!',
+            speak: 'Lain kali aku masakin kamu versi tanpa alkohol!',
+            tip: 'lain kali（下次）＋ masakin（幫煮）！'
+          },
+          {
+            id: 'tb10_q3', type: 'match',
+            prompt: '【本課生詞連連看】配對麻油雞與印尼聚會高頻詞',
+            pairs: [
+              ['jahe', '薑'],
+              ['minyak wijen', '麻油（芝麻油）'],
+              ['bakar-bakar', '聚會烤肉'],
+              ['kedengarannya', '聽起來']
+            ],
+            tip: '冬天煮麻油雞、跨年聊聚會必備詞彙！'
+          },
+          {
+            id: 'tb10_q4', type: 'wb',
+            prompt: '【課後造句】拼出：「我明年的目標是印尼文更流利！」',
+            words: ['depanku', 'Resolusi', 'lebih', 'tahun', 'adalah', 'bahasa Indonesia', 'lancar!'],
+            answer: ['Resolusi', 'tahun', 'depanku', 'adalah', 'bahasa Indonesia', 'lebih', 'lancar!'],
+            speak: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+            tip: '「是」用 adalah（不是 aja），「更流利」用 lebih lancar！'
+          }
+        ]
+      },
+      {
+        id: 'tb11',
+        num: '第 11 課',
+        title: '跟朋友家的印尼移工 Susan 聊天與約做菜',
+        subtitle: 'Ngobrol sama Susan · 語言學習救命句、巴東牛肉與準備無豬肉菜單（v4.0 最新！）',
+        dialogue: [
+          { spk: 'Gawii', indo: 'Halo Susan, apa kabar? Akhir-akhir ini saya lagi belajar bahasa Indonesia sendiri pakai AI. Kamu bisa temenin saya latihan nggak?', zh: '哈囉 Susan，你好嗎？我最近正在用 AI 自學印尼文，你可以陪我練習嗎？' },
+          { spk: 'Susan', indo: 'Halo Kak! Kabar baik! Boleh banget dong, sekarang kita mau ngobrol tentang apa?', zh: '哈囉！我很好！當然可以呀，我們現在想聊什麼呢？' },
+          { spk: 'Gawii', indo: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak? Maaf, "sekarang" artinya apa?', zh: '不好意思喔，你說得有點快，可以慢一點嗎？不好意思，sekarang 是什麼意思？' },
+          { spk: 'Susan', indo: 'Oh maaf Kak! "Sekarang" artinya saat ini. Kakak suka masakan Indonesia tidak?', zh: '喔抱歉！sekarang 的意思是「現在」。你喜歡印尼菜嗎？' },
+          { spk: 'Gawii', indo: 'Saya suka banget masakan Indonesia! Rendang, bakso, gado-gado, semuanya enak sekali! Tapi itu agak terlalu pedas buat saya. Sate ayam dan soto juga enak banget! Masakan Indonesia andalan kamu apa?', zh: '我超喜歡印尼菜！巴東牛肉、牛肉丸、加多加多全都超好吃！可是那對我來說有點太辣了。雞肉沙嗲跟印尼雞湯也超好吃！你的拿手印尼菜是什麼？' },
+          { spk: 'Susan', indo: 'Wah, masakan andalan aku rendang! Memang butuh santan dan harus terus diaduk biar tidak gosong, tapi tahan lama lho!', zh: '哇，我的拿手菜是巴東牛肉！確實需要椰奶還要一直攪拌才不會燒焦，但可以放很久喔！' },
+          { spk: 'Gawii', indo: 'Terima kasih! Aku suka banget rendang! Tapi katanya masak rendang ribet banget, ya? Wah, luar biasa! Aku juga suka masak. Kapan-kapan kita masak bareng, yuk!', zh: '謝謝！我超喜歡巴東牛肉！可是聽說煮巴東牛肉很麻煩，對吧？哇，太了不起了！我也喜歡做菜。改天我們一起做菜吧！' },
+          { spk: 'Gawii', indo: 'Ayo banget! Aku siapin satu menu yang tidak ada babi ya! Ditunggu ya!', zh: '超想的！我來準備一份沒有豬肉的菜單喔！很期待喔！' }
+        ],
+        vocab: [
+          { word: 'temenin / siapin', syl: 'te-me-nin / si-a-pin', zh: '陪伴／準備（口語 -in）', ex: 'Kamu bisa temenin saya latihan nggak?' },
+          { word: 'artinya', syl: 'ar-ti-nya', zh: '它的意思（問字救命句）', ex: 'Maaf, "sekarang" artinya apa?' },
+          { word: 'andalan', syl: 'an-da-lan', zh: '拿手招牌菜／王牌', ex: 'Masakan Indonesia andalan kamu apa?' },
+          { word: 'katanya', syl: 'ka-ta-nya', zh: '聽說……（kata + -nya）', ex: 'Katanya masak rendang ribet banget, ya?' },
+          { word: 'ribet', syl: 'ri-bet', zh: '麻煩／費工（口語）', ex: 'masak rendang ribet banget' },
+          { word: 'rendang / bakso / gado-gado', syl: 'ren-dang / bak-so / ga-do ga-do', zh: '巴東牛肉／牛肉丸湯／花生醬沙拉', ex: 'Aku suka banget rendang!' },
+          { word: 'tanpa babi', syl: 'tan-pa ba-bi', zh: '無豬肉（尊重穆斯林飲食）', ex: 'menu yang tidak ada babi / tanpa babi' },
+          { word: 'Ayo banget! / yuk!', syl: 'a-yo ba-nget / yuk', zh: '超想的！／……吧！（熱情邀約）', ex: 'Kapan-kapan kita masak bareng, yuk!' }
+        ],
+        notes: [
+          '📌 <b>banget 永遠放後面＋轉折用 Tapi</b>：要說「我超喜歡巴東牛肉，可是有點太辣」，必須說 <b>Aku suka banget rendang! Tapi agak terlalu pedas buat saya.</b>（不能說 banget suka，轉折不能用 Jadi！）。',
+          '📌 <b>真人聊天兩大救命句</b>：聽太快說 <b>Bisa pelan-pelan sedikit nggak?</b>；不懂單字直接問 <b>Maaf, "[詞]" artinya apa?</b>，立刻無痛繼續聊！'
+        ],
+        exercises: [
+          {
+            id: 'tb11_q1', type: 'mc',
+            prompt: '【課文文法】「我超喜歡巴東牛肉，可是有點太辣」，哪一句完全正確？',
+            options: [
+              { text: 'Aku suka banget rendang! Tapi itu agak terlalu pedas.', sub: 'banget 放動詞後、轉折用 Tapi、rendang 有 n' },
+              { text: 'Aku banget suka redang! Jadi itu agak terlalu pedas.', sub: 'banget 位置錯、少 n、Jadi 是所以' },
+              { text: 'Aku suka banget rendang! Karena itu agak terlalu pedas.', sub: 'karena 是因為' }
+            ],
+            answer: 'Aku suka banget rendang! Tapi itu agak terlalu pedas.',
+            speak: 'Aku suka banget rendang! Tapi itu agak terlalu pedas.',
+            tip: 'banget 放後面（suka banget），轉折用 Tapi！'
+          },
+          {
+            id: 'tb11_q2', type: 'mc',
+            prompt: '【救命句實戰】聽不懂對方講的某個字，最自然的問法是？',
+            options: [
+              { text: 'Maaf, "sekarang" artinya apa?', sub: 'artinya＝它的意思' },
+              { text: 'Maaf, "sekarang" katanya apa?', sub: 'katanya＝聽說' },
+              { text: 'Maaf, "sekarang" harganya apa?', sub: 'harganya＝價錢' }
+            ],
+            answer: 'Maaf, "sekarang" artinya apa?',
+            speak: 'Maaf, sekarang artinya apa?',
+            tip: 'artinya＝它的意思；katanya＝聽說！'
+          },
+          {
+            id: 'tb11_q3', type: 'match',
+            prompt: '【本課生詞連連看】配對聊天與印尼料理高頻詞',
+            pairs: [
+              ['temenin', '陪伴'],
+              ['andalan', '拿手招牌'],
+              ['ribet', '麻煩費工'],
+              ['siapin', '準備']
+            ],
+            tip: '聊天約做菜超高頻詞彙，記起來馬上能用！'
+          },
+          {
+            id: 'tb11_q4', type: 'wb',
+            prompt: '【課後造句】拼出：「改天我們一起做菜吧！」',
+            words: ['masak', 'Kapan-kapan', 'yuk!', 'kita', 'bareng,'],
+            answer: ['Kapan-kapan', 'kita', 'masak', 'bareng,', 'yuk!'],
+            speak: 'Kapan-kapan kita masak bareng, yuk!',
+            tip: '包含對方用 kita，句尾加 yuk! 表示親切邀約！'
+          }
+        ]
       }
     ];
 
@@ -10259,7 +10706,17 @@
       const list = pool.length ? pool : SENSE_DRILL_BANK;
 
       if (!quiz.bag || quiz.bag.length === 0) {
-        quiz.bag = shuffle(list.map((_, i) => i));
+        const fresh = [];
+        const mastered = [];
+        list.forEach((it, i) => {
+          const ok = getQuestionOkCount({ masteryKey: `sense:${it.cat || 'all'}:${it.prompt}` });
+          if (ok >= 3) mastered.push(i);
+          else fresh.push(i);
+        });
+        // Unmastered (<3 correct) always come first; mastered (>=3) pushed to the back with reduced frequency
+        const sampledMastered = shuffle(mastered).slice(0, Math.max(2, Math.ceil(mastered.length * 0.25)));
+        quiz.bag = [...shuffle(fresh), ...sampledMastered];
+        if (quiz.bag.length === 0) quiz.bag = shuffle(list.map((_, i) => i));
         if (quiz.lastIdx !== undefined && quiz.bag[0] === quiz.lastIdx && quiz.bag.length > 1) {
           quiz.bag.push(quiz.bag.shift());
         }
@@ -10267,9 +10724,11 @@
       const idx = quiz.bag.shift();
       quiz.lastIdx = idx;
       const item = list[idx];
+      const mKey = `sense:${item.cat || 'all'}:${item.prompt}`;
       if (item.type === 'wb') {
         return {
           id: `sense_wb_${idx}_${Date.now()}`,
+          masteryKey: mKey,
           type: 'wb',
           prompt: item.prompt,
           words: item.words,
@@ -10280,6 +10739,7 @@
       }
       return {
         id: `sense_mc_${idx}_${Date.now()}`,
+        masteryKey: mKey,
         type: 'mc',
         prompt: item.prompt,
         options: shuffle(item.options).map(t => ({ text: t, sub: '' })),
@@ -12145,7 +12605,7 @@ Return ONLY valid JSON with keys:
     }
 
     function renderGrammar() {
-      const tabs = ['rules', 'affix', 'blocks', 'colloquial', 'verbs'];
+      const tabs = ['rules', 'affix', 'highfreq', 'blocks', 'colloquial', 'verbs'];
       tabs.forEach(t => {
         const b = document.getElementById(`btn-gram-mode-${t}`);
         if (b) b.className = `btn btn-sm ${grammarSubTab === t ? 'btn-primary' : 'btn-secondary'}`;
@@ -12155,13 +12615,14 @@ Return ONLY valid JSON with keys:
       const courseEl = document.getElementById('course-module-view');
       if (grid) grid.classList.toggle('hidden', grammarSubTab !== 'rules');
       if (lab) lab.classList.toggle('hidden', grammarSubTab !== 'affix');
-      if (courseEl) courseEl.classList.toggle('hidden', !['blocks', 'colloquial', 'verbs'].includes(grammarSubTab));
+      const isCourse = ['highfreq', 'blocks', 'colloquial', 'verbs'].includes(grammarSubTab);
+      if (courseEl) courseEl.classList.toggle('hidden', !isCourse);
 
       if (grammarSubTab === 'affix') {
         renderAffixLab();
         return;
       }
-      if (['blocks', 'colloquial', 'verbs'].includes(grammarSubTab)) {
+      if (isCourse) {
         renderCourseModule(grammarSubTab);
         return;
       }
@@ -12362,6 +12823,18 @@ Return ONLY valid JSON with keys:
       });
       state.importedQuiz = curImp;
       state.srsStats = { ...(state.srsStats || {}), ...(inc.srsStats || {}) };
+      if (inc.questionStats && typeof inc.questionStats === 'object') {
+        if (!state.questionStats || typeof state.questionStats !== 'object') state.questionStats = {};
+        Object.entries(inc.questionStats).forEach(([k, v]) => {
+          if (!v || typeof v !== 'object') return;
+          const prev = state.questionStats[k] || { ok: 0, err: 0, last: '' };
+          state.questionStats[k] = {
+            ok: Math.max(prev.ok || 0, v.ok || 0),
+            err: Math.max(prev.err || 0, v.err || 0),
+            last: (v.last || '') > (prev.last || '') ? v.last : prev.last
+          };
+        });
+      }
     }
 
     async function saveCloudSyncFile() {
@@ -12516,7 +12989,15 @@ Return ONLY valid JSON with keys:
         { id: 'tp_17', type: 'typing', prompt: '請敲出「雇主」（在台移工超高頻字！）', sentence: '______ kamu baik tidak?', hint: '7 個字母，m 開頭', answer: 'majikan', accept: ['majikan'], speak: 'Majikan kamu baik tidak?', tip: 'ma-ji-kan = 雇主。' },
         { id: 'tp_18', type: 'typing', prompt: '請敲出「記得」（相反詞是 lupa）', sentence: 'Aku tidak bisa ______ semuanya.', hint: '5 個字母，i 開頭', answer: 'ingat', accept: ['ingat'], speak: 'Aku tidak bisa ingat semuanya.', tip: 'i-ngat = 記得！' },
         { id: 'tp_19', type: 'typing', prompt: '請敲出「去（某地）」（2 個字母，k 開頭！）', sentence: 'Waktu itu saya ______ Wonosobo.', hint: '2 個字母，k 開頭', answer: 'ke', accept: ['ke'], speak: 'Waktu itu saya ke Wonosobo.', tip: '方向介系詞「去」是 ke（不是 ge）！' },
-        { id: 'tp_20', type: 'typing', prompt: '請敲出「還是／或者」（a 開頭，結尾 -au！）', sentence: 'Masukin telur ______ nasi dulu?', hint: '4 個字母，a 開頭', answer: 'atau', accept: ['atau'], speak: 'Masukin telur atau nasi dulu?', tip: 'a-tau（結尾是 au 不是 ou）！' }
+        { id: 'tp_20', type: 'typing', prompt: '請敲出「還是／或者」（a 開頭，結尾 -au！）', sentence: 'Masukin telur ______ nasi dulu?', hint: '4 個字母，a 開頭', answer: 'atau', accept: ['atau'], speak: 'Masukin telur atau nasi dulu?', tip: 'a-tau（結尾是 au 不是 ou）！' },
+        { id: 'tp_21', type: 'typing', prompt: '請敲出標準動詞「工作」（注意：沒有第一個 r！）', sentence: 'Saya ______ jadi fotografer di Taiwan.', hint: '7 個字母，be 開頭', answer: 'bekerja', accept: ['bekerja'], speak: 'Saya bekerja jadi fotografer di Taiwan.', tip: 'be-ker-ja（沒有第一個 r，不是 berkerja！口語可直接說 kerja）。' },
+        { id: 'tp_22', type: 'typing', prompt: '請敲出「採買／購物」（動詞，前面不加 ke！）', sentence: 'Kami mau pergi ______ nanti!', hint: '7 個字母，b 開頭', answer: 'belanja', accept: ['belanja'], speak: 'Kami mau pergi belanja nanti!', tip: 'be-lan-ja＝採買購物，直接說 pergi belanja！' },
+        { id: 'tp_23', type: 'typing', prompt: '請敲出「薑」（麻油雞必備食材！）', sentence: 'Soto ayam ala Taiwan pakai banyak ______.', hint: '4 個字母，j 開頭', answer: 'jahe', accept: ['jahe'], speak: 'Soto ayam ala Taiwan pakai banyak jahe.', tip: 'ja-he＝薑；minyak wijen＝麻油！' },
+        { id: 'tp_24', type: 'typing', prompt: '請敲出「新年目標／決心」（r 開頭！）', sentence: '______ tahun depanku adalah bahasa Indonesia lebih lancar!', hint: '8 個字母，r 開頭', answer: 'resolusi', accept: ['resolusi', 'Resolusi'], speak: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', tip: 're-so-lu-si＝新年目標／決心！' },
+        { id: 'tp_25', type: 'typing', prompt: '請敲出「近況／消息」（注意是 b 不是 p！）', sentence: 'Halo Susan, apa ______?', hint: '5 個字母，k 開頭', answer: 'kabar', accept: ['kabar'], speak: 'Halo Susan, apa kabar?', tip: 'ka-bar（用 b，不是 kapar！）。' },
+        { id: 'tp_26', type: 'typing', prompt: '請敲出「快」（字尾有 t！）', sentence: 'Maaf ya, kamu ngomongnya agak ______.', hint: '5 個字母，c 開頭', answer: 'cepat', accept: ['cepat'], speak: 'Maaf ya, kamu ngomongnya agak cepat.', tip: 'ce-pat（字尾是 t，不是 cepak！）。' },
+        { id: 'tp_27', type: 'typing', prompt: '請敲出「巴東牛肉」（中間有 n！）', sentence: 'Aku suka banget ______!', hint: '7 個字母，r 開頭', answer: 'rendang', accept: ['rendang', 'Rendang'], speak: 'Aku suka banget rendang!', tip: 'ren-dang（中間有 n，不是 Redang！）。' },
+        { id: 'tp_28', type: 'typing', prompt: '請敲出「它的意思」（問單字救命句！）', sentence: 'Maaf, "sekarang" ______ apa?', hint: '7 個字母，a 開頭', answer: 'artinya', accept: ['artinya'], speak: 'Maaf, sekarang artinya apa?', tip: 'ar-ti-nya（arti 意思 + -nya）。' }
       ],
       codeswitch: [
         {
@@ -13308,6 +13789,120 @@ Return ONLY valid JSON with keys:
             { indo: 'Di sini juga bagus kok, kita ambil beberapa foto dulu baru pindah.', zh: '這裡也不錯喔，我們先拍幾張再換地方。' },
             { indo: 'Agak gelap sedikit, mungkin di luar lebih terang.', zh: '稍微暗了一點，外面可能比較亮。' }
           ]
+        },
+        {
+          id: 'lr_25', type: 'listen_respond',
+          role: '💬 印尼朋友 Susan',
+          prompt: '朋友講話有點快，先盲聽她說什麼再自然使用救命句回應：',
+          incoming: 'Boleh banget dong! Sekarang kita mau ngobrol tentang apa nih? Masakan atau jalan-jalan?',
+          incomingZh: '當然可以呀！我們現在想聊什麼呢？聊料理還是旅遊？',
+          options: [
+            { text: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?', sub: '不好意思，你講得有點快，可以稍微慢一點嗎？' },
+            { text: 'Saya mau bayar pakai tunai saja.', sub: '我想付現金就好。' },
+            { text: 'Di depan jalannya macet parah.', sub: '前面路大塞車。' }
+          ],
+          answer: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?',
+          replySpeak: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?',
+          tip: '真人聊天第一號救命句：kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak?',
+          altReplies: [
+            { indo: 'Kita ngobrol tentang masakan Indonesia yuk!', zh: '我們來聊印尼菜吧！' },
+            { indo: 'Maaf, "sekarang" artinya apa ya?', zh: '不好意思，sekarang 是什麼意思呀？' }
+          ]
+        },
+        {
+          id: 'lr_26', type: 'listen_respond',
+          role: '🍛 印尼朋友 Susan',
+          prompt: '先盲聽 Susan 問你喜不喜歡印尼菜，選出最自然的回應：',
+          incoming: 'Kamu suka masakan Indonesia tidak? Paling suka makanan apa?',
+          incomingZh: '你喜歡印尼菜嗎？最喜歡吃什麼？',
+          options: [
+            { text: 'Aku suka banget rendang dan sate ayam! Tapi kadang agak terlalu pedas buat saya.', sub: '我超喜歡巴東牛肉跟雞肉沙嗲！可是有時候對我來說有點太辣。' },
+            { text: 'Saya lupa bawa payung hari ini.', sub: '我今天忘記帶傘了。' },
+            { text: 'Toiletnya ada di sebelah kanan.', sub: '廁所在右邊。' }
+          ],
+          answer: 'Aku suka banget rendang dan sate ayam! Tapi kadang agak terlalu pedas buat saya.',
+          replySpeak: 'Aku suka banget rendang dan sate ayam! Tapi kadang agak terlalu pedas buat saya.',
+          tip: 'banget 永遠放動詞後面（suka banget）；轉折用 Tapi（不要用 Jadi）！',
+          altReplies: [
+            { indo: 'Suka banget! Bakso sama gado-gado juga enak sekali!', zh: '超喜歡！牛肉丸跟花生醬沙拉也超好吃！' },
+            { indo: 'Masakan Indonesia andalan kamu apa?', zh: '你的拿手印尼菜是什麼？' }
+          ]
+        },
+        {
+          id: 'lr_27', type: 'listen_respond',
+          role: '🍛 印尼朋友 Susan',
+          prompt: 'Susan 說她最拿手的是巴東牛肉，聽完後接話並邀約一起做菜：',
+          incoming: 'Masakan andalan aku rendang! Memang harus terus diaduk pakai santan, tapi tahan lama lho!',
+          incomingZh: '我的拿手菜是巴東牛肉！確實要加椰奶一直攪拌，但可以放很久喔！',
+          options: [
+            { text: 'Wah, luar biasa! Tapi katanya masak rendang ribet banget, ya? Kapan-kapan kita masak bareng, yuk!', sub: '哇，太了不起了！可是聽說煮巴東牛肉很麻煩對吧？改天一起做菜吧！' },
+            { text: 'Bisa berhenti di depan minimarket?', sub: '可以停在超商前面嗎？' },
+            { text: 'Ada ukuran yang lebih besar tidak?', sub: '有大一點的尺寸嗎？' }
+          ],
+          answer: 'Wah, luar biasa! Tapi katanya masak rendang ribet banget, ya? Kapan-kapan kita masak bareng, yuk!',
+          replySpeak: 'Wah, luar biasa! Tapi katanya masak rendang ribet banget, ya? Kapan-kapan kita masak bareng, yuk!',
+          tip: 'katanya＝聽說、ribet＝麻煩費工、kapan-kapan kita ... yuk!＝改天我們……吧！',
+          altReplies: [
+            { indo: 'Ayo banget! Aku siapin satu menu yang tidak ada babi ya!', zh: '超想的！我來準備一份無豬肉菜單喔！' },
+            { indo: 'Wah keren! Boleh ajarin aku resepnya kapan-kapan?', zh: '哇超酷！改天可以教我食譜嗎？' }
+          ]
+        },
+        {
+          id: 'lr_28', type: 'listen_respond',
+          role: '🍲 印尼朋友 Dewi',
+          prompt: '先盲聽朋友問你今天要去哪裡、要煮什麼：',
+          incoming: 'Hari ini kamu mau ngapain? Jadi masak bareng teman di rumah?',
+          incomingZh: '你今天要做什麼？確定要跟朋友在家一起做菜嗎？',
+          options: [
+            { text: 'Iya, aku mau main ke rumah temanku. Kami mau pergi belanja lalu masak soto ayam ala Taiwan!', sub: '對，我想去朋友家玩。我們要去採買然後煮台式麻油雞！' },
+            { text: 'Maaf, saya tidak bisa minum susu.', sub: '抱歉，我不能喝牛奶。' },
+            { text: 'Permisi Bu, boleh saya foto Ibu?', sub: '不好意思阿姨，我可以拍您嗎？' }
+          ],
+          answer: 'Iya, aku mau main ke rumah temanku. Kami mau pergi belanja lalu masak soto ayam ala Taiwan!',
+          replySpeak: 'Iya, aku mau main ke rumah temanku. Kami mau pergi belanja lalu masak soto ayam ala Taiwan!',
+          tip: '記住兩大語序：main ke rumah（main 在 ke 前）、pergi belanja（動詞不加 ke）！',
+          altReplies: [
+            { indo: 'Iya, nanti kami masak bareng dan ngobrol atau main game.', zh: '對，待會我們一起煮飯、聊天或玩遊戲。' },
+            { indo: 'Lain kali aku masakin kamu versi tanpa alkohol ya!', zh: '下次我幫你煮無酒精版本喔！' }
+          ]
+        },
+        {
+          id: 'lr_29', type: 'listen_respond',
+          role: '🔥 印尼朋友 Dewi',
+          prompt: '聽 Dewi 分享印尼人聚會都在做什麼，自然回應並比較文化：',
+          incoming: 'Kalau di Indonesia, biasanya kalau kumpul bareng kami suka nongkrong, karaokean, atau bakar-bakar jagung!',
+          incomingZh: '在印尼的話，我們聚會通常喜歡泡著聊天、唱 KTV，或一起烤玉米！',
+          options: [
+            { text: 'Wah, kedengarannya seru sekali! Aku mau ikut kapan-kapan! Orang Taiwan mungkin tidak seramai kalian.', sub: '哇，聽起來好好玩！我改天想參加！台灣人可能不像你們那麼熱鬧。' },
+            { text: 'Kopinya mau panas atau es?', sub: '咖啡要熱的還是冰的？' },
+            { text: 'Saya sudah kenyang, terima kasih.', sub: '我已經吃飽了，謝謝。' }
+          ],
+          answer: 'Wah, kedengarannya seru sekali! Aku mau ikut kapan-kapan! Orang Taiwan mungkin tidak seramai kalian.',
+          replySpeak: 'Wah, kedengarannya seru sekali! Aku mau ikut kapan-kapan! Orang Taiwan mungkin tidak seramai kalian.',
+          tip: 'kedengarannya＝聽起來；se-＋形容詞（tidak seramai）＝不像……那麼熱鬧！',
+          altReplies: [
+            { indo: 'Asyik banget! Di Taiwan musim dingin kami sering makan sup panas bareng.', zh: '超讚的！台灣冬天我們常一起喝熱湯。' },
+            { indo: 'Wah seru! Kapan-kapan ajak aku kalau lagi bakar-bakar ya!', zh: '哇好好玩！改天烤肉的時候揪我喔！' }
+          ]
+        },
+        {
+          id: 'lr_30', type: 'listen_respond',
+          role: '🎆 印尼朋友（跨年聊新年目標）',
+          prompt: '跨年夜快到了，聽朋友問你的計畫與新年目標，自然回應：',
+          incoming: 'Sebentar lagi tahun baru nih! Sudah ada rencana malam tahun baru? Apa resolusi tahun depan kamu?',
+          incomingZh: '馬上就要新年了耶！跨年夜有計畫了嗎？你明年的新年目標是什麼？',
+          options: [
+            { text: 'Mungkin ke Taichung makan malam bareng teman. Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', sub: '可能去台中跟朋友吃晚餐。我明年的目標是印尼文更流利！' },
+            { text: 'Tidak usah senyum ya, lihat sini saja.', sub: '不用笑喔，看這裡就好。' },
+            { text: 'Boleh kurang jadi seratus ribu?', sub: '可以便宜一點變十萬嗎？' }
+          ],
+          answer: 'Mungkin ke Taichung makan malam bareng teman. Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+          replySpeak: 'Mungkin ke Taichung makan malam bareng teman. Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+          tip: 'ke Taichung（地名前加 ke）；「是」用 adalah（不是 aja）；lebih lancar＝更流利！',
+          altReplies: [
+            { indo: 'Selamat Tahun Baru! Semoga bahasa Indonesiaku makin lancar tahun depan!', zh: '新年快樂！希望明年我的印尼文越來越流利！' },
+            { indo: 'Aku mungkin ke bar kerja sambil latihan bikin koktail.', zh: '我可能去酒吧工作順便練習調酒。' }
+          ]
         }
       ],
       speak_output: [
@@ -13656,6 +14251,117 @@ Return ONLY valid JSON with keys:
             { indo: 'Yuk mampir beli es teh dulu!', zh: '走吧先順道買杯冰茶！' },
             { indo: 'Kita istirahat sebentar di tempat yang adem yuk.', zh: '我們去涼快一點的地方休息一下吧。' }
           ]
+        },
+        {
+          id: 'so_25', type: 'speak_output',
+          scene: '🗣️ 聊天救命句',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '不好意思，「sekarang」是什麼意思？',
+          context: '聊天聽到聽不懂的單字時立刻發問',
+          answer: 'Maaf, sekarang artinya apa?',
+          accept: ['Maaf sekarang artinya apa', 'Permisi sekarang artinya apa', 'Sekarang artinya apa ya'],
+          keywords: ['sekarang', 'artinya', 'apa'],
+          speak: 'Maaf, sekarang artinya apa?',
+          tip: '萬用問字救命句：Maaf, "[詞]" artinya apa?（arti 意思 + -nya）！',
+          altReplies: [
+            { indo: 'Maaf, boleh ulangi sekali lagi?', zh: '不好意思，可以再說一次嗎？' },
+            { indo: 'Maaf, kamu ngomongnya agak cepat, bisa pelan-pelan?', zh: '不好意思你講得有點快，可以慢一點嗎？' }
+          ]
+        },
+        {
+          id: 'so_26', type: 'speak_output',
+          scene: '🍛 聊印尼美食',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我超喜歡巴東牛肉，可是有點太辣了。',
+          context: '跟印尼朋友聊最喜歡的印尼料理',
+          answer: 'Aku suka banget rendang, tapi agak terlalu pedas.',
+          accept: [
+            'Aku suka banget rendang tapi agak terlalu pedas',
+            'Saya suka banget rendang tapi agak terlalu pedas',
+            'Aku suka banget rendang tapi terlalu pedas buat saya'
+          ],
+          keywords: ['suka', 'banget', 'rendang', 'tapi', 'pedas'],
+          speak: 'Aku suka banget rendang, tapi agak terlalu pedas.',
+          tip: 'banget 放動詞後面（suka banget），轉折「可是」用 tapi，rendang 中間有 n！',
+          altReplies: [
+            { indo: 'Bakso sama sate ayam juga enak banget!', zh: '牛肉丸跟雞肉沙嗲也超好吃！' },
+            { indo: 'Boleh sambalnya dipisah saja ya?', zh: '辣醬可以分開放嗎？' }
+          ]
+        },
+        {
+          id: 'so_27', type: 'speak_output',
+          scene: '🍛 聊拿手菜',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '你的拿手印尼菜是什麼？',
+          context: '跟喜歡做菜的印尼朋友聊天',
+          answer: 'Masakan Indonesia andalan kamu apa?',
+          accept: ['Masakan Indonesia andalan kamu apa', 'Makanan Indonesia andalan kamu apa'],
+          keywords: ['masakan', 'indonesia', 'andalan', 'apa'],
+          speak: 'Masakan Indonesia andalan kamu apa?',
+          tip: '名詞在前：masakan Indonesia；andalan＝拿手招牌！',
+          altReplies: [
+            { indo: 'Kamu paling jago masak apa?', zh: '你最擅長煮什麼？' },
+            { indo: 'Katanya masak rendang ribet banget, ya?', zh: '聽說煮巴東牛肉很麻煩，對吧？' }
+          ]
+        },
+        {
+          id: 'so_28', type: 'speak_output',
+          scene: '🍲 熱情邀約做菜',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '改天我們一起做菜吧！我來準備一份無豬肉菜單。',
+          context: '邀請穆斯林朋友改天一起下廚',
+          answer: 'Kapan-kapan kita masak bareng yuk, aku siapin menu tanpa babi!',
+          accept: [
+            'Kapan-kapan kita masak bareng yuk aku siapin menu tanpa babi',
+            'Kapan kapan kita masak bareng yuk aku siapin satu menu yang tidak ada babi',
+            'Kapan-kapan kita masak bareng yuk'
+          ],
+          keywords: ['kita', 'masak', 'bareng', 'siapin', 'babi'],
+          speak: 'Kapan-kapan kita masak bareng yuk, aku siapin menu tanpa babi!',
+          tip: '包含對方用 kita，邀約加 yuk!，siapin＝準備，tanpa babi＝無豬肉！',
+          altReplies: [
+            { indo: 'Ayo banget! Ditunggu ya!', zh: '超想的！很期待喔！' },
+            { indo: 'Lain kali aku masakin kamu versi tanpa alkohol!', zh: '下次我幫你煮無酒精版本！' }
+          ]
+        },
+        {
+          id: 'so_29', type: 'speak_output',
+          scene: '🏠 去朋友家玩',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我今天想去朋友家玩，我們待會要去採買。',
+          context: '分享今天跟朋友的行程',
+          answer: 'Aku mau main ke rumah temanku hari ini, kami mau pergi belanja nanti.',
+          accept: [
+            'Aku mau main ke rumah temanku hari ini kami mau pergi belanja nanti',
+            'Aku mau main ke rumah temanku kami mau pergi belanja'
+          ],
+          keywords: ['main', 'ke', 'rumah', 'pergi', 'belanja'],
+          speak: 'Aku mau main ke rumah temanku hari ini, kami mau pergi belanja nanti.',
+          tip: 'main 放 ke 前面（main ke rumah temanku）；belanja 是動詞直接說 pergi belanja（不加 ke）！',
+          altReplies: [
+            { indo: 'Kami mau masak bareng dan ngobrol atau main game.', zh: '我們想一起煮飯、聊天或玩遊戲。' },
+            { indo: 'Orang Indonesia biasanya ngapain kalau lagi kumpul bareng?', zh: '印尼人聚會通常都做什麼？' }
+          ]
+        },
+        {
+          id: 'so_30', type: 'speak_output',
+          scene: '🎆 新年目標',
+          prompt: '看下面中文情境，直接開口講或輸入印尼文：',
+          zhPrompt: '我明年的目標是印尼文更流利！',
+          context: '跨年時跟朋友分享新年新希望',
+          answer: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+          accept: [
+            'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar',
+            'Resolusi tahun depanku bahasa Indonesia lebih lancar',
+            'Resolusi tahun depanku adalah bahasa Indonesia makin lancar'
+          ],
+          keywords: ['resolusi', 'tahun', 'adalah', 'lebih', 'lancar'],
+          speak: 'Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+          tip: '「是」用 adalah（不能用 aja），「更流利」是 lebih lancar（或 makin lancar）！',
+          altReplies: [
+            { indo: 'Selamat Tahun Baru! Semoga semua mimpi kita tercapai!', zh: '新年快樂！希望我們的夢想都能成真！' },
+            { indo: 'Aku mau latihan ngobrol bahasa Indonesia lebih sering!', zh: '我想更常練習用印尼文聊天！' }
+          ]
         }
       ]
     };
@@ -13829,6 +14535,55 @@ Return ONLY valid JSON with keys:
       box.innerHTML = `<div>你的輸入：<code>${typed || '（空白）'}</code></div><div style="margin-top:4px;">拼字教練對照：${diffHtml} <span class="muted" style="font-size:12px;">（紅底為拼錯或漏掉的字母）</span></div>`;
     }
 
+    function getQuestionMasteryKey(q) {
+      if (!q) return '';
+      if (q.masteryKey) return String(q.masteryKey);
+      if (q.id && !/_\d{12,}$/.test(String(q.id))) return String(q.id);
+      return (q.prompt || q.zhPrompt || q.incoming || '').slice(0, 120);
+    }
+
+    function getQuestionOkCount(q) {
+      const k = getQuestionMasteryKey(q);
+      if (!k || !state.questionStats || !state.questionStats[k]) return 0;
+      return state.questionStats[k].ok || 0;
+    }
+
+    function recordQuestionResult(q, isCorrect) {
+      const k = getQuestionMasteryKey(q);
+      if (!k) return null;
+      if (!state.questionStats || typeof state.questionStats !== 'object') state.questionStats = {};
+      const prev = state.questionStats[k] || { ok: 0, err: 0, last: '' };
+      const next = {
+        ok: isCorrect ? (prev.ok || 0) + 1 : Math.min(prev.ok || 0, 1),
+        err: isCorrect ? (prev.err || 0) : (prev.err || 0) + 1,
+        last: new Date().toISOString().slice(0, 10)
+      };
+      state.questionStats[k] = next;
+      saveState();
+      return next;
+    }
+
+    // Prioritize unmastered (<3 correct) questions; push mastered (>=3 correct) to the back
+    function smartPickQuestions(bank, count) {
+      if (!Array.isArray(bank) || !bank.length) return [];
+      const needReview = []; // err > 0 and ok < 3
+      const fresh = [];      // ok < 3
+      const mastered = [];   // ok >= 3
+      bank.forEach(q => {
+        const k = getQuestionMasteryKey(q);
+        const st = (state.questionStats && k) ? state.questionStats[k] : null;
+        const ok = st ? (st.ok || 0) : 0;
+        const err = st ? (st.err || 0) : 0;
+        if (ok >= 3) mastered.push(q);
+        else if (err > 0) needReview.push(q);
+        else fresh.push(q);
+      });
+      // Sort mastered by lowest ok first (with random tiebreak) so least-seen mastered items appear before ultra-mastered ones
+      const orderedMastered = shuffle(mastered).sort((a, b) => getQuestionOkCount(a) - getQuestionOkCount(b));
+      const combined = [...shuffle(needReview), ...shuffle(fresh), ...orderedMastered];
+      return combined.slice(0, Math.min(count, combined.length));
+    }
+
     function startSpecialDrill(kind) {
       const titles = {
         typing: '🧠 主動回憶拼字填空（拼字教練）',
@@ -13841,7 +14596,7 @@ Return ONLY valid JSON with keys:
       const bank = SPECIAL_DRILLS[kind];
       if (!bank || !bank.length) return;
       const count = (kind === 'listen_respond' || kind === 'speak_output') ? 8 : Math.min(10, bank.length);
-      const chosen = shuffle(bank).slice(0, Math.min(count, bank.length));
+      const chosen = smartPickQuestions(bank, count);
       quiz = {
         mode: 'sense_drill',
         endless: false,
@@ -14254,6 +15009,112 @@ Return ONLY valid JSON with keys:
             ]
           }
         ]
+      },
+      {
+        id: 'th_soto_newyear',
+        ico: '🍲',
+        title: '煮台式麻油雞＆聊印尼聚會跨年',
+        desc: '聊去朋友家採買煮湯 → 承諾無酒精版 → 聊跨年計畫與新年目標',
+        turns: [
+          {
+            role: '🍲 朋友 Dewi（第 1/3 回合）',
+            incoming: 'Halo! Hari ini libur ya? Kamu mau ke mana sama teman-teman?',
+            incomingZh: '哈囉！今天放假對嗎？你要跟朋友去哪裡？',
+            options: [
+              { text: 'Aku mau main ke rumah temanku! Kami mau pergi belanja lalu masak soto ayam ala Taiwan.', sub: '我想去朋友家玩！我們要去採買然後煮台式麻油雞。' },
+              { text: 'Bisa bayar pakai QRIS tidak?', sub: '可以用 QRIS 掃碼付款嗎？' },
+              { text: 'Permisi, toilet di mana ya?', sub: '不好意思，請問廁所在哪？' }
+            ],
+            answer: 'Aku mau main ke rumah temanku! Kami mau pergi belanja lalu masak soto ayam ala Taiwan.',
+            tip: 'main ke rumah temanku（main 在 ke 前）、pergi belanja（動詞不加 ke）！',
+            altReplies: [
+              { indo: 'Kami mau masak bareng dan ngobrol sambil main game.', zh: '我們想一起煮飯、邊聊天邊玩遊戲。' }
+            ]
+          },
+          {
+            role: '🍲 朋友 Dewi（第 2/3 回合）',
+            incoming: 'Wah kedengarannya hangat banget buat musim dingin! Isinya pakai bumbu apa saja?',
+            incomingZh: '哇聽起來冬天吃超溫暖！裡面加了哪些香料食材？',
+            options: [
+              { text: 'Pakai banyak jahe dan minyak wijen. Tapi ada arak beras, lain kali aku masakin kamu versi tanpa alkohol!', sub: '用很多薑跟麻油。但有加米酒，下次我幫你煮無酒精版本！' },
+              { text: 'Saya tunggu di depan minimarket.', sub: '我在便利商店前面等。' },
+              { text: 'Agak kekecilan, ada ukuran L tidak?', sub: '有點太小，有 L 號嗎？' }
+            ],
+            answer: 'Pakai banyak jahe dan minyak wijen. Tapi ada arak beras, lain kali aku masakin kamu versi tanpa alkohol!',
+            tip: 'jahe＝薑、minyak wijen＝麻油、lain kali＝下次、masakin＝幫煮！',
+            altReplies: [
+              { indo: 'Kuahnya wangi banget karena pakai minyak wijen dan jahe!', zh: '湯頭超香因為用了麻油和薑！' }
+            ]
+          },
+          {
+            role: '🍲 朋友 Dewi（第 3/3 回合）',
+            incoming: 'Makasih perhatian banget! Oh ya, sebentar lagi tahun baru, apa resolusi tahun depan kamu?',
+            incomingZh: '謝謝你好貼心！對了，馬上就要新年了，你明年的新年目標是什麼？',
+            options: [
+              { text: 'Selamat Tahun Baru! Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!', sub: '新年快樂！我明年的目標是印尼文更流利！' },
+              { text: 'Oke deal Bu, saya ambil yang ini satu.', sub: '好成交阿姨，我要這件一件。' },
+              { text: 'Maaf, jalanan macet parah nih.', sub: '抱歉，路上大塞車耶。' }
+            ],
+            answer: 'Selamat Tahun Baru! Resolusi tahun depanku adalah bahasa Indonesia lebih lancar!',
+            tip: '「是」用 adalah（不是 aja），lebih lancar＝更流利！',
+            altReplies: [
+              { indo: 'Aku mungkin ke Taichung makan malam bareng teman, atau ke bar latihan bikin koktail!', zh: '我可能去台中跟朋友吃晚餐，或去酒吧練調酒！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'th_susan_cook',
+        ico: '🍛',
+        title: '跟 Susan 聊印尼名菜與約做菜',
+        desc: '請陪練與放慢語速 → 聊巴東牛肉與拿手菜 → 熱情約做菜準備無豬肉菜單',
+        turns: [
+          {
+            role: '🍛 移工朋友 Susan（第 1/3 回合）',
+            incoming: 'Halo Kak! Kabar baik! Wah keren banget belajar sendiri, sekarang kita mau ngobrol tentang apa nih?',
+            incomingZh: '哈囉！我很好！哇自學超酷的，我們現在想聊什麼呢？',
+            options: [
+              { text: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak? Kamu bisa temenin aku latihan?', sub: '不好意思你講得有點快，可以稍微慢一點嗎？你可以陪我練習嗎？' },
+              { text: 'Saya mau es teh tawar saja.', sub: '我要無糖冰紅茶就好。' },
+              { text: 'Berhenti di depan lampu merah ya.', sub: '停在紅綠燈前面喔。' }
+            ],
+            answer: 'Maaf ya, kamu ngomongnya agak cepat. Bisa pelan-pelan sedikit nggak? Kamu bisa temenin aku latihan?',
+            tip: 'cepat / sedikit 字尾都是 t；temenin＝陪伴！',
+            altReplies: [
+              { indo: 'Maaf, "sekarang" artinya apa ya?', zh: '不好意思，sekarang 是什麼意思呀？' }
+            ]
+          },
+          {
+            role: '🍛 移工朋友 Susan（第 2/3 回合）',
+            incoming: 'Oh maaf Kak, pelan-pelan ya! Kakak suka masakan Indonesia tidak? Aku paling jago masak rendang lho!',
+            incomingZh: '喔抱歉，我慢慢講喔！你喜歡印尼菜嗎？我最會煮巴東牛肉喔！',
+            options: [
+              { text: 'Aku suka banget rendang! Tapi katanya masak rendang ribet banget, ya?', sub: '我超喜歡巴東牛肉！可是聽說煮巴東牛肉很麻煩，對吧？' },
+              { text: 'Sudah selesai fotonya, terima kasih.', sub: '照片已經拍完了，謝謝。' },
+              { text: 'Hari ini agak demam dan pusing.', sub: '今天有點發燒跟頭暈。' }
+            ],
+            answer: 'Aku suka banget rendang! Tapi katanya masak rendang ribet banget, ya?',
+            tip: 'banget 放動詞後（suka banget）；轉折用 Tapi；katanya＝聽說；ribet＝費工麻煩！',
+            altReplies: [
+              { indo: 'Suka banget! Bakso, sate ayam, sama gado-gado juga enak sekali!', zh: '超喜歡！牛肉丸、雞肉沙嗲跟花生醬沙拉也超好吃！' }
+            ]
+          },
+          {
+            role: '🍛 移工朋友 Susan（第 3/3 回合）',
+            incoming: 'Betul, memang butuh santan dan harus diaduk terus! Kalau Kakak suka masak juga, kapan-kapan kita masak bareng yuk!',
+            incomingZh: '對啊，確實需要椰奶還要一直攪拌！如果你也喜歡做菜，改天我們一起做菜吧！',
+            options: [
+              { text: 'Ayo banget! Aku siapin satu menu yang tidak ada babi ya! Ditunggu ya!', sub: '超想的！我來準備一份沒有豬肉的菜單喔！很期待喔！' },
+              { text: 'Tidak usah, saya mau dibungkus saja.', sub: '不用了，我要外帶就好。' },
+              { text: 'Kopi hitamnya tidak pakai gula.', sub: '黑咖啡不要加糖。' }
+            ],
+            answer: 'Ayo banget! Aku siapin satu menu yang tidak ada babi ya! Ditunggu ya!',
+            tip: 'Ayo banget!＝超想的！siapin＝準備；tidak ada babi / tanpa babi＝無豬肉；Ditunggu ya!＝很期待喔！',
+            altReplies: [
+              { indo: 'Wah luar biasa! Deal ya, nanti aku bantu belanja bahannya!', zh: '哇太了不起了！一言為定，到時候我幫忙買食材！' }
+            ]
+          }
+        ]
       }
     ];
 
@@ -14635,6 +15496,171 @@ Return ONLY valid JSON with keys:
       ]
     };
 
+    const COURSE_HIGHFREQ = [
+      // Tier 1: 功能與連接核心 25 詞
+      { stage: 'Tier 1 功能連接', word: 'sudah', zh: '已經（口語 udah）', ex: 'Aku sudah makan siang.', exZh: '我已經吃過午餐了。' },
+      { stage: 'Tier 1 功能連接', word: 'belum', zh: '還沒（否定完成）', ex: 'Saya belum pernah ke Bali.', exZh: '我還沒去過峇里島。' },
+      { stage: 'Tier 1 功能連接', word: 'lagi', zh: '正在／再（口語）', ex: 'Aku lagi belajar bahasa Indonesia.', exZh: '我正在學印尼文。' },
+      { stage: 'Tier 1 功能連接', word: 'mau', zh: '想要／將要', ex: 'Kami mau pergi belanja nanti.', exZh: '我們待會要去採買。' },
+      { stage: 'Tier 1 功能連接', word: 'bisa', zh: '能夠／會（能力可行）', ex: 'Saya tidak bisa minum susu.', exZh: '我不能喝牛奶。' },
+      { stage: 'Tier 1 功能連接', word: 'boleh', zh: '可以（禮貌／規定允許）', ex: 'Permisi Bu, boleh saya foto Ibu?', exZh: '不好意思阿姨，我可以拍您嗎？' },
+      { stage: 'Tier 1 功能連接', word: 'harus', zh: '必須／一定要', ex: 'Kita harus hati-hati di jalan.', exZh: '我們路上一定要小心。' },
+      { stage: 'Tier 1 功能連接', word: 'tidak', zh: '不／沒有（否定動形容詞）', ex: 'Tidak pakai gula ya.', exZh: '不要加糖喔。' },
+      { stage: 'Tier 1 功能連接', word: 'bukan', zh: '不是（否定名詞專用）', ex: 'Ini bukan alkohol, ini air tebu.', exZh: '這不是酒精，這是甘蔗汁。' },
+      { stage: 'Tier 1 功能連接', word: 'yang', zh: '……的（連接修飾語）', ex: 'Rumah makan yang enak di mana?', exZh: '好吃的餐廳在哪裡？' },
+      { stage: 'Tier 1 功能連接', word: 'di', zh: '在（地點介系詞）', ex: 'Aku belajar di kafe.', exZh: '我在咖啡廳學習。' },
+      { stage: 'Tier 1 功能連接', word: 'ke', zh: '去／往（只接地點）', ex: 'Aku mau ke Taichung besok.', exZh: '我明天想去台中。' },
+      { stage: 'Tier 1 功能連接', word: 'dari', zh: '從／來自', ex: 'Saya dari Taiwan.', exZh: '我來自台灣。' },
+      { stage: 'Tier 1 功能連接', word: 'saja', zh: '就好／而已（口語 aja）', ex: 'Kopi hitam saja ya.', exZh: '黑咖啡就好喔。' },
+      { stage: 'Tier 1 功能連接', word: 'banget', zh: '超級（放形容詞後）', ex: 'Nasi goreng ini enak banget!', exZh: '這份炒飯超好吃！' },
+      { stage: 'Tier 1 功能連接', word: 'sedikit', zh: '一點點', ex: 'Kepala ke kiri sedikit ya.', exZh: '頭往左邊一點點喔。' },
+      { stage: 'Tier 1 功能連接', word: 'banyak', zh: '很多（表數量放名詞前）', ex: 'Di sini ada banyak tanaman.', exZh: '這裡有很多植物。' },
+      { stage: 'Tier 1 功能連接', word: 'dulu', zh: '先／以前', ex: 'Aku pulang dulu ya!', exZh: '我先回家囉！' },
+      { stage: 'Tier 1 功能連接', word: 'nanti', zh: '待會／以後', ex: 'Sampai ketemu nanti!', exZh: '待會見！' },
+      { stage: 'Tier 1 功能連接', word: 'sekarang', zh: '現在', ex: 'Kamu lagi di mana sekarang?', exZh: '你現在在哪裡？' },
+      { stage: 'Tier 1 功能連接', word: 'kalau', zh: '如果／當……時', ex: 'Kalau hujan, kita di dalam saja.', exZh: '如果下雨，我們待室內就好。' },
+      { stage: 'Tier 1 功能連接', word: 'karena', zh: '因為（口語 soalnya）', ex: 'Pesan kopi hitam karena tidak minum susu.', exZh: '點黑咖啡因為不喝牛奶。' },
+      { stage: 'Tier 1 功能連接', word: 'tapi', zh: '但是', ex: 'Agak pedas, tapi enak banget.', exZh: '有點辣，但超好吃。' },
+      { stage: 'Tier 1 功能連接', word: 'jadi', zh: '所以／變成／成行', ex: 'Pakai air tebu, jadi halal.', exZh: '用甘蔗汁，所以是清真的。' },
+      { stage: 'Tier 1 功能連接', word: 'untuk', zh: '為了／用來（口語 buat）', ex: 'Kami bikin sekolah untuk pekerja migran.', exZh: '我們為移工辦學校。' },
+
+      // Tier 2: 日常萬用動詞 25 詞
+      { stage: 'Tier 2 萬用動詞', word: 'makan', zh: '吃', ex: 'Yuk makan siang bareng!', exZh: '走吧一起吃午餐！' },
+      { stage: 'Tier 2 萬用動詞', word: 'minum', zh: '喝', ex: 'Aku mau minum yang dingin.', exZh: '我想喝冰的。' },
+      { stage: 'Tier 2 萬用動詞', word: 'pesan', zh: '點餐／預訂', ex: 'Aku selalu pesan kopi hitam.', exZh: '我總是點黑咖啡。' },
+      { stage: 'Tier 2 萬用動詞', word: 'masak', zh: '煮飯／做菜', ex: 'Kami mau masak soto ayam.', exZh: '我們想煮雞湯。' },
+      { stage: 'Tier 2 萬用動詞', word: 'kerja', zh: '工作（標準 bekerja）', ex: 'Kamu kerja apa di Taiwan?', exZh: '你在台灣做什麼工作？' },
+      { stage: 'Tier 2 萬用動詞', word: 'pergi', zh: '去（出發）', ex: 'Kami mau pergi belanja nanti.', exZh: '我們待會要去採買。' },
+      { stage: 'Tier 2 萬用動詞', word: 'pulang', zh: '回家／回國', ex: 'Kapan kamu pulang ke Indonesia?', exZh: '你什麼時候回印尼？' },
+      { stage: 'Tier 2 萬用動詞', word: 'datang', zh: '來／到來', ex: 'Nanti aku pasti datang!', exZh: '以後我一定去！' },
+      { stage: 'Tier 2 萬用動詞', word: 'ketemu', zh: '見面／遇到', ex: 'Hari Minggu kita ketemu yuk!', exZh: '星期天我們見面吧！' },
+      { stage: 'Tier 2 萬用動詞', word: 'tahu', zh: '知道', ex: 'Kamu tahu rumah makan yang enak?', exZh: '你知道好吃的餐廳嗎？' },
+      { stage: 'Tier 2 萬用動詞', word: 'ingat', zh: '記得', ex: 'Aku tidak bisa ingat semuanya.', exZh: '我沒辦法全部記住。' },
+      { stage: 'Tier 2 萬用動詞', word: 'lupa', zh: '忘記', ex: 'Jangan lupa bawa payung ya!', exZh: '別忘了帶雨傘喔！' },
+      { stage: 'Tier 2 萬用動詞', word: 'bilang', zh: '說／講', ex: 'Kalau terlalu cepat, bilang ya!', exZh: '如果太快，要說喔！' },
+      { stage: 'Tier 2 萬用動詞', word: 'tanya', zh: '問', ex: 'Boleh tanya sesuatu tidak?', exZh: '可以請問一件事嗎？' },
+      { stage: 'Tier 2 萬用動詞', word: 'lihat', zh: '看', ex: 'Cukup lihat ke sini saja.', exZh: '只要看這裡就好。' },
+      { stage: 'Tier 2 萬用動詞', word: 'pakai', zh: '用／穿／加配料', ex: 'Bisa bayar pakai kartu tidak?', exZh: '可以刷卡嗎？' },
+      { stage: 'Tier 2 萬用動詞', word: 'bikin', zh: '做／製作', ex: 'Aku lagi latihan bikin moktail.', exZh: '我正在練習做無酒精調酒。' },
+      { stage: 'Tier 2 萬用動詞', word: 'beli', zh: '買', ex: 'Aku mau beli kopi di Bali.', exZh: '我想在峇里島買咖啡。' },
+      { stage: 'Tier 2 萬用動詞', word: 'ambil', zh: '拿／選／拍', ex: 'Oke, saya ambil yang ini ya.', exZh: '好，我要這一個喔。' },
+      { stage: 'Tier 2 萬用動詞', word: 'kasih', zh: '給（kasih tahu 告訴）', ex: 'Makasih sudah kasih tahu aku!', exZh: '謝謝你告訴我！' },
+      { stage: 'Tier 2 萬用動詞', word: 'coba', zh: '試試看／嚐嚐', ex: 'Yuk kita coba di dekat jendela!', exZh: '我們去窗邊試試看吧！' },
+      { stage: 'Tier 2 萬用動詞', word: 'belajar', zh: '學習', ex: 'Aku belajar bahasa Indonesia sendiri.', exZh: '我自學印尼文。' },
+      { stage: 'Tier 2 萬用動詞', word: 'ajarin', zh: '教（口語 -in）', ex: 'Kamu bisa ajarin aku tidak?', exZh: '你可以教我嗎？' },
+      { stage: 'Tier 2 萬用動詞', word: 'main', zh: '玩（main ke 去…玩）', ex: 'Aku mau main ke rumah temanku.', exZh: '我想去朋友家玩。' },
+      { stage: 'Tier 2 萬用動詞', word: 'tunggu', zh: '等', ex: 'Tunggu sebentar ya!', exZh: '稍等一下喔！' },
+
+      // Tier 3: 高頻狀態與社交 25 詞
+      { stage: 'Tier 3 狀態社交', word: 'enak', zh: '好吃／好喝／舒服', ex: 'Menu apa yang paling enak di sini?', exZh: '這裡哪一道菜最好吃？' },
+      { stage: 'Tier 3 狀態社交', word: 'bagus', zh: '好／好看／棒', ex: 'Ekspresi Ibu bagus banget!', exZh: '阿姨的表情超棒！' },
+      { stage: 'Tier 3 狀態社交', word: 'seru', zh: '好玩／熱鬧有趣', ex: 'Kedengarannya seru sekali!', exZh: '聽起來好好玩！' },
+      { stage: 'Tier 3 狀態社交', word: 'ramai', zh: '熱鬧／人多', ex: 'Mungkin tidak seramai kalian.', exZh: '可能不像你們那麼熱鬧。' },
+      { stage: 'Tier 3 狀態社交', word: 'cocok', zh: '適合／合得來', ex: 'Cahayanya cocok banget!', exZh: '光線超剛好！' },
+      { stage: 'Tier 3 狀態社交', word: 'santai', zh: '放鬆／別見外', ex: 'Santai aja, aku juga baru sampai!', exZh: '放輕鬆啦，我也才剛到！' },
+      { stage: 'Tier 3 狀態社交', word: 'sibuk', zh: '忙碌', ex: 'Hari Minggu kamu sibuk tidak?', exZh: '星期天你忙不忙？' },
+      { stage: 'Tier 3 狀態社交', word: 'capek', zh: '累', ex: 'Walaupun capek, tapi senang banget.', exZh: '雖然累，但超開心。' },
+      { stage: 'Tier 3 狀態社交', word: 'senang', zh: '開心', ex: 'Aku senang banget hari ini!', exZh: '我今天超開心！' },
+      { stage: 'Tier 3 狀態社交', word: 'panas', zh: '熱', ex: 'Hari ini panas banget ya.', exZh: '今天天氣超熱齁。' },
+      { stage: 'Tier 3 狀態社交', word: 'dingin', zh: '冷／冰的', ex: 'Aku mau minum yang dingin.', exZh: '我想喝冰的。' },
+      { stage: 'Tier 3 狀態社交', word: 'pedas', zh: '辣', ex: 'Pedas sedikit saja ya.', exZh: '微辣就好喔。' },
+      { stage: 'Tier 3 狀態社交', word: 'manis', zh: '甜', ex: 'Saya suka senyuman Ibu yang manis.', exZh: '我喜歡阿姨甜美的笑容。' },
+      { stage: 'Tier 3 狀態社交', word: 'lapar', zh: '餓', ex: 'Aku lagi lapar banget nih.', exZh: '我現在超餓的耶。' },
+      { stage: 'Tier 3 狀態社交', word: 'kenyang', zh: '吃飽了', ex: 'Aku sudah kenyang, terima kasih!', exZh: '我已經吃飽了，謝謝！' },
+      { stage: 'Tier 3 狀態社交', word: 'mahal', zh: '貴', ex: 'Agak mahal ya, boleh kurang sedikit?', exZh: '有點貴耶，可以便宜一點嗎？' },
+      { stage: 'Tier 3 狀態社交', word: 'cepat', zh: '快', ex: 'Semoga cepat sembuh ya!', exZh: '祝你早日康復喔！' },
+      { stage: 'Tier 3 狀態社交', word: 'pelan-pelan', zh: '慢慢地', ex: 'Bisa pelan-pelan sedikit ya?', exZh: '可以稍微慢一點嗎？' },
+      { stage: 'Tier 3 狀態社交', word: 'permisi', zh: '不好意思／借過', ex: 'Permisi, toilet di mana ya?', exZh: '不好意思，請問廁所在哪？' },
+      { stage: 'Tier 3 狀態社交', word: 'maaf', zh: '抱歉／對不起', ex: 'Maaf, di sini macet banget.', exZh: '抱歉，這邊超塞車。' },
+      { stage: 'Tier 3 狀態社交', word: 'terima kasih', zh: '謝謝（口語 makasih）', ex: 'Terima kasih banyak ya!', exZh: '非常謝謝你喔！' },
+      { stage: 'Tier 3 狀態社交', word: 'sama-sama', zh: '不客氣', ex: 'Sama-sama, senang bisa bantu!', exZh: '不客氣，很高興能幫忙！' },
+      { stage: 'Tier 3 狀態社交', word: 'tidak apa-apa', zh: '沒關係（口語 gak papa）', ex: 'Tidak apa-apa, pelan-pelan saja.', exZh: '沒關係，慢慢來就好。' },
+      { stage: 'Tier 3 狀態社交', word: 'semangat', zh: '加油／有精神', ex: 'Semangat terus ya belajarnya!', exZh: '學習繼續加油喔！' },
+      { stage: 'Tier 3 狀態社交', word: 'hati-hati', zh: '小心', ex: 'Hati-hati di jalan ya!', exZh: '路上小心喔！' },
+
+      // 個人高頻焦點 (v1.0–v3.0 精選 15 詞)
+      { stage: '個人高頻焦點', word: 'tidak usah', zh: '不用／不必（對長輩溫柔否定）', ex: 'Ibu tidak usah senyum ya.', exZh: '阿姨不用笑喔。' },
+      { stage: '個人高頻焦點', word: 'dengan tenang', zh: '平靜地', ex: 'Lihat ke sini dengan tenang saja.', exZh: '平靜地看這裡就好。' },
+      { stage: '個人高頻焦點', word: 'lain kali', zh: '下次（不是 lain lagi）', ex: 'Lain kali aku masakin kamu!', exZh: '下次我幫你煮！' },
+      { stage: '個人高頻焦點', word: 'main ke', zh: '去（某地）玩（main 在 ke 前）', ex: 'Aku mau main ke rumah temanku.', exZh: '我想去朋友家玩。' },
+      { stage: '個人高頻焦點', word: 'belanja', zh: '採買購物（動詞不加 ke）', ex: 'Kami mau pergi belanja nanti.', exZh: '我們待會要去採買。' },
+      { stage: '個人高頻焦點', word: 'bareng', zh: '一起（與 bersama 二選一）', ex: 'Kami mau masak bareng hari ini.', exZh: '我們今天想一起煮飯。' },
+      { stage: '個人高頻焦點', word: 'adalah', zh: '是（別寫成 aja）', ex: 'Resolusi tahun depanku adalah lebih lancar.', exZh: '我明年的目標是更流利。' },
+      { stage: '個人高頻焦點', word: 'bekerja', zh: '工作（標準動詞，無第一個 r）', ex: 'Saya bekerja sebagai fotografer.', exZh: '我的工作是攝影師。' },
+      { stage: '個人高頻焦點', word: 'sendiri', zh: '自己（放動詞後）', ex: 'Aku bikin kopi sendiri.', exZh: '我自己泡咖啡。' },
+      { stage: '個人高頻焦點', word: 'kepala', zh: '頭（用 l 不是 r）', ex: 'Kepala ke kiri sedikit ya.', exZh: '頭往左邊一點點喔。' },
+      { stage: '個人高頻焦點', word: 'majikan', zh: '雇主（移工高頻詞）', ex: 'Majikan kamu baik tidak?', exZh: '你的雇主對你好嗎？' },
+      { stage: '個人高頻焦點', word: 'masakin', zh: '幫某人煮（口語 -in）', ex: 'Aku masakin kamu versi tanpa alkohol!', exZh: '我幫你煮無酒精版本！' },
+      { stage: '個人高頻焦點', word: 'kedengarannya', zh: '聽起來……', ex: 'Wah, kedengarannya seru sekali!', exZh: '哇，聽起來好好玩！' },
+      { stage: '個人高頻焦點', word: 'ala', zh: '……式的（放名詞後）', ex: 'Soto ayam ala Taiwan enak banget.', exZh: '台式麻油雞超好吃。' },
+      { stage: '個人高頻焦點', word: 'tidak sabar', zh: '超期待／迫不及待', ex: 'Aku tidak sabar ke warung kopimu!', exZh: '我超期待去你的咖啡小店！' },
+      { stage: '個人高頻焦點', word: 'temenin', zh: '陪伴（口語 -in）', ex: 'Kamu bisa temenin saya latihan nggak?', exZh: '你可以陪我練習嗎？' },
+      { stage: '個人高頻焦點', word: 'siapin', zh: '準備（口語 -in）', ex: 'Aku siapin satu menu tanpa babi ya!', exZh: '我來準備一份無豬肉菜單喔！' },
+      { stage: '個人高頻焦點', word: 'artinya', zh: '它的意思（救命問字）', ex: 'Maaf, sekarang artinya apa?', exZh: '不好意思，sekarang 是什麼意思？' },
+      { stage: '個人高頻焦點', word: 'katanya', zh: '聽說……（kata + -nya）', ex: 'Katanya masak rendang ribet banget, ya?', exZh: '聽說煮巴東牛肉很麻煩，對吧？' },
+      { stage: '個人高頻焦點', word: 'ribet', zh: '麻煩／費工（口語）', ex: 'Masak rendang agak ribet, tapi enak!', exZh: '煮巴東牛肉有點費工，但很好吃！' }
+    ];
+
+    function startHighFreqQuiz(mode) {
+      const stages = ['全部', 'Tier 1 功能連接', 'Tier 2 萬用動詞', 'Tier 3 狀態社交', '個人高頻焦點'];
+      const pool = (activeCourseFilter && stages.includes(activeCourseFilter) && activeCourseFilter !== '全部')
+        ? COURSE_HIGHFREQ.filter(x => x.stage === activeCourseFilter)
+        : COURSE_HIGHFREQ;
+      const bank = pool.map((item) => {
+        const distractors = shuffle(pool.filter(x => x.word !== item.word)).slice(0, 3);
+        if (mode === 'listen') {
+          return {
+            id: `hf_listen_${item.word}`,
+            masteryKey: `hf:listen:${item.word}`,
+            type: 'listen',
+            prompt: '盲聽這個超高頻印尼文詞語，選出正確中文意思：',
+            speak: item.word,
+            options: [
+              { text: item.zh, sub: `${item.word}（${item.ex}）` },
+              ...distractors.map(d => ({ text: d.zh, sub: d.word }))
+            ],
+            answer: item.zh,
+            tip: `例句：${item.ex}（${item.exZh}）`
+          };
+        }
+        const escaped = item.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(escaped, 'i');
+        const blanked = re.test(item.ex) ? item.ex.replace(re, '______') : `______ · (${item.ex})`;
+        return {
+          id: `hf_cloze_${item.word}`,
+          masteryKey: `hf:cloze:${item.word}`,
+          type: 'mc',
+          prompt: `【高頻詞語境填空】${blanked}（提示：${item.exZh}）`,
+          options: [
+            { text: item.word, sub: item.zh },
+            ...distractors.map(d => ({ text: d.word, sub: d.zh }))
+          ],
+          answer: item.word,
+          speak: item.ex,
+          tip: `${item.word} ＝ ${item.zh}｜完整句：${item.ex}`
+        };
+      });
+      const chosen = smartPickQuestions(bank, 8);
+      const label = (activeCourseFilter && activeCourseFilter !== '全部') ? activeCourseFilter : '全高頻 90 詞';
+      quiz = {
+        mode: 'sense_drill',
+        endless: false,
+        lessonId: null,
+        title: mode === 'listen' ? `🎧 高頻核心詞盲聽（${label}）` : `🧩 高頻核心詞語境填空（${label}）`,
+        questions: chosen,
+        idx: 0,
+        hearts: 5,
+        correct: 0,
+        xpEarned: 0,
+        checked: false,
+        selectedOption: null,
+        wbSelected: [],
+        matchState: null
+      };
+      switchTab('quiz');
+      renderQuizQuestion();
+    }
+
     function setCourseFilter(val) {
       activeCourseFilter = val;
       renderCourseModule(grammarSubTab);
@@ -14653,7 +15679,7 @@ Return ONLY valid JSON with keys:
         endless: false,
         lessonId: null,
         title: titles[courseKey] || '系統學程測驗',
-        questions: shuffle(bank).map(q => ({ ...q })),
+        questions: smartPickQuestions(bank, bank.length).map(q => ({ ...q })),
         idx: 0,
         hearts: 5,
         correct: 0,
@@ -14670,6 +15696,66 @@ Return ONLY valid JSON with keys:
     function renderCourseModule(courseKey) {
       const el = document.getElementById('course-module-view');
       if (!el) return;
+
+      if (courseKey === 'highfreq') {
+        const stages = ['全部', 'Tier 1 功能連接', 'Tier 2 萬用動詞', 'Tier 3 狀態社交', '個人高頻焦點'];
+        if (!stages.includes(activeCourseFilter)) activeCourseFilter = '全部';
+        const list = activeCourseFilter === '全部' ? COURSE_HIGHFREQ : COURSE_HIGHFREQ.filter(x => x.stage === activeCourseFilter);
+        const masteredCount = list.filter(x => {
+          const c1 = getQuestionOkCount({ masteryKey: `hf:cloze:${x.word}` });
+          const c2 = getQuestionOkCount({ masteryKey: `hf:listen:${x.word}` });
+          return Math.max(c1, c2) >= 3;
+        }).length;
+        el.innerHTML = `
+          <div class="sense-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-weight:800;font-size:15px;">🔥 高頻核心詞特訓（日常 Top 75 ＋ 個人高頻 15 詞 · 已熟練 ${masteredCount}/${list.length}）</div>
+                <div class="muted" style="font-size:12px;">覆蓋日常聊天 75% 以上出現率！同一題答對滿 3 次會自動降頻往後排，專攻還沒滾瓜爛熟的詞。</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="startHighFreqQuiz('cloze')">🧩 語境填空快刷 (8 題)</button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="startHighFreqQuiz('listen')">🎧 盲聽秒辨快刷 (8 題)</button>
+              </div>
+            </div>
+            <div class="filter-pills">
+              ${stages.map(s => `<button type="button" class="pill ${activeCourseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${s}')">${s}</button>`).join('')}
+            </div>
+            <div class="grammar-grid">
+              ${list.map(it => {
+                const safeW = it.word.replace(/'/g, "\\'");
+                const safeEx = it.ex.replace(/'/g, "\\'");
+                const safeZh = it.zh.replace(/'/g, "\\'");
+                const okMax = Math.max(
+                  getQuestionOkCount({ masteryKey: `hf:cloze:${it.word}` }),
+                  getQuestionOkCount({ masteryKey: `hf:listen:${it.word}` })
+                );
+                const saved = isWordSaved(it.word);
+                return `
+                  <div class="course-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="font-weight:900;font-size:17px;color:var(--green-dark);">${it.word}</span>
+                        <button type="button" class="speak-mini" onclick="speak('${safeW}', 0.9)">🔊</button>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:4px;">
+                        ${okMax >= 3 ? `<span class="srs-badge">⭐ 已熟練 (${okMax})</span>` : (okMax > 0 ? `<span class="course-badge">答對 ${okMax}/3</span>` : `<span class="course-badge">${it.stage}</span>`)}
+                        <button type="button" class="speak-mini" title="收藏為不熟單字" onclick="toggleSaveFlashcard({indo:'${safeW}',zh:'${safeZh}',note:'${safeEx}',unit:'saved'});renderCourseModule('highfreq')">${saved ? '📌' : '➕'}</button>
+                      </div>
+                    </div>
+                    <div style="font-size:13px;font-weight:700;">${it.zh}</div>
+                    <div class="course-pair">
+                      <div><b>${it.ex}</b><div class="muted" style="font-size:12px;">${it.exZh}</div></div>
+                      <button type="button" class="speak-mini" onclick="speak('${safeEx}', 0.9)">🔊</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (courseKey === 'blocks') {
         const stages = ['全部', '時間軸定位', '因果與轉折', '條件與先後', '修飾與比較'];
@@ -14829,10 +15915,10 @@ Return ONLY valid JSON with keys:
 
     function startSmartDailyMix() {
       const mix = [
-        ...shuffle(SPECIAL_DRILLS.typing).slice(0, 2),
-        ...shuffle(SPECIAL_DRILLS.listen_respond).slice(0, 2),
-        ...shuffle(SPECIAL_DRILLS.speak_output).slice(0, 2),
-        ...shuffle(SPECIAL_DRILLS.affix).slice(0, 2)
+        ...smartPickQuestions(SPECIAL_DRILLS.typing, 2),
+        ...smartPickQuestions(SPECIAL_DRILLS.listen_respond, 2),
+        ...smartPickQuestions(SPECIAL_DRILLS.speak_output, 2),
+        ...smartPickQuestions(SPECIAL_DRILLS.affix, 2)
       ];
       quiz = {
         mode: 'lesson',

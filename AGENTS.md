@@ -11,21 +11,24 @@
 ---
 
 ## 2. 學習者檔案（Gawii）
-- **目前程度**：A2-（High-Beginner），具備快速造句能力與基本語序直覺。
+- **目前程度**：A2（Elementary Conversational，已能寫出全印尼文零拼字錯誤的自然段落，並主動運用學習救命句與口語語氣詞）。
 - **個人背景與核心生活情境**：
   - 台灣攝影師（`fotografer`），專攻人像攝影（`foto orang`），需要用溫柔敬語引導被攝者與長輩擺姿勢（`Permisi Bu`、`tidak usah senyum`、`dengan tenang`、`Kepala ke kiri sedikit`）。
-  - 在台灣為移工辦學校的組織拍照，常與在台印尼移工學生互動（`majikan`、`jaga nenek`、`Alhamdulillah`、`Aamiin`、`warung kopi`）。
+  - 在台灣為移工辦學校的組織拍照，常與在台印尼移工學生（如 Siti）及朋友家的印尼移工（如 Susan）互動（`majikan`、`jaga nenek`、`Alhamdulillah`、`Aamiin`、`warung kopi`、`temenin`）。
   - 去過印尼兩次（中爪哇 Wonosobo 探望學生、峇里島 Bali）。
-  - 練習調酒（Daiquiri）並用甘蔗汁（`air tebu`）取代蘭姆酒做清真無酒精調酒（`moktail` / `halal`）。
-  - 喜歡黑咖啡（`kopi hitam`），不能喝牛奶（`tidak bisa minum susu`）。
-  - 習慣在捷運（MRT）或咖啡廳零碎時間自學，採**「雙軌學習法」**：在另一邊練習中印混搭真人對話 → 導出 JSON 數據包 → 更新／熱匯入至 Ngobrol App 複習。
-- **高頻易錯＆拼字追蹤清單**：
-  - `banget`（形容詞程度）vs `banyak`（數量多）
-  - `bisa`（能力／做法可行）vs `boleh`（規定／禮貌允許）
-  - 動詞 `Kamu kerja apa?` vs 名詞 `Kerjaan / Pekerjaan kamu apa?`
+  - 練習調酒（Daiquiri）並用甘蔗汁（`air tebu`）取代蘭姆酒做清真無酒精調酒（`moktail` / `halal`），跨年可能去酒吧工作練調酒。
+  - 喜歡黑咖啡（`kopi hitam`），不能喝牛奶（`tidak bisa minum susu`）；冬天喜歡跟朋友一起煮台式麻油雞（`soto ayam ala Taiwan`、`jahe`、`minyak wijen`），也超愛印尼料理（`rendang`、`bakso`、`gado-gado`、`sate ayam`、`soto`），並貼心準備無豬肉／無酒精菜單（`tanpa babi` / `tanpa alkohol`）。
+  - 習慣在捷運（MRT）或咖啡廳零碎時間自學，新年目標是印尼文更流利（`Resolusi tahun depanku adalah bahasa Indonesia lebih lancar`），採**「雙軌學習法」**：在另一邊練習中印混搭真人對話 → 導出 JSON 數據包 → 更新／熱匯入至 Ngobrol App 複習。
+- **高頻易錯＆拼字追蹤清單（v4.0）**：
+  - `banget` 永遠放動詞／形容詞正後面（`Aku suka banget rendang!`，不可放前面）vs `banyak`（數量多放名詞前）
+  - `Tapi`（可是，轉折）vs `Jadi`（所以，結果）
+  - `bisa`（能力／做法可行）vs `boleh`（規定／禮貌允許），熱情邀約加 `yuk!`
+  - 動詞 `Kamu kerja apa?`（標準 `bekerja`，無第一個 r）vs 名詞 `Kerjaan / Pekerjaan kamu apa?`
+  - `ke` 只接地點不接動詞（`ke Taichung`、`pergi belanja` 不是 `ke belanja`）；名詞永遠在前（`masakan Indonesia`）；`bareng` / `bersama` 二選一；`main ke` 語序
+  - `adalah`（是）vs `aja`（就好）；`lain kali`（下次）不是 `lain lagi`
   - `ajarin`（教）vs `pelajari / belajar`（學）
   - 對長輩禮貌：`Bu / Ibu / Mbah` 取代 `kamu`、`Saya` 取代 `Aku`、`tidak usah` 取代 `jangan`
-  - 拼字雷區：`tidak`、`sedikit`、`kepala`、`tiga`、`bagus`、`permisi`、`Indonesia`、`sendiri`、`rumah makan`、`sekolah`、`ke`、`atau`、`kenyang`、`terima kasih`、`lagi`、`alkohol`、`belajar`。
+  - 拼字雷區：`tidak`、`nggak`、`sedikit`、`cepat`、`kabar`、`Rendang`、`kepala`、`tiga`、`bagus`、`permisi`、`Indonesia`、`sendiri`、`rumah makan`、`sekolah`、`ke`、`atau`、`kenyang`、`terima kasih`、`lagi`、`alkohol`、`belajar`、`bekerja`。
 
 ---
 
@@ -33,7 +36,7 @@
 - **單檔 PWA 結構**：核心檔案為 `index.html` 與 `manifest.json`（離線可用、手機底部 4 鍵導覽、Web Speech API `id-ID` 發音）。
 - **4 大核心工作區**：
   1. `🏠 今日學習`（今日 5 分鐘精選、微練習卡、6 大真實生活場景、可折疊完整系統單元）
-  2. `📖 情境精讀`（9 篇真實生活對話、整篇連續朗讀、遮中文、點字浮動說明卡、生詞表、筆記與課後練習）
+  2. `📖 情境精讀`（11 篇真實生活對話、整篇連續朗讀、遮中文、點字浮動說明卡、生詞表、筆記與課後練習）
   3. `⚡ 實戰特訓`（4 大高階實戰模式：主動回憶拼字教練、聽完秒接話・對話反應、中文情境・脫口輸出（口說／打字雙模式）、詞根剝洋蔥拆解 ＋ 128 句轉盤 ＋ 16 組骨架跟讀 ＋ 100 題語感無限快刷）
   4. `🗂️ 我的字庫`（全域搜尋 ＋ 5 顆子標籤：`單字卡＆句子本`、`全部單字庫`、`文法＆詞綴實驗室`、`錯題本`、`口語＆易錯小抄`）
 - **資料 100% 向下相容鐵則**：
