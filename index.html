@@ -15496,33 +15496,88 @@ Return ONLY valid JSON with keys:
       ]
     };
 
+    const HIGHFREQ_GLUE_STAGES = ['🔗 連接邏輯', '📏 程度比較', '⚖️ 判斷頻率', '⏱️ 時間指示', '❓ 疑問否定'];
     const COURSE_HIGHFREQ = [
-      // Tier 1: 功能與連接核心 25 詞
-      { stage: 'Tier 1 功能連接', word: 'sudah', zh: '已經（口語 udah）', ex: 'Aku sudah makan siang.', exZh: '我已經吃過午餐了。' },
-      { stage: 'Tier 1 功能連接', word: 'belum', zh: '還沒（否定完成）', ex: 'Saya belum pernah ke Bali.', exZh: '我還沒去過峇里島。' },
-      { stage: 'Tier 1 功能連接', word: 'lagi', zh: '正在／再（口語）', ex: 'Aku lagi belajar bahasa Indonesia.', exZh: '我正在學印尼文。' },
-      { stage: 'Tier 1 功能連接', word: 'mau', zh: '想要／將要', ex: 'Kami mau pergi belanja nanti.', exZh: '我們待會要去採買。' },
-      { stage: 'Tier 1 功能連接', word: 'bisa', zh: '能夠／會（能力可行）', ex: 'Saya tidak bisa minum susu.', exZh: '我不能喝牛奶。' },
-      { stage: 'Tier 1 功能連接', word: 'boleh', zh: '可以（禮貌／規定允許）', ex: 'Permisi Bu, boleh saya foto Ibu?', exZh: '不好意思阿姨，我可以拍您嗎？' },
-      { stage: 'Tier 1 功能連接', word: 'harus', zh: '必須／一定要', ex: 'Kita harus hati-hati di jalan.', exZh: '我們路上一定要小心。' },
-      { stage: 'Tier 1 功能連接', word: 'tidak', zh: '不／沒有（否定動形容詞）', ex: 'Tidak pakai gula ya.', exZh: '不要加糖喔。' },
-      { stage: 'Tier 1 功能連接', word: 'bukan', zh: '不是（否定名詞專用）', ex: 'Ini bukan alkohol, ini air tebu.', exZh: '這不是酒精，這是甘蔗汁。' },
-      { stage: 'Tier 1 功能連接', word: 'yang', zh: '……的（連接修飾語）', ex: 'Rumah makan yang enak di mana?', exZh: '好吃的餐廳在哪裡？' },
-      { stage: 'Tier 1 功能連接', word: 'di', zh: '在（地點介系詞）', ex: 'Aku belajar di kafe.', exZh: '我在咖啡廳學習。' },
-      { stage: 'Tier 1 功能連接', word: 'ke', zh: '去／往（只接地點）', ex: 'Aku mau ke Taichung besok.', exZh: '我明天想去台中。' },
-      { stage: 'Tier 1 功能連接', word: 'dari', zh: '從／來自', ex: 'Saya dari Taiwan.', exZh: '我來自台灣。' },
-      { stage: 'Tier 1 功能連接', word: 'saja', zh: '就好／而已（口語 aja）', ex: 'Kopi hitam saja ya.', exZh: '黑咖啡就好喔。' },
-      { stage: 'Tier 1 功能連接', word: 'banget', zh: '超級（放形容詞後）', ex: 'Nasi goreng ini enak banget!', exZh: '這份炒飯超好吃！' },
-      { stage: 'Tier 1 功能連接', word: 'sedikit', zh: '一點點', ex: 'Kepala ke kiri sedikit ya.', exZh: '頭往左邊一點點喔。' },
-      { stage: 'Tier 1 功能連接', word: 'banyak', zh: '很多（表數量放名詞前）', ex: 'Di sini ada banyak tanaman.', exZh: '這裡有很多植物。' },
-      { stage: 'Tier 1 功能連接', word: 'dulu', zh: '先／以前', ex: 'Aku pulang dulu ya!', exZh: '我先回家囉！' },
-      { stage: 'Tier 1 功能連接', word: 'nanti', zh: '待會／以後', ex: 'Sampai ketemu nanti!', exZh: '待會見！' },
-      { stage: 'Tier 1 功能連接', word: 'sekarang', zh: '現在', ex: 'Kamu lagi di mana sekarang?', exZh: '你現在在哪裡？' },
-      { stage: 'Tier 1 功能連接', word: 'kalau', zh: '如果／當……時', ex: 'Kalau hujan, kita di dalam saja.', exZh: '如果下雨，我們待室內就好。' },
-      { stage: 'Tier 1 功能連接', word: 'karena', zh: '因為（口語 soalnya）', ex: 'Pesan kopi hitam karena tidak minum susu.', exZh: '點黑咖啡因為不喝牛奶。' },
-      { stage: 'Tier 1 功能連接', word: 'tapi', zh: '但是', ex: 'Agak pedas, tapi enak banget.', exZh: '有點辣，但超好吃。' },
-      { stage: 'Tier 1 功能連接', word: 'jadi', zh: '所以／變成／成行', ex: 'Pakai air tebu, jadi halal.', exZh: '用甘蔗汁，所以是清真的。' },
-      { stage: 'Tier 1 功能連接', word: 'untuk', zh: '為了／用來（口語 buat）', ex: 'Kami bikin sekolah untuk pekerja migran.', exZh: '我們為移工辦學校。' },
+      // 1. 連接、並列與邏輯詞 (15)
+      { stage: '🔗 連接邏輯', word: 'dan', zh: '和／與', ex: 'Sate ayam dan soto enak banget!', exZh: '雞肉沙嗲和印尼雞湯超好吃！' },
+      { stage: '🔗 連接邏輯', word: 'atau', zh: '還是／或者', ex: 'Mau kopi panas atau es?', exZh: '要熱咖啡還是冰的？' },
+      { stage: '🔗 連接邏輯', word: 'juga', zh: '也', ex: 'Aku juga suka masak.', exZh: '我也喜歡做菜。' },
+      { stage: '🔗 連接邏輯', word: 'kalau', zh: '如果／當……時（口語 kalo）', ex: 'Kalau hujan, kita di dalam saja.', exZh: '如果下雨，我們待室內就好。' },
+      { stage: '🔗 連接邏輯', word: 'karena', zh: '因為（口語 soalnya）', ex: 'Pesan kopi hitam karena tidak minum susu.', exZh: '點黑咖啡因為不喝牛奶。' },
+      { stage: '🔗 連接邏輯', word: 'tapi', zh: '但是／可是（轉折）', ex: 'Agak pedas, tapi enak banget.', exZh: '有點辣，但超好吃。' },
+      { stage: '🔗 連接邏輯', word: 'jadi', zh: '所以／變成／成行', ex: 'Pakai air tebu, jadi halal.', exZh: '用甘蔗汁，所以是清真的。' },
+      { stage: '🔗 連接邏輯', word: 'walaupun', zh: '雖然', ex: 'Walaupun capek, tapi aku senang.', exZh: '雖然累，但我很開心。' },
+      { stage: '🔗 連接邏輯', word: 'lalu', zh: '然後／接著（口語 terus）', ex: 'Kami pergi belanja lalu masak bareng.', exZh: '我們去採買然後一起做菜。' },
+      { stage: '🔗 連接邏輯', word: 'untuk', zh: '為了／用來（口語 buat）', ex: 'Kami bikin sekolah untuk pekerja migran.', exZh: '我們為移工辦學校。' },
+      { stage: '🔗 連接邏輯', word: 'sama', zh: '跟／和（口語超常用）', ex: 'Aku mau ngobrol sama teman.', exZh: '我想跟朋友聊天。' },
+      { stage: '🔗 連接邏輯', word: 'dengan', zh: '用／和／……地', ex: 'Lihat ke sini dengan tenang saja.', exZh: '平靜地看這裡就好。' },
+      { stage: '🔗 連接邏輯', word: 'tanpa', zh: '沒有／不含', ex: 'Aku siapin menu tanpa babi ya!', exZh: '我準備無豬肉菜單喔！' },
+      { stage: '🔗 連接邏輯', word: 'sambil', zh: '一邊……一邊……', ex: 'Minum kopi sambil ngobrol seru banget.', exZh: '邊喝咖啡邊聊天超讚。' },
+      { stage: '🔗 連接邏輯', word: 'sampai', zh: '直到／到達', ex: 'Sampai ketemu lagi ya!', exZh: '下次見喔！' },
+
+      // 2. 程度、比較與範圍詞 (13)
+      { stage: '📏 程度比較', word: 'saja', zh: '就好／而已（口語 aja）', ex: 'Kopi hitam saja ya.', exZh: '黑咖啡就好喔。' },
+      { stage: '📏 程度比較', word: 'banget', zh: '超級（永遠放動／形容詞後）', ex: 'Nasi goreng ini enak banget!', exZh: '這份炒飯超好吃！' },
+      { stage: '📏 程度比較', word: 'sedikit', zh: '一點點', ex: 'Kepala ke kiri sedikit ya.', exZh: '頭往左邊一點點喔。' },
+      { stage: '📏 程度比較', word: 'banyak', zh: '很多（表數量放名詞前）', ex: 'Di sini ada banyak tanaman.', exZh: '這裡有很多植物。' },
+      { stage: '📏 程度比較', word: 'lebih', zh: '更／比較', ex: 'Kopi hitam lebih enak buat aku.', exZh: '黑咖啡對我來說更好喝。' },
+      { stage: '📏 程度比較', word: 'paling', zh: '最……', ex: 'Menu apa yang paling enak di sini?', exZh: '這裡哪一道菜最好吃？' },
+      { stage: '📏 程度比較', word: 'makin', zh: '越來越……', ex: 'Bahasa Indonesiaku makin lancar!', exZh: '我的印尼文越來越流利！' },
+      { stage: '📏 程度比較', word: 'terlalu', zh: '太……', ex: 'Ini agak terlalu pedas buat saya.', exZh: '這對我來說有點太辣了。' },
+      { stage: '📏 程度比較', word: 'agak', zh: '有點／稍微', ex: 'Kamu ngomongnya agak cepat.', exZh: '你講得有點快。' },
+      { stage: '📏 程度比較', word: 'kurang', zh: '不夠／比較不……', ex: 'Kopi yang aku seduh kurang enak.', exZh: '我自己泡的咖啡不夠好喝。' },
+      { stage: '📏 程度比較', word: 'cuma', zh: '只有／只是（口語）', ex: 'Aku cuma punya kecap asin.', exZh: '我只有鹹醬油。' },
+      { stage: '📏 程度比較', word: 'semua', zh: '全部／大家', ex: 'Halo semua, apa kabar?', exZh: '大家好，你好嗎？' },
+      { stage: '📏 程度比較', word: 'masih', zh: '還／依然', ex: 'Aku masih harus banyak latihan.', exZh: '我還需要多多練習。' },
+
+      // 3. 判斷、存在、情態與頻率詞 (14)
+      { stage: '⚖️ 判斷頻率', word: 'adalah', zh: '是（標準連接詞，別寫成 aja）', ex: 'Resolusi tahun depanku adalah lebih lancar.', exZh: '我明年的目標是更流利。' },
+      { stage: '⚖️ 判斷頻率', word: 'ada', zh: '有／在（存在）', ex: 'Di Toko Indo ada kecap manis tidak?', exZh: '印尼商店有賣甜醬油嗎？' },
+      { stage: '⚖️ 判斷頻率', word: 'yang', zh: '……的（連接修飾語）', ex: 'Rumah makan yang enak di mana?', exZh: '好吃的餐廳在哪裡？' },
+      { stage: '⚖️ 判斷頻率', word: 'bisa', zh: '能夠／會（能力可行）', ex: 'Saya tidak bisa minum susu.', exZh: '我不能喝牛奶。' },
+      { stage: '⚖️ 判斷頻率', word: 'boleh', zh: '可以（禮貌／規定允許）', ex: 'Permisi Bu, boleh saya foto Ibu?', exZh: '不好意思阿姨，我可以拍您嗎？' },
+      { stage: '⚖️ 判斷頻率', word: 'harus', zh: '必須／一定要', ex: 'Kita harus hati-hati di jalan.', exZh: '我們路上一定要小心。' },
+      { stage: '⚖️ 判斷頻率', word: 'selalu', zh: '總是', ex: 'Aku selalu pesan kopi hitam.', exZh: '我總是點黑咖啡。' },
+      { stage: '⚖️ 判斷頻率', word: 'sering', zh: '常常', ex: 'Kami sering makan ini di musim dingin.', exZh: '我們冬天常吃這個。' },
+      { stage: '⚖️ 判斷頻率', word: 'biasanya', zh: '平常／通常', ex: 'Biasanya aku foto orang.', exZh: '我通常拍人像。' },
+      { stage: '⚖️ 判斷頻率', word: 'kadang-kadang', zh: '有時候', ex: 'Kadang-kadang aku belajar di kafe.', exZh: '有時候我在咖啡廳學習。' },
+      { stage: '⚖️ 判斷頻率', word: 'pernah', zh: '曾經', ex: 'Saya pernah ke Indonesia dua kali.', exZh: '我去過印尼兩次。' },
+      { stage: '⚖️ 判斷頻率', word: 'pasti', zh: '一定／肯定', ex: 'Nanti aku pasti mampir ke warungmu!', exZh: '以後我一定去你的小店坐坐！' },
+      { stage: '⚖️ 判斷頻率', word: 'mungkin', zh: '可能／也許', ex: 'Mungkin tidak seramai kalian.', exZh: '可能不像你們那麼熱鬧。' },
+      { stage: '⚖️ 判斷頻率', word: 'memang', zh: '確實／本來就（口語 emang）', ex: 'Memang enak banget rendangnya!', exZh: '巴東牛肉確實超好吃！' },
+
+      // 4. 時間先後、方位與指示詞 (18)
+      { stage: '⏱️ 時間指示', word: 'sudah', zh: '已經（口語 udah）', ex: 'Aku sudah makan siang.', exZh: '我已經吃過午餐了。' },
+      { stage: '⏱️ 時間指示', word: 'belum', zh: '還沒（否定完成）', ex: 'Saya belum pernah ke Bali.', exZh: '我還沒去過峇里島。' },
+      { stage: '⏱️ 時間指示', word: 'lagi', zh: '正在／再（口語）', ex: 'Aku lagi belajar bahasa Indonesia.', exZh: '我正在學印尼文。' },
+      { stage: '⏱️ 時間指示', word: 'mau', zh: '想要／將要', ex: 'Kami mau pergi belanja nanti.', exZh: '我們待會要去採買。' },
+      { stage: '⏱️ 時間指示', word: 'dulu', zh: '先／以前', ex: 'Aku pulang dulu ya!', exZh: '我先回家囉！' },
+      { stage: '⏱️ 時間指示', word: 'nanti', zh: '待會／以後', ex: 'Sampai ketemu nanti!', exZh: '待會見！' },
+      { stage: '⏱️ 時間指示', word: 'sekarang', zh: '現在', ex: 'Kamu lagi di mana sekarang?', exZh: '你現在在哪裡？' },
+      { stage: '⏱️ 時間指示', word: 'baru', zh: '剛剛／才', ex: 'Aku baru sampai di kafe.', exZh: '我剛到咖啡廳。' },
+      { stage: '⏱️ 時間指示', word: 'tadi', zh: '剛才', ex: 'Tadi aku kena hujan di jalan.', exZh: '剛才我在路上淋到雨。' },
+      { stage: '⏱️ 時間指示', word: 'sebelum', zh: '在……之前', ex: 'Sebelum foto, minum air dulu ya.', exZh: '拍照之前先喝點水喔。' },
+      { stage: '⏱️ 時間指示', word: 'sesudah', zh: '在……之後（口語 habis）', ex: 'Sesudah kelas, kita makan bareng.', exZh: '下課之後我們一起吃飯。' },
+      { stage: '⏱️ 時間指示', word: 'di', zh: '在（地點介系詞）', ex: 'Aku belajar di kafe.', exZh: '我在咖啡廳學習。' },
+      { stage: '⏱️ 時間指示', word: 'ke', zh: '去／往（只接地點）', ex: 'Aku mau ke Taichung besok.', exZh: '我明天想去台中。' },
+      { stage: '⏱️ 時間指示', word: 'dari', zh: '從／來自', ex: 'Saya dari Taiwan.', exZh: '我來自台灣。' },
+      { stage: '⏱️ 時間指示', word: 'ini', zh: '這個（放名詞後）', ex: 'Foto ini sempurna banget!', exZh: '這張照片超完美！' },
+      { stage: '⏱️ 時間指示', word: 'itu', zh: '那個（放名詞後）', ex: 'Waktu itu saya ke Wonosobo.', exZh: '那時候我去了 Wonosobo。' },
+      { stage: '⏱️ 時間指示', word: 'di sini', zh: '在這裡', ex: 'Makan di sini atau dibungkus?', exZh: '內用還是外帶？' },
+      { stage: '⏱️ 時間指示', word: 'di sana', zh: '在那裡', ex: 'Yuk kita coba foto di sana!', exZh: '我們去那邊試拍看看吧！' },
+
+      // 5. 基本疑問詞、否定與邀約詞 (11)
+      { stage: '❓ 疑問否定', word: 'tidak', zh: '不／沒有（否定動形容詞）', ex: 'Tidak pakai gula ya.', exZh: '不要加糖喔。' },
+      { stage: '❓ 疑問否定', word: 'bukan', zh: '不是（否定名詞專用）', ex: 'Ini bukan alkohol, ini air tebu.', exZh: '這不是酒精，這是甘蔗汁。' },
+      { stage: '❓ 疑問否定', word: 'jangan', zh: '不要／別（提醒禁止）', ex: 'Jangan lupa bawa payung ya!', exZh: '別忘了帶雨傘喔！' },
+      { stage: '❓ 疑問否定', word: 'apa', zh: '什麼', ex: 'Mau pesan makan apa hari ini?', exZh: '今天想點什麼吃？' },
+      { stage: '❓ 疑問否定', word: 'siapa', zh: '誰', ex: 'Siapa yang jago masak rendang?', exZh: '誰最會煮巴東牛肉？' },
+      { stage: '❓ 疑問否定', word: 'di mana', zh: '在哪裡', ex: 'Permisi, toilet di mana ya?', exZh: '不好意思，請問廁所在哪？' },
+      { stage: '❓ 疑問否定', word: 'kapan', zh: '什麼時候', ex: 'Kapan kita ketemu lagi?', exZh: '我們什麼時候再見面？' },
+      { stage: '❓ 疑問否定', word: 'kenapa', zh: '為什麼', ex: 'Kenapa hari ini macet banget?', exZh: '今天為什麼這麼塞車？' },
+      { stage: '❓ 疑問否定', word: 'gimana', zh: '怎麼樣（標準 bagaimana）', ex: 'Gimana kabarnya hari ini?', exZh: '今天近況怎麼樣？' },
+      { stage: '❓ 疑問否定', word: 'berapa', zh: '多少／幾', ex: 'Ini berapa harganya, Bu?', exZh: '阿姨請問這個多少錢？' },
+      { stage: '❓ 疑問否定', word: 'yuk', zh: '……吧！（親切邀約）', ex: 'Kapan-kapan kita masak bareng, yuk!', exZh: '改天我們一起做菜吧！' },
 
       // Tier 2: 日常萬用動詞 25 詞
       { stage: 'Tier 2 萬用動詞', word: 'makan', zh: '吃', ex: 'Yuk makan siang bareng!', exZh: '走吧一起吃午餐！' },
@@ -15601,11 +15656,17 @@ Return ONLY valid JSON with keys:
       { stage: '個人高頻焦點', word: 'ribet', zh: '麻煩／費工（口語）', ex: 'Masak rendang agak ribet, tapi enak!', exZh: '煮巴東牛肉有點費工，但很好吃！' }
     ];
 
+    const HIGHFREQ_FILTERS = ['🧩 全部組句膠水詞', '🔗 連接邏輯', '📏 程度比較', '⚖️ 判斷頻率', '⏱️ 時間指示', '❓ 疑問否定', 'Tier 2 萬用動詞', 'Tier 3 狀態社交', '個人高頻焦點', '全部'];
+
+    function getHighFreqPool(filter) {
+      if (!filter || filter === '全部') return COURSE_HIGHFREQ;
+      if (filter === '🧩 全部組句膠水詞') return COURSE_HIGHFREQ.filter(x => HIGHFREQ_GLUE_STAGES.includes(x.stage));
+      return COURSE_HIGHFREQ.filter(x => x.stage === filter);
+    }
+
     function startHighFreqQuiz(mode) {
-      const stages = ['全部', 'Tier 1 功能連接', 'Tier 2 萬用動詞', 'Tier 3 狀態社交', '個人高頻焦點'];
-      const pool = (activeCourseFilter && stages.includes(activeCourseFilter) && activeCourseFilter !== '全部')
-        ? COURSE_HIGHFREQ.filter(x => x.stage === activeCourseFilter)
-        : COURSE_HIGHFREQ;
+      const f = HIGHFREQ_FILTERS.includes(activeCourseFilter) ? activeCourseFilter : '🧩 全部組句膠水詞';
+      const pool = getHighFreqPool(f);
       const bank = pool.map((item) => {
         const distractors = shuffle(pool.filter(x => x.word !== item.word)).slice(0, 3);
         if (mode === 'listen') {
@@ -15698,9 +15759,8 @@ Return ONLY valid JSON with keys:
       if (!el) return;
 
       if (courseKey === 'highfreq') {
-        const stages = ['全部', 'Tier 1 功能連接', 'Tier 2 萬用動詞', 'Tier 3 狀態社交', '個人高頻焦點'];
-        if (!stages.includes(activeCourseFilter)) activeCourseFilter = '全部';
-        const list = activeCourseFilter === '全部' ? COURSE_HIGHFREQ : COURSE_HIGHFREQ.filter(x => x.stage === activeCourseFilter);
+        if (!HIGHFREQ_FILTERS.includes(activeCourseFilter)) activeCourseFilter = '🧩 全部組句膠水詞';
+        const list = getHighFreqPool(activeCourseFilter);
         const masteredCount = list.filter(x => {
           const c1 = getQuestionOkCount({ masteryKey: `hf:cloze:${x.word}` });
           const c2 = getQuestionOkCount({ masteryKey: `hf:listen:${x.word}` });
@@ -15710,8 +15770,8 @@ Return ONLY valid JSON with keys:
           <div class="sense-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
-                <div style="font-weight:800;font-size:15px;">🔥 高頻核心詞特訓（日常 Top 75 ＋ 個人高頻 15 詞 · 已熟練 ${masteredCount}/${list.length}）</div>
-                <div class="muted" style="font-size:12px;">覆蓋日常聊天 75% 以上出現率！同一題答對滿 3 次會自動降頻往後排，專攻還沒滾瓜爛熟的詞。</div>
+                <div style="font-weight:800;font-size:15px;">🔥 高頻核心詞特訓（71 組句膠水詞 ＋ 動詞社交 70 詞 · 已熟練 ${masteredCount}/${list.length}）</div>
+                <div class="muted" style="font-size:12px;">專攻「是、也、更、因為、所以」等基本組句功能詞！同一題答對滿 3 次自動降頻往後排。</div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="startHighFreqQuiz('cloze')">🧩 語境填空快刷 (8 題)</button>
@@ -15719,7 +15779,7 @@ Return ONLY valid JSON with keys:
               </div>
             </div>
             <div class="filter-pills">
-              ${stages.map(s => `<button type="button" class="pill ${activeCourseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${s}')">${s}</button>`).join('')}
+              ${HIGHFREQ_FILTERS.map(s => `<button type="button" class="pill ${activeCourseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${s}')">${s}</button>`).join('')}
             </div>
             <div class="grammar-grid">
               ${list.map(it => {
